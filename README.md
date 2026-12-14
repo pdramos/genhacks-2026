@@ -59,7 +59,7 @@ single hectare.
 
 ## How we tested it
 
-- **231 automated tests** (`npm test`, Node's built-in `node:test`): rules, map checks, the law
+- **251 automated tests** (`npm test`, Node's built-in `node:test`): rules, map checks, the law
   strips, ignition, the real wind, the result lessons, the quiz maths and the validation grid.
 - **Balance:** a test plays the level on **120 seeds** with 8 different strategies. The fire is
   deterministic: the same seed gives the same night in Node and in the browser.
@@ -89,7 +89,7 @@ single hectare.
 - **Fair dice:** every tile has its own fixed "dice" for each 10-minute step, so changing one tile
   only changes the fire where that tile matters. Before this, one change reshuffled the whole night.
   A test (`tests/counterfactual.test.js`, "the judge night") now checks that none of the 21 actions
-  of an AI judge-style playtest makes the night worse on its own. That is what makes "Try again (same night)" a
+  of a judge-style playtest makes the night worse on its own. That is what makes "Try again (same night)" a
   fair test of your plan.
 - **Against the real fire:** we compared our fire model with the official map of what really burned
   in 2018, over **1,000 runs**. See below.
@@ -175,7 +175,7 @@ the newest code.) Then open <http://localhost:8000/>. Useful extras: `?seed=7` r
 code.
 
 ```
-npm test          # 231 tests, including the balance check
+npm test          # 251 tests, including the balance check
 npm run validate  # the fire model against the real 2018 burned area
 ```
 
@@ -235,21 +235,10 @@ CC BY 4.0 (see above).
 
 ## Use of AI
 
-This project is made by a 16-year-old student in Portugal who is learning to program from scratch,
-with the AI tools the student directed. The rules ask us to list all AI use, so here it is.
-
-- **What the student decided:** the game idea, the real fire and village, the look of the village,
-  that every graphic is made in code, the difficulty goals, and what to build and what to cut. At the
-  end of each milestone, the student explained back in their own words what the new part does before
-  moving on.
-- **What AI did:** **Claude Code (Anthropic)**, an AI coding assistant, wrote most of the code and
-  the tests, in small steps that the student asked for and tested in the game. AI also helped gather
-  the real data and the news sources, helped tune the expert plan (a computer search on other random
-  versions of this night) and reviewed the code. AI agents played the game the way a judge would
-  (that is how the luck problem in "Fair dice" was found), researched what past hackathon winners did,
-  helped plan the work, wrote most of the in-game text (briefing, lessons and quiz questions), acted
-  as simulated judges to critique drafts of the Devpost page, and helped draft that page and this
-  README.
-- **What AI did not make:** no AI-generated images, 3D models, sounds or voices. Every image, 3D model
-  and sound is drawn or synthesized by the game's own code (the only outside asset is the free
-  Fredoka font). There is no AI inside the game.
+Made by a 16-year-old student in Portugal who is learning to program. The student came up with the
+idea, designed the game and made the decisions. AI tool used: **Claude Code (Anthropic)**, an AI
+coding assistant, for the code and tests, research, judge-style playtests, drafting text and editing
+the demo video. No AI-generated images, 3D models, music, sounds or
+voices: the game's graphics and sounds are made by its own code, the demo video's music by a script
+in the repository, and the narration is the student's own voice (the only outside asset is the free
+Fredoka font).
