@@ -51,7 +51,9 @@ function takeRetry() {
 const lowGpu = params.has('lowgpu');
 const renderer = new THREE.WebGLRenderer({ antialias: !lowGpu });
 // Ecrãs "retina" têm 2 ou 3 píxeis por ponto: 1.5 já fica nítido e poupa muito a placa gráfica.
-renderer.setPixelRatio(Math.min(devicePixelRatio, lowGpu ? 1 : 1.5));
+// ?capture=hq é só para gravar o vídeo (video/scripts/cinema): deixa o 3D chegar a 2 píxeis por ponto.
+const maxPixelRatio = lowGpu ? 1 : params.get('capture') === 'hq' ? 2 : 1.5;
+renderer.setPixelRatio(Math.min(devicePixelRatio, maxPixelRatio));
 renderer.setSize(innerWidth, innerHeight);
 setupRenderer(renderer);
 document.getElementById('game').appendChild(renderer.domElement);
