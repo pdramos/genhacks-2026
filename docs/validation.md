@@ -42,7 +42,7 @@ All the code is in `dev/validate.js` and runs with `npm run validate`, in about 
 
 ## Results
 
-**Main table:** the fire starts at the real ignition point. The real fire covers 242 tiles (101 ha) inside the map.
+**Main table:** the fire starts near the real ignition point (the real start is just outside the map, so the model starts at the nearest burnable tile). The real fire covers 242 tiles (101 ha) inside the map.
 
 | Run | Model tiles | Hit rate | False alarms | Jaccard | Sørensen | Mean burned per night |
 |---|---:|---:|---:|---:|---:|---:|

@@ -442,7 +442,7 @@ function main(args) {
     + `the model starts at the nearest burnable tile (${results.startTile.x}, ${results.startTile.y}).`);
   console.log(`${nights} nights (seeds ${results.seeds}), no player actions. A tile is "model-burned" if it burned in at least ${MODEL_THRESHOLD * 100}% of nights.`);
   console.log(`With the real wind, the model fire burns out on its own after ${results.meanFireHoursRealWind} hours on average (the real one was controlled after ~12 hours).\n`);
-  console.log(formatTable('MAIN: start at the real ignition point', results.main));
+  console.log(formatTable('MAIN: start near the real ignition point (nearest tile in the map)', results.main));
   console.log('');
   console.log(formatTable('SECONDARY: start at the game\'s ? spots', results.secondary));
   if (results.crossCheck.length > 0) {
