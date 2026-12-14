@@ -62,7 +62,7 @@ export function createVillageView(scene, village, style, rand, options = {}) {
   for (let y = 0; y < village.height; y++) {
     tiles.push([]);
     for (let x = 0; x < village.width; x++) {
-      tiles[y].push({ type: null, prop: null, swaying: [], animated: [], loose: [], top: undefined, baked: null, merged: false });
+      tiles[y].push({ type: null, prop: null, swaying: [], animated: [], loose: [], top: undefined, baked: null, merged: false, charred: false });
     }
   }
 
@@ -93,6 +93,7 @@ export function createVillageView(scene, village, style, rand, options = {}) {
     const t = tiles[y][x];
     removeProp(t);
     t.type = type;
+    t.charred = false; // objetos novos: ainda não arderam
     terrain.setSurface(x, y, type);
 
     const { x: wx, y: wy, z: wz } = worldPosition(x, y);
@@ -360,8 +361,25 @@ export function createVillageView(scene, village, style, rand, options = {}) {
 
   // Mostra um quadrado queimado: chão de carvão e cinza, e os objetos carbonizados.
   function setBurned(x, y) {
-    const t = tiles[y][x];
     terrain.setSurface(x, y, 'burned');
+    charTile(x, y);
+    // O quartel ocupa vários quadrados (ex.: 2x2), mas o modelo 3D só existe no quadrado do
+    // canto (ver addSchool). Se arder QUALQUER quadrado do bloco, o modelo também fica
+    // carbonizado, como diz o jogo no fim ("Fire station lost").
+    if (tiles[y][x].type === 'school') {
+      const isSchool = (cx, cy) => inside(cx, cy) && tileAt(village, cx, cy) === 'school';
+      let cx = x, cy = y;
+      while (isSchool(cx - 1, cy)) cx--;
+      while (isSchool(cx, cy - 1)) cy--;
+      charTile(cx, cy);
+    }
+  }
+
+  // Carboniza os objetos de um quadrado (só uma vez: o quartel pode arder por vários quadrados).
+  function charTile(x, y) {
+    const t = tiles[y][x];
+    if (t.charred) return;
+    t.charred = true;
     // O tipo diz ao charring se são árvores, mato ou casas; a altura do chão serve para a cinza
     // seguir o relevo (sem bordas a flutuar nas encostas).
     if (t.prop) charProp(t.prop, t.type, terrain.heightAtWorld);
