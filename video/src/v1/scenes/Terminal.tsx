@@ -6,12 +6,12 @@
 // depois a tabela (modelo com vento, sem vento e o circulo, que fica a cinzento).
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import testOut from "../data/terminal-test.txt";
-import validateOut from "../data/terminal-validate.txt";
+import testOut from "../../data/terminal-test.txt";
+import validateOut from "../../data/terminal-validate.txt";
 import { Captions } from "../components/Caption";
 import { Chip } from "../components/Chip";
 import { NARRATION } from "../narration";
-import { COLORS, FONT, MONO } from "../theme";
+import { COLORS, FONT, MONO } from "../../theme";
 
 const lines = (txt: string) => txt.replace(/\r/g, "").split("\n").filter((l) => l.length > 0);
 

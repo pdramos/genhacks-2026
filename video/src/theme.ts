@@ -19,5 +19,15 @@ export const COLORS = {
   fireRed: "#d9482b", // area ardida oficial
   fireOrange: "#f6a031", // area ardida pelo nosso fogo
   forest: "#2c3a28", // quadrado que nao ardeu
-  captionBg: "rgba(22, 15, 10, 0.92)", // fundo das legendas
+  captionBg: "rgba(22, 15, 10, 0.86)", // fundo das legendas
+  labelBg: "rgba(22, 15, 10, 0.82)", // fundo das etiquetas de honestidade ("Game footage"...) (v20: labelBgWith, abaixo, tem de ficar igual)
+  // As cores das tres barras do cartao do jogo (medidas no still S06.png):
+  yourPlan: "#ffc531", // amarelo: o teu plano
+  nothing: "#e8452c", // vermelho: nao fazer nada (o --red do jogo)
+  expert: "#3fa34d", // verde: o plano do perito (o --green do jogo)
+  grey: "#a79c8c", // o circulo de referencia (a "batota" honesta: so serve de escala)
 };
+
+// v20 (N1): o fundo das etiquetas com uma fracao k (0 a 1) da opacidade de sempre (k = 1: COLORS.labelBg, igual). So o S22 o usa: a caixa
+// fica transparente quando a malha da ponte aparece (src/SameNight.tsx, LABELS.S22.clearBg).
+export const labelBgWith = (k: number) => (k >= 1 ? COLORS.labelBg : `rgba(22, 15, 10, ${(0.82 * Math.max(0, k)).toFixed(4)})`);

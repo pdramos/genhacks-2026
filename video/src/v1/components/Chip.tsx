@@ -2,7 +2,7 @@
 // Serve para a honestidade: diz ao jurado o que esta a ver.
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
-import { COLORS, FONT } from "../theme";
+import { COLORS, FONT } from "../../theme";
 
 export const Chip: React.FC<{
   text: string;

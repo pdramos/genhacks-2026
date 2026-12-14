@@ -11,7 +11,7 @@ import { Captions } from "../components/Caption";
 import { Chip } from "../components/Chip";
 import { Clip } from "../components/Clip";
 import { NARRATION } from "../narration";
-import { COLORS, FONT } from "../theme";
+import { COLORS, FONT } from "../../theme";
 
 const SRC_START = 12.5; // segundo da gravacao onde a cena comeca
 const SPEED = 3;

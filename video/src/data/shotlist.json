@@ -1,0 +1,3247 @@
+{
+  "_about": "Lista final de planos do video v2 (cinema capturado dentro do jogo), revista com o guiao final (v3, 29 frases; v15: 28, sem a 6, notas de 3 jurados: scratchpad/cinema-wf/guiao/NOTES.md). Gerada por scratchpad/cinema-wf/guiao/build.mjs a partir da lista anterior e do modelo de tempos guiao/timing.mjs (2.3 palavras/s). Planos de cinema: shots[i].capture e o formato que o motor de captura le (ver captureSpec). Textos em portugues; o que aparece no ecra esta em ingles.",
+  "version": 4,
+  "concept": "MESMA NOITE, FILMADA POR DENTRO DO JOGO. A espinha e a da proposta produto (a mais votada: 2 de 3 jurados em 1.o lugar): um so eixo geografico, alinhado com o vento real de norte - o \"?\" (17,3) na crista, a faixa limpa na orla norte da Malveira, o quartel (19,15) - e o jogo mostrado a ser jogado (cliques reais, bussola e porta-moedas do jogo, 2.7 s de HUD inteiro). A gramatica de camara e a do documentario: helicoptero com teleobjetiva a 15-30 u na noite, drone a altura dos telhados de dia, grua para revelar, motion control como prova de \"same night\" (A/B do perito e triptico com a mesma camara e a mesma semente) e o espelho abertura/fecho (S01 <-> S27). Do drama fica o plano de interface com o clique real (S10); o pormenor do quartel feito em codigo (S26) saiu na v3 e a ideia passou para o cartao final. O \"zoom\" e sempre otico (fov) ou a camara a andar, com paralaxe real; o mundo, o fogo e as cores sao os do jogo. O filme acaba uma vez, num estado novo e bom: a aldeia intacta, de dia, a espera do plano de quem ve. GUIAO E IMAGEM ENTROSADOS (v3): cada frase diz o que a imagem mostra nesse instante ou o que a imagem nao consegue dizer sozinha, e cada frase tem uma palavra-ancora que cai num objeto do jogo: \"these hills\" no fogo a descer, \"real wind\" na manga e no fumo, \"glowing\" no pico do brilho verde, \"You clear brush\" nos cliques, \"your plan\" no contorno da faixa limpa, \"same cigarette\" no anel do \"?\", \"this one too\" na beata a aterrar cercada, \"played\" (v11) nos aneis dos seis \"?\", \"the real one\" na dissolucao para o mapa do fogo verdadeiro, \"Even the fire station burned\" no quartel ardido. Os numeros so aparecem (no grafico e na legenda) quando a voz os diz.",
+  "totalSec": 175,
+  "fps": 30,
+  "master": {
+    "width": 3840,
+    "height": 2160,
+    "composition": "1920x1080 no Remotion, render com --scale=2"
+  },
+  "conventions": {
+    "world": "x = leste, y = cima, z = sul (o norte e -z). 1 u = 1 quadrado = 65 m. Centro do quadrado (tx,ty) = [tx-15.5, chao, ty-15.5]. Quartel (19,15) 2x2: centro [4.0, 3.2, 0.0], telhado ~4.6. \"?\": (5,9) [-10.5,5.44,-6.5], (17,3) [1.5,5.99,-12.5], (20,5) [4.5,5.62,-10.5], (20,7) [4.5,4.39,-8.5], (20,10) [4.5,3.45,-5.5], (22,1) [6.5,7.44,-14.5]. Beata: (17,3) aterra em [1.5,6.26,-12.72]; no perito rola para (18,3) [2.5,6.26,-12.72]. Manga de vento ~[5.0,4.4,1.0]. Peninha (cenario) [-14,20.5,-25]. Alturas: copia de terrain.js em Node (erro <= 0.05 no chao; objetos estimados).",
+    "fov": "fov = campo de visao VERTICAL em graus (16:9). Equivalente full-frame: 21 = 65 mm, 17 = 80 mm, 30 = 45 mm, 34 = 39 mm, 40 = 33 mm, 44 = 29 mm, 50 = 26 mm.",
+    "anchors": {
+      "P0": "primeiro tick virtual depois de o modulo do jogo estar pronto (o 1.o requestAnimationFrame do jogo correu).",
+      "L": "carga nova: o tick a seguir ao clique em [data-do=\"start\"] (\"Prepare the village\"), feito em P0+0.5. Carga por brace-retry (sem briefing): L = P0+0.5.",
+      "T0": "o clique em \"Start disaster\" (.start-button).",
+      "Tf": "o 1.o tick em que #info comeca por \"Fire!\" (1.o passo do fogo, ~T0+9.3; medido por run, porque o carro do perito anda outra distancia).",
+      "R": "o 1.o tick com body[data-phase=\"result\"] (sem plano ~Tf+30.6; sensato ~Tf+30.65; perito ~Tf+4.0)."
+    },
+    "plans": {
+      "url": "http://localhost:8000/?seed=1960&capture=hq (passagens de UI: sem capture=hq).",
+      "storage": "antes de navegar (addInitScript, so na 1.a carga): localStorage \"brace-muted\" = \"1\"; nos runs com plano, sessionStorage \"brace-retry\" = JSON.stringify({ level: \"sintra\", seed: 1960, plan: [{ x, y, actionName }] }).",
+      "sensible": "GOOD_PLAN de tests/balance.test.js: retangulos (17,9)-(20,11), (13,9)-(16,11), (6,11)-(12,12), (0,13)-(5,14); mato -> \"clearBrush\", resto -> \"firebreak\"; so as acoes aceites por applyAction (44, gasto EUR 18,590). Gerador pronto: scratchpad/cinema-wf/dp-drama/plans.mjs.",
+      "expert": "data/levels/sintra.json expertPlan.actions, campo action -> actionName (45 acoes)."
+    },
+    "labels": "Pilula escura (82% de opacidade), texto creme >= 44 px no desenho de 1080p (88 px no master 4K), no maximo 2 linhas e 900 px de largura (parte no \" · \"). Canto: em cima a esquerda; quando a legenda vai em cima, a etiqueta vai em baixo a esquerda. Planos do jogo: \"Game footage\"; interface do jogo: \"Game screen\"; cigarro: \"Dramatization · the real cause was never confirmed\"; acelerado: \"· 2.5× speed\".",
+    "captions": "Legendas = as linhas do video/SCRIPT.md (v15, E6: 28, numeradas 1-5 e 7-29; a 6 saiu), texto exato, por ordem, cada uma uma vez; Fredoka >= 54 px a 1080p, caixa <= 1400 px, <= 2 linhas de 42 caracteres. Partidas em 2 cartoes: a 9 (na virgula), a 17 (antes de \"this one too.\", no corte S17a->S17b), a 21, a 23 e a 24 (no ponto final, para cada numero ir com o seu grafico). O 1.o cartao de cada frase aparece 0.2 s antes da voz (a frase 1 ja esta no fotograma 0); a troca de cartao e na palavra. Cada cartao dura >= palavras/2.5 + 0.5 s (guiao/check.mjs: todos passam). Nas frases 5, 21, 23 e 24 o numero so entra no cartao no instante em que e dito (espaco reservado, para o texto nao saltar). Depois de gravada a voz, os tempos acertam-se a voz (deslizam-se planos e acontecimentos para as palavras, nao o contrario) e os planos de cinema re-renderizam-se com os keyframes escalados (os handles de 0.5 s / 1.0 s cobrem pequenas diferencas sem recapturar).",
+    "overlaysRemotion": "Aneis e sublinhados do Remotion sao finos, laranja, tracejados quando marcam pontos do mapa, e nunca imitam a interface do jogo. Sem grading, sem DoF, sem motion blur: o mundo, o fogo e as cores sao os do jogo.",
+    "durations": "durationSec = o tempo do plano na linha de tempo, de corte a corte; nas dissolucoes o corte e o meio da dissolucao e cada lado da meia dissolucao das suas pegas (handles ou grafico). totalSec = soma das duracoes. v15 (E5 + E6): os respiros elasticos (src/narration.ts: BREATH_GAME, BREATH_TIER, BREATH_CUT, BREATH_TAKE, BREATH_STAGES, BREATH_FILL): cada pausa tem um minimo (E4) e um ideal (E5); o filme enche ate 2:55 com a voz simulada (2:58 com a voz gravada) por etapas: (1) cada momento-chave com >= 2.0 s de imagem depois da frase; (2) cada plano do jogo com >= 1.5 s de imagem depois da frase; (3) o S14 e o S27 ate ao maximo da toma gravada (o ideal deles nao cabe na toma); (4) os outros momentos-chave ate ao ideal (o S18 e o S22 nao: ja tem >= 3 s no minimo); (5) leitura E5: o terminal (S25); (6) leitura E5: o mapa real sozinho (S23b); (7) leitura E5: o mapa oficial (S05); (8) leitura E5: o triptico (S18); (9) leitura E5: \"Village saved!\" (S20); (10) leitura E5: a licao (S15); (11) leitura E5: \"Try again\" (S16); (12) leitura E5: o cartao final; (13) o resto (todos ate ao ideal). Encolhe pela ordem inversa. A 2.1 palavras/s: 175 s (minimo E4 163.9 s, ideal E5 inteiro 184.4 s); 28 frases, 278 palavras ditas. v15 (E5 + E6): os respiros elasticos (src/narration.ts: BREATH_GAME, BREATH_TIER, BREATH_CUT, BREATH_TAKE, BREATH_STAGES, BREATH_FILL): cada pausa tem um minimo (E4) e um ideal (E5); o filme enche ate 2:55 com a voz simulada (2:58 com a voz gravada) por etapas: (1) cada momento-chave com >= 2.0 s de imagem depois da frase; (2) cada plano do jogo com >= 1.5 s de imagem depois da frase; (3) o S14 e o S27 ate ao maximo da toma gravada (o ideal deles nao cabe na toma); (4) os outros momentos-chave ate ao ideal (o S18 e o S22 nao: ja tem >= 3 s no minimo); (5) leitura E5: o terminal (S25); (6) leitura E5: o mapa real sozinho (S23b); (7) leitura E5: o mapa oficial (S05); (8) leitura E5: o triptico (S18); (9) leitura E5: \"Village saved!\" (S20); (10) leitura E5: a licao (S15); (11) leitura E5: \"Try again\" (S16); (12) leitura E5: o cartao final; (13) o resto (todos ate ao ideal). Encolhe pela ordem inversa. A 2.1 palavras/s: 175 s (minimo E4 163.9 s, ideal E5 inteiro 184.6 s); 28 frases, 278 palavras ditas. v17 (E5 + E9): a frase 25 e o S25 sairam; os ~8 s foram para os respiros elasticos (src/narration.ts: BREATH_GAME, BREATH_TIER, BREATH_CUT, BREATH_TAKE, BREATH_STAGES, BREATH_FILL): cada pausa tem um minimo (E4) e um ideal (E5); o filme enche ate 2:55 com a voz simulada (2:58 com a voz gravada) por etapas: (1) cada momento-chave com >= 2.0 s de imagem depois da frase; (2) cada plano do jogo com >= 1.5 s de imagem depois da frase; (3) o S17b (a beata do perito) ate 1.5 s de imagem depois da frase, com o que sobra dos outros planos do jogo; (4) o S14 e o S27 ate ao maximo da toma gravada (o ideal deles nao cabe na toma); (5) os outros momentos-chave ate ao ideal (o S18 e o S22 nao: ja tem >= 3 s no minimo); (6) leitura E5: o mapa real sozinho (S23b); (7) leitura E5: o mapa oficial (S05); (8) leitura E5: o triptico (S18); (9) leitura E5: \"Village saved!\" (S20); (10) leitura E5: a licao (S15); (11) leitura E5: \"Try again\" (S16); (12) leitura E5: o cartao final; (13) o resto (todos ate ao ideal). Encolhe pela ordem inversa. Os pisos medem-se no fotograma do corte. A 2.1 palavras/s: 175 s (minimo E4 157.0 s, ideal E5 inteiro 177.6 s); 27 frases, 273 palavras ditas."
+  },
+  "captureSpec": {
+    "summary": "O motor (Playwright + Chromium com --use-angle=d3d11 --ignore-gpu-blocklist --enable-gpu, um browser de cada vez) le \"runs\" e, para cada plano de cinema, shots[i].capture. Cada run e um carregamento da pagina com um relogio virtual; dentro de um run os planos (segments) sao capturados por ordem de tempo de jogo.",
+    "output": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "deviceScaleFactor": 2,
+      "frame": [
+        3840,
+        2160
+      ],
+      "fps": 30,
+      "format": "png (CDP Page.captureScreenshot) por pipe para ffmpeg",
+      "intermediate": "ffmpeg -f image2pipe -framerate 30 -i - -vf \"scale=out_color_matrix=bt709:out_range=tv,format=yuv444p\" -c:v libx264 -preset slow -crf 8 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv video/public/cinema/<id>[-<toma>].mp4",
+      "sidecar": "video/public/cinema/<id>[-<toma>].json: ancoras medidas, pose por fotograma, posicoes dos marcadores e cliques, metricas de particulas, verificacoes do estado do jogo",
+      "uiStills": "DSF 4, HUD visivel, #game escondido e fundo #15110e so durante o screenshot do elemento; PNG em video/public/stills/<id>.png"
+    },
+    "clock": "addInitScript antes dos modulos: performance.now, Date.now (epoca fixa + tempo virtual), requestAnimationFrame/cancelAnimationFrame, setTimeout/clearTimeout, setInterval/clearInterval passam a usar um relogio virtual que so o motor avanca; Math.random = mulberry32(runs[r].randomSeed, por omissao 1960). Um fotograma de video avanca speed/30 s de jogo em n = ceil((speed/30)/(1/24)) sub-ticks iguais (1x: 1 tick de 1/30; 2.5x: 2 ticks de 1/24); nunca um tick > 1/24 s enquanto se captura (o jogo corta dt em 0.1). Cada sub-tick: avancar o relogio -> correr os timers vencidos por ordem -> aplicar a pose da camara desse instante -> chamar os callbacks de rAF (o jogo desenha) -> pausar e posicionar todas as document.getAnimations() no tempo virtual. Depois do ultimo sub-tick: esperar 2 rAF nativos e tirar o PNG. Entre planos do mesmo run pode haver avanco rapido (ticks <= 0.1 s, sem capturar), voltando a ticks normais >= 2 s antes do handle seguinte; nos grupos de motion control (AB, TRI) nunca ha avanco rapido e o calendario de ticks e igual em todas as tomas.",
+    "cameraControl": "Captura apenas, sem mudar o jogo: game.controls.enabled = false e game.controls.update = () => false; logo a seguir a import(\"/src/render/main.js\") instala-se um embrulho em renderer.render que aplica a pose (assim, quando a cena do cigarro embrulha por cima, o embrulho dela corre primeiro e a nossa pose ganha). A pose aplica-se tambem antes dos callbacks de rAF, para os marcadores HTML serem projetados com a camara do fotograma. camera.mode \"game\" = sem override (S10).",
+    "pose": "Tempo do plano t (s de video). tLast = t do ultimo keyframe; s = timeEase(min(t,tLast)/tLast) x tLast (\"ramp\" = velocidade constante com rampas seno de \"in\" e \"out\" s). position e target: Hermite cubica com nos nos tempos dos keyframes e tangentes (p[k+1]-p[k-1])/(t[k+1]-t[k-1]); nas pontas diferenca de um lado, ou zero se startAtRest/endAtRest (so com timeEase linear). fov e up: a mesma Hermite com tangente zero nas pontas (up normalizado). camera.position = position; camera.up = up; camera.lookAt(target); deriva: rodar yaw e pitch locais por A1 sin(2 pi f1 (t+offset) + phi) + A2 sin(2 pi f2 (t+offset) + phi2), fases de hash(seed); heli A = 0.25/0.08 graus, f = 0.12/0.5 Hz; drone 0.12/0.04, 0.15/0.6; tripod 0.06/0.02, 0.10/0.4; fadeOutLast = a amplitude vai a 0 nos ultimos N s. camera.fov = fov; updateProjectionMatrix(). hold.endSec = parado no ultimo keyframe. Handles (por omissao pre 0.5 s, post 1.0 s): a camara fica parada no 1.o/ultimo keyframe e o jogo continua a andar.",
+    "overlay": "hud \"hidden\": CSS injetado poe visibility:hidden (nao display:none, para nao mudar o layout) em todos os filhos de body exceto #game e .map-markers, e visibility:visible nos seletores de \"show\" (as barras, legenda e \"skip\" da cena do cigarro tambem); .map-marker.station escondido sempre no cinema; .map-marker.mystery e .lost so quando markers.mystery/lost = true (o jogo ainda os esconde por fase). hud \"game\": a pagina como o jogador a ve.",
+    "actions": "clickTile: page.mouse move/down/up no pixel do centro do quadrado projetado com a pose desse fotograma (o mesmo caminho do clique do jogador); confirmar expect em game.village.tiles e no #budget-value; se falhar, repetir com um desvio de 6 px (max 3) e registar. mouseClick: clique de rato real no centro do elemento (so com o HUD visivel). jsClick: element.click() (sem pointerdown: nao salta a cena do cigarro). key: page.keyboard.press. Nunca pointerdown nem Espaco durante a cena do cigarro, salvo nos runs de UI.",
+    "probes": "No arranque: gl.getParameter(ALIASED_POINT_SIZE_RANGE). Por fotograma: para cada THREE.Points do fireFx, tamanho pedido = aSize x uScale / -z (uScale = altura do buffer x 0.5 x proj[5]); guardar a fracao ponderada por alpha acima de 1.0x, 1.25x e 1.5x do limite, por camada (smoke, glow, flame, ember). exportMarkers: posicao no ecra de cada .map-marker visivel. exportMapCorners: projecao dos 4 cantos do mapa 32x32 no ultimo fotograma.",
+    "schema": {
+      "shots[i].capture (cinema)": {
+        "takes": "[{ run: <id em runs>, name: <rotulo>, extendSec?: s a mais so nesta toma }]",
+        "clock": "{ anchor: \"P0\"|\"L\"|\"T0\"|\"Tf\"|\"R\", from: s de jogo depois da ancora no fotograma 0, speed: 1|2.5 }",
+        "handles": "{ pre: s, post: s } (opcional; omissao 0.5 / 1.0)",
+        "camera": "{ mode?: \"keyframes\"|\"game\", keyframes: [{ t, position:[x,y,z], target:[x,y,z], fov, up?:[x,y,z] }], timeEase: \"linear\"|\"inOutSine\"|\"inOutCubic\"|\"outCubic\"|\"inCubic\"|{type:\"ramp\",in,out}, startAtRest?, endAtRest?, hold?:{endSec}, drift?:{profile:\"heli\"|\"drone\"|\"tripod\", seed, offset?, fadeOutLast?} }",
+        "overlay": "{ hud: \"hidden\"|\"game\", show: [seletores], markers: { mystery, lost, station } }",
+        "actions": "[{ t: s de video, do: \"clickTile\"|\"mouseClick\"|\"jsClick\"|\"key\", tile?:[x,y], selector?, key?, expect?, defines? }]",
+        "extras": "exportMarkers?, exportMapCorners?, fireFocus? e watch? (nomes de pontos, so para o ensaio)",
+        "derived": "fotogramas = round(durationSec x 30); fotograma i: t = i/30, tempo de jogo = ancora + from + t x speed. sameTakeAs: o plano e um troco de outra toma (takeOffsetSec)."
+      },
+      "shots[i].capture (ui-still)": "{ kind: \"element\", run, at: { anchor, from }, dsf: 4, selectors: [...], union?: true (caixa que junta todos), textContains?, mustNotContain? }",
+      "runs.<id>": "{ load: { plan: null|\"sensible\"|\"expert\" }, randomSeed?: 1960, steps: [{ at: \"<ancora>+s\", do, selector?|key?, defines? }], segments: [ids], group?: \"AB\"|\"TRI\", ui?: true }"
+    },
+    "example": {
+      "id": "S01",
+      "capture": {
+        "takes": [
+          {
+            "run": "nothing",
+            "name": "main"
+          }
+        ],
+        "clock": {
+          "anchor": "Tf",
+          "from": 1,
+          "speed": 1
+        },
+        "handles": {
+          "pre": 0.5,
+          "post": 1
+        },
+        "camera": {
+          "timeEase": "linear",
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                11,
+                10,
+                20.5
+              ],
+              "target": [
+                1.5,
+                5.4,
+                -5
+              ],
+              "fov": 21
+            },
+            {
+              "t": 6.4,
+              "position": [
+                6.5,
+                9.2,
+                18.5
+              ],
+              "target": [
+                0.2,
+                4.7,
+                -5.3
+              ],
+              "fov": 17
+            }
+          ],
+          "drift": {
+            "profile": "heli",
+            "seed": "S01"
+          }
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [],
+          "markers": {
+            "mystery": false,
+            "lost": false,
+            "station": false
+          }
+        },
+        "fireFocus": "T19_7",
+        "watch": [
+          "Q17_3",
+          "T19_5",
+          "T15_12",
+          "ST"
+        ]
+      },
+      "reading": "durationSec 6.4 -> 192 fotogramas (+15 de handle antes, +30 depois). Fotograma 0 = Tf+1.0 s de jogo; cada fotograma avanca 1/30 s num so tick. Pose: linear entre as duas keys (Hermite com 2 keys e sem repouso = reta), fov 21 -> 17 com tangentes zero (smoothstep), deriva de helicoptero com semente \"S01\" (a mesma do S27, o espelho). Saida: video/public/cinema/S01.mp4 + S01.json."
+    }
+  },
+  "runs": {
+    "nothing": {
+      "load": {
+        "plan": null
+      },
+      "steps": [
+        {
+          "at": "P0+0.5",
+          "do": "click",
+          "selector": "[data-do=\"start\"]",
+          "defines": "L"
+        },
+        {
+          "at": "L+3.0",
+          "do": "jsClick",
+          "selector": ".start-button",
+          "defines": "T0"
+        },
+        {
+          "at": "R+1.0",
+          "do": "jsClick",
+          "selector": ".result-card [data-do=\"look\"]"
+        }
+      ],
+      "segments": [
+        "S01",
+        "S02",
+        "S27"
+      ],
+      "note": "Noite sem plano: S01 e S02 a 1x, avanco rapido ate R+5.5, S27 a 1x no Look around."
+    },
+    "day-title": {
+      "load": {
+        "plan": null
+      },
+      "steps": [
+        {
+          "at": "P0+0.5",
+          "do": "click",
+          "selector": "[data-do=\"start\"]",
+          "defines": "L"
+        }
+      ],
+      "segments": [
+        "S03"
+      ]
+    },
+    "day-wind": {
+      "load": {
+        "plan": null
+      },
+      "steps": [
+        {
+          "at": "P0+0.5",
+          "do": "click",
+          "selector": "[data-do=\"start\"]",
+          "defines": "L"
+        }
+      ],
+      "segments": [
+        "S04",
+        "S23a"
+      ],
+      "note": "S04 a 1x desde L+3.0; avanco rapido; S23a a 1x desde L+16.0 (a mesma vista de cima, sem fogo)."
+    },
+    "day-tool": {
+      "load": {
+        "plan": null
+      },
+      "steps": [
+        {
+          "at": "P0+1.6",
+          "do": "click",
+          "selector": "[data-do=\"start\"]",
+          "defines": "L"
+        },
+        {
+          "at": "L+1.0",
+          "do": "key",
+          "key": "1"
+        }
+      ],
+      "segments": [
+        "S07",
+        "S08",
+        "S09"
+      ],
+      "note": "Clear brush escolhido com a tecla 1 (o brilho verde pulsa). S09 faz cliques reais: depois deste run a vila ja nao esta intacta. Captura (v2): o pulso do brilho segue o relogio da pagina (buildPanel.js: wave = (1+sin(2 pi t/1.6))/2, t = ms do rAF), nao o instante da tecla 1; por isso o clique em Prepare the village passou de P0+0.5 para P0+1.6 (L = 1.6667 s), e o pico cai em t=3.73 do S07 (\"glowing\", wave 1.00; antes 0.31)."
+    },
+    "sensible": {
+      "load": {
+        "plan": "sensible"
+      },
+      "steps": [
+        {
+          "at": "P0+0.5",
+          "do": "none",
+          "defines": "L"
+        },
+        {
+          "at": "L+7.2",
+          "do": "mouseClick",
+          "selector": ".start-button",
+          "defines": "T0"
+        },
+        {
+          "at": "R+1.0",
+          "do": "jsClick",
+          "selector": ".result-card [data-do=\"look\"]"
+        }
+      ],
+      "segments": [
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14"
+      ],
+      "note": "Retry com o plano sensato (sem briefing). O clique em Start disaster e um clique de rato real (o HUD esta visivel no S10)."
+    },
+    "ab-sensible": {
+      "load": {
+        "plan": "sensible"
+      },
+      "steps": [
+        {
+          "at": "P0+0.5",
+          "do": "none",
+          "defines": "L"
+        }
+      ],
+      "segments": [
+        "S17a"
+      ],
+      "group": "AB"
+    },
+    "ab-expert": {
+      "load": {
+        "plan": "expert"
+      },
+      "steps": [
+        {
+          "at": "P0+0.5",
+          "do": "none",
+          "defines": "L"
+        }
+      ],
+      "segments": [
+        "S17a"
+      ],
+      "group": "AB"
+    },
+    "expert-cig": {
+      "load": {
+        "plan": "expert"
+      },
+      "steps": [
+        {
+          "at": "P0+0.5",
+          "do": "none",
+          "defines": "L"
+        },
+        {
+          "at": "L+3.0",
+          "do": "jsClick",
+          "selector": ".start-button",
+          "defines": "T0"
+        }
+      ],
+      "segments": [
+        "S17b"
+      ]
+    },
+    "tri-nothing": {
+      "load": {
+        "plan": null
+      },
+      "steps": [
+        {
+          "at": "P0+0.5",
+          "do": "click",
+          "selector": "[data-do=\"start\"]",
+          "defines": "L"
+        },
+        {
+          "at": "L+3.0",
+          "do": "jsClick",
+          "selector": ".start-button",
+          "defines": "T0"
+        }
+      ],
+      "segments": [
+        "S18"
+      ],
+      "group": "TRI"
+    },
+    "tri-sensible": {
+      "load": {
+        "plan": "sensible"
+      },
+      "steps": [
+        {
+          "at": "P0+0.5",
+          "do": "none",
+          "defines": "L"
+        },
+        {
+          "at": "L+3.0",
+          "do": "jsClick",
+          "selector": ".start-button",
+          "defines": "T0"
+        }
+      ],
+      "segments": [
+        "S18"
+      ],
+      "group": "TRI"
+    },
+    "tri-expert": {
+      "load": {
+        "plan": "expert"
+      },
+      "steps": [
+        {
+          "at": "P0+0.5",
+          "do": "none",
+          "defines": "L"
+        },
+        {
+          "at": "L+3.0",
+          "do": "jsClick",
+          "selector": ".start-button",
+          "defines": "T0"
+        }
+      ],
+      "segments": [
+        "S18",
+        "S19"
+      ],
+      "group": "TRI"
+    },
+    "day-orbit": {
+      "load": {
+        "plan": null
+      },
+      "steps": [
+        {
+          "at": "P0+0.5",
+          "do": "click",
+          "selector": "[data-do=\"start\"]",
+          "defines": "L"
+        }
+      ],
+      "segments": [
+        "S21"
+      ]
+    },
+    "day-station": {
+      "load": {
+        "plan": null
+      },
+      "steps": [
+        {
+          "at": "P0+0.5",
+          "do": "click",
+          "selector": "[data-do=\"start\"]",
+          "defines": "L"
+        }
+      ],
+      "segments": [
+        "S26"
+      ],
+      "note": "So para o S26, que saiu do filme (ver \"alternates\"): nenhum plano usa este run."
+    },
+    "day-end": {
+      "load": {
+        "plan": null
+      },
+      "steps": [
+        {
+          "at": "P0+0.5",
+          "do": "click",
+          "selector": "[data-do=\"start\"]",
+          "defines": "L"
+        }
+      ],
+      "segments": [
+        "S28"
+      ]
+    },
+    "ui-day": {
+      "ui": true,
+      "load": {
+        "plan": null
+      },
+      "steps": [
+        {
+          "at": "P0+0.5",
+          "do": "click",
+          "selector": "[data-do=\"start\"]",
+          "defines": "L"
+        }
+      ],
+      "segments": [],
+      "note": "Passagem de UI (DSF 4, HUD visivel, sem capture=hq): so para conferir textos; nao entra no filme."
+    },
+    "ui-sensible": {
+      "ui": true,
+      "load": {
+        "plan": "sensible"
+      },
+      "steps": [
+        {
+          "at": "P0+0.5",
+          "do": "none",
+          "defines": "L"
+        },
+        {
+          "at": "L+2.0",
+          "do": "jsClick",
+          "selector": ".start-button",
+          "defines": "T0"
+        },
+        {
+          "at": "T0+0.5",
+          "do": "key",
+          "key": "Space"
+        }
+      ],
+      "segments": [
+        "S06",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "note": "Cartao do plano sensato. A cena do cigarro salta-se com Espaco (o salto do proprio jogo); o resultado nao muda."
+    },
+    "ui-expert": {
+      "ui": true,
+      "load": {
+        "plan": "expert"
+      },
+      "steps": [
+        {
+          "at": "P0+0.5",
+          "do": "none",
+          "defines": "L"
+        },
+        {
+          "at": "L+2.0",
+          "do": "jsClick",
+          "selector": ".start-button",
+          "defines": "T0"
+        },
+        {
+          "at": "T0+0.5",
+          "do": "key",
+          "key": "Space"
+        }
+      ],
+      "segments": [
+        "S20"
+      ]
+    }
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "source": "documentario:S01",
+      "scriptLines": [
+        1
+      ],
+      "durationSec": 6.6,
+      "kind": "cinema",
+      "run": "nothing",
+      "gameTime": "Noite sem plano, de Tf+1.0 a Tf+7.1 s, a 1x. O fogo desce a ravina desde (17,3); as casas da serra (19,5) e (20,6) acendem ~Tf+1.9; o quartel comeca a arder em Tf+6.9.",
+      "camera": "HELICOPTERO com teleobjetiva (65->80 mm): crab lateral para oeste a velocidade constante, a ~27 u (1.7 km) do assunto, com zoom otico lento. O caminho tem 7.0 s e o plano usa os primeiros 6.1 s (fica a 87% do caminho, fov ~17.2): e o mesmo voo, a mesma velocidade e a mesma deriva dos primeiros segundos do S27. Keyframes (mundo do jogo, fov vertical em graus): {t:0, position:[11,10,20.5], target:[1.5,5.4,-5], fov:21} -> {t:7, position:[6.5,9.2,18.5], target:[0.2,4.7,-5.3], fov:17}. Interpolacao hermite-time; timeEase linear; deriva heli (semente S01).",
+      "purpose": "Gancho no fotograma 0: a legenda (frase 1) ja esta no ecra e a voz entra a 0.3 s. \"these hills\" (t=4.21) cai sobre o fogo a descer a ravina. Diz-se \"these hills\" (o relevo e o real), nunca \"this fire\". O mesmo voo volta no S27 (espelho do fecho).",
+      "label": "Game footage · a what-if (no plan) / not the 2018 fire",
+      "caption": {
+        "pos": "bottom",
+        "instant": true,
+        "note": "a etiqueta \"Game footage · a what-if (no plan)\" / \"not the 2018 fire\" (v7, R1: a mesma 1.a linha do S27) le-se a 390 px desde o fotograma 0 e fica o S01 e o S02 inteiros; nenhum grafico do ICNF por cima"
+      },
+      "capture": {
+        "clock": {
+          "anchor": "Tf",
+          "from": 1,
+          "speed": 1
+        },
+        "camera": {
+          "timeEase": "linear",
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                11,
+                10,
+                20.5
+              ],
+              "target": [
+                1.5,
+                5.4,
+                -5
+              ],
+              "fov": 21
+            },
+            {
+              "t": 7,
+              "position": [
+                6.5,
+                9.2,
+                18.5
+              ],
+              "target": [
+                0.2,
+                4.7,
+                -5.3
+              ],
+              "fov": 17
+            }
+          ],
+          "drift": {
+            "profile": "heli",
+            "seed": "S01"
+          }
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [],
+          "markers": {
+            "mystery": false,
+            "lost": false,
+            "station": false
+          }
+        },
+        "fireFocus": "T19_7",
+        "watch": [
+          "Q17_3",
+          "T19_5",
+          "T15_12",
+          "ST"
+        ],
+        "takes": [
+          {
+            "run": "nothing",
+            "name": "main"
+          }
+        ],
+        "handles": {
+          "pre": 1,
+          "post": 2
+        }
+      }
+    },
+    {
+      "id": "S02",
+      "source": "documentario:S02",
+      "scriptLines": [
+        2
+      ],
+      "durationSec": 5.2,
+      "kind": "cinema",
+      "run": "nothing",
+      "gameTime": "A mesma noite sem plano, de Tf+8.0 a Tf+13.67 s, a 1x. O nucleo arde: quartel de Tf+6.9 a 9.4, capela ~Tf+10.6. As casas do lado leste (x 22-24) nunca ardem nesta noite.",
+      "camera": "DRONE a altura dos telhados (33 mm), a MESMA altura da proposta (a lente nao desce: a 0.6 u do chao a fila (25,19) tapa o nucleo; medido): travelling para norte ao longo das casas intactas do lado leste, a olhar para oeste para o nucleo em chamas, no terco de tras. Keyframes (mundo do jogo, fov vertical em graus): {t:0, position:[10.5,4.6,3.5], target:[2.5,4.2,-2], fov:40} -> {t:5.67, position:[10,4.8,1], target:[2,4.6,-3.5], fov:40}. Interpolacao hermite-time; timeEase linear; deriva drone (semente S02).",
+      "purpose": "\"347 people had to leave. No one died.\": casas intactas a frente, o fogo atras. Pausa de 0.3 s depois de \"leave\"; \"No one died\" em t=4.08; depois (v10, N1) ~0.75 s so com o som da noite antes do corte para o dia (a pausa antes da frase 3 passou de 0.5 para 0.9 s; o corte do S03 continua preso ao inicio da 3, por isso o S02 cresce no fim: 5.60 s dos 5.67 s gravados a 2.1, sem handle). A legenda 2 sai 0.5 s depois da voz e os ultimos ~0.25 s do plano ficam sem legenda. Elastica: numa voz lenta e das primeiras a encolher (nivel 0, ate 0.5 s).",
+      "label": "Game footage · a what-if (no plan) / not the 2018 fire",
+      "caption": {
+        "pos": "bottom"
+      },
+      "capture": {
+        "clock": {
+          "anchor": "Tf",
+          "from": 8,
+          "speed": 1
+        },
+        "camera": {
+          "timeEase": "linear",
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                10.5,
+                4.6,
+                3.5
+              ],
+              "target": [
+                2.5,
+                4.2,
+                -2
+              ],
+              "fov": 40
+            },
+            {
+              "t": 5.667,
+              "position": [
+                10,
+                4.8,
+                1
+              ],
+              "target": [
+                2,
+                4.6,
+                -3.5
+              ],
+              "fov": 40
+            }
+          ],
+          "drift": {
+            "profile": "drone",
+            "seed": "S02"
+          }
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [],
+          "markers": {
+            "mystery": false,
+            "lost": false,
+            "station": false
+          }
+        },
+        "fireFocus": "T15_14",
+        "watch": [
+          "T23_15",
+          "T15_14",
+          "ST",
+          "CHAPEL"
+        ],
+        "takes": [
+          {
+            "run": "nothing",
+            "name": "main"
+          }
+        ],
+        "handles": {
+          "pre": 1,
+          "post": 2
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "source": "documentario:S03",
+      "scriptLines": [
+        3
+      ],
+      "durationSec": 7.067,
+      "kind": "cinema",
+      "run": "day-build",
+      "gameTime": "Carga nova (?seed=1960), briefing fechado com [data-do=start]. De L+3.0 a L+10.07, a 1x, de dia, sem plano, sem ferramenta, sem marcadores.",
+      "camera": "GRUA COM REVELACAO (31->35 mm), que entra ja em movimento (rampa de 0.3 s) e abranda nos ultimos 3.2 s: parte rente aos pinhais do sul a olhar para os telhados de Alcorvim, sobe 7 u, inclina para cima e recua ate ao vale inteiro com a serra e o santuario da Peninha. Medido (guiao/s03.mjs): a Peninha entra no quadro em t=1.3 e esta a 6% da altura em t=2.96 (\"game\"); pan max 3.5 graus/s, variacao max 0.47. O titulo \"Same Night\" entra no ceu em \"game\". Keyframes (mundo do jogo, fov vertical em graus): {t:0, position:[-0.5,2.3,19.5], target:[-0.5,2,10], fov:42} -> {t:7.07, position:[0.5,9,23], target:[-3,9,-18], fov:38}. Interpolacao hermite-time; timeEase ramp(in 0.3 s, out 3.2 s); deriva drone (semente S03).",
+      "purpose": "\"What you just saw is a game\" e dita como confirmacao calma (a etiqueta \"Game footage\" ja esta no ecra), nao como revelacao. \"game\" em t=2.96 = o titulo; \"villages near forests\" em t=5.13, com a grua ainda a subir.",
+      "label": "Game footage",
+      "caption": {
+        "pos": "bottom"
+      },
+      "capture": {
+        "clock": {
+          "anchor": "L",
+          "from": 3,
+          "speed": 1
+        },
+        "camera": {
+          "timeEase": {
+            "type": "ramp",
+            "in": 0.3,
+            "out": 3.2
+          },
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                -0.5,
+                2.3,
+                19.5
+              ],
+              "target": [
+                -0.5,
+                2,
+                10
+              ],
+              "fov": 42
+            },
+            {
+              "t": 7.067,
+              "position": [
+                0.5,
+                9,
+                23
+              ],
+              "target": [
+                -3,
+                9,
+                -18
+              ],
+              "fov": 38
+            }
+          ],
+          "drift": {
+            "profile": "drone",
+            "seed": "S03"
+          }
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [],
+          "markers": {
+            "mystery": false,
+            "lost": false,
+            "station": false
+          }
+        },
+        "watch": [
+          "LARGO",
+          "ST",
+          "T10_0",
+          "PENINHA"
+        ],
+        "takes": [
+          {
+            "run": "day-title",
+            "name": "main"
+          }
+        ],
+        "handles": {
+          "pre": 1,
+          "post": 2
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "source": "produto:S04+S05a",
+      "scriptLines": [
+        4,
+        5
+      ],
+      "durationSec": 8.367,
+      "kind": "cinema",
+      "run": "day-build",
+      "gameTime": "Carga nova, de L+3.0 a L+11.7, a 1x, de dia, sem plano, sem ferramenta, sem marcadores. Vento da previsao (passo 0: de norte, 33 km/h, rajadas 68): a manga do quartel estica-se para sul e os riscos de vento correm para sul. O mesmo run da depois o S23a (L+16).",
+      "camera": "v4: REGRA DA LENTE (so neste plano): os segmentos das riscas de vento do jogo a menos de 2.0 u da camara nao se desenham e entre 2.0 e 3.0 u desvanecem (a camara de cinema voa dentro da camada das riscas; em qualquer momento ha riscas a passar a ~0.2-1 u da lente, que viram manchas brancas de centenas de pixeis: sonda scripts/cinema/streak-probe.mjs e streak-score.mjs). As outras riscas ficam como no jogo e mostram a direcao do vento. O sidecar conta por fotograma quantas riscas a regra escondeu (frames[].lens). v3: abre mais atras e mais alto (lente 40, a olhar 4 graus mais para baixo): a manga em cima e a base do quartel acima da legenda; grua a partir de 2.6 s com uma pose intermedia (t=6.6) antes da vista de cima com o norte em cima (pico ~11.6 px/fotograma a 1080p). UM SO TAKE: abre baixo e perto da manga de vento do quartel, quase parado (0-2.6 s, a manga a ~51% da largura); grua a subir por cima do quartel e da orla norte a partir de 2.6 s, com \"And this real village\"; continua ate a vista de cima com o norte em cima e o mapa 32x32 a encher a altura do quadro (distancia 44 < nevoeiro de dia 70). O vetor up passa de +y para -z entre k2 e k3. Escala <= 1.2 oitavas/s. Keyframes (mundo do jogo, fov vertical em graus): {t:0, position:[7.2,4.4,3.4], target:[4.6,4.8,0.6], fov:34} -> {t:2.6, position:[7,4.9,3.6], target:[4.6,4.9,0.6], fov:34} -> {t:5, position:[5,12,5], target:[1.4,3.6,-2.2], fov:38} -> {t:8.2, position:[0,46.6,0.05], target:[0,2.6,0], fov:40, up:[0,0,-1]}. Interpolacao hermite-time; timeEase linear; parte do repouso, acaba em repouso; parado 0.5 s no ultimo keyframe; deriva drone (semente S04, apaga-se nos ultimos 1 s). Captura (v2): o alvo de k0/k1 subiu 0.5 u (4.3->4.8, 4.4->4.9) porque a manga real fica a ~y 5.3 (o ponto SOCK 4.4 era estimado) e no 1.o 4K saia cortada no topo do quadro; agora fica inteira a 21-30% da altura.",
+      "purpose": "\"That night's real wind\" na manga (pausa de 0.4 s depois de \"wind\"; \"And\" em t=2.44); a vista de cima (norte em cima, a mesma area dos mapas oficiais) liga o 3D a prova: a dissolucao para o S05 comeca em \"burn\" (t=8.49). v16 (N1): o texto das 3 linhas da pilula comeca em x 64 (padding 24 px a esquerda, 12 px a direita; era 18/18): na mesma vertical de \"Game footage\". A folga a manga do vento medida fotograma a fotograma (review-v16/CORRECOES.md, N1).",
+      "label": "Game footage + UMA pilula de fontes (v15, S1): \"Wind: real 2018 weather data\" de +0.3 s ate 5.5 s e, desde \"And this real village\", por baixo, \"Malveira da Serra: real map data\" / \"Fire station: added for the game\"",
+      "caption": {
+        "pos": "bottom",
+        "note": "v11: a frase 5 e um so cartao de 2 linhas (\"Our fire is checked against / the official map of what really burned.\"), por cima da dissolucao; sem numero"
+      },
+      "capture": {
+        "clock": {
+          "anchor": "L",
+          "from": 3,
+          "speed": 1
+        },
+        "camera": {
+          "timeEase": "linear",
+          "startAtRest": true,
+          "endAtRest": true,
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                7.54,
+                4.6,
+                3.76
+              ],
+              "target": [
+                4.6,
+                4.45,
+                0.6
+              ],
+              "fov": 40
+            },
+            {
+              "t": 2.6,
+              "position": [
+                7.34,
+                5.1,
+                3.96
+              ],
+              "target": [
+                4.6,
+                4.55,
+                0.6
+              ],
+              "fov": 40
+            },
+            {
+              "t": 4.8,
+              "position": [
+                5.4,
+                10.5,
+                5.4
+              ],
+              "target": [
+                1.6,
+                3.6,
+                -2
+              ],
+              "fov": 38
+            },
+            {
+              "t": 6.6,
+              "position": [
+                2,
+                26,
+                3
+              ],
+              "target": [
+                0.4,
+                3,
+                -0.6
+              ],
+              "fov": 39,
+              "up": [
+                0,
+                0.5,
+                -0.866
+              ]
+            },
+            {
+              "t": 8.2,
+              "position": [
+                0,
+                46.6,
+                0.05
+              ],
+              "target": [
+                0,
+                2.6,
+                0
+              ],
+              "fov": 40,
+              "up": [
+                0,
+                0,
+                -1
+              ]
+            }
+          ],
+          "hold": {
+            "endSec": 0.5
+          },
+          "drift": {
+            "profile": "drone",
+            "seed": "S04",
+            "fadeOutLast": 1
+          }
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [],
+          "markers": {
+            "mystery": false,
+            "lost": false,
+            "station": false
+          },
+          "lensStreaks": {
+            "near": 2,
+            "far": 3
+          }
+        },
+        "exportMapCorners": true,
+        "watch": [
+          "SOCK",
+          "ST",
+          "T16_10",
+          "Q17_3"
+        ],
+        "takes": [
+          {
+            "run": "day-wind",
+            "name": "main"
+          }
+        ],
+        "handles": {
+          "pre": 1,
+          "post": 2
+        }
+      },
+      "edit": {
+        "overlays": [
+          "UMA pilula de fontes por baixo da etiqueta, no canto de cima a esquerda (v15, S1): a linha \"Wind: real 2018 weather data\" fica de 0.3 s ate 5.5 s (opaca ~4.9 s; no v14 so ~1.3 s, porque saia em \"and\"); em \"And this\" a caixa cresce para baixo e para a largura da linha mais comprida em 0.35 s e entram por baixo \"Malveira da Serra: real map data\" / \"Fire station: added for the game\" (o texto, o tamanho e o tempo destas linhas nao mudam). O padding dos lados passou de 22 para 18 px: a caixa de 3 linhas acaba em x ~661, y ~271 e so existe depois de \"and\", quando a manga do vento ja esta a direita de x ~677 (folga >= 16 px em todos os fotogramas; medido no clip, review-v15/CORRECOES.md, S1)."
+        ],
+        "transitionOut": {
+          "type": "dissolve",
+          "frames": 12,
+          "centeredOnCut": true
+        },
+        "screenText": [
+          "Game footage",
+          "Wind: real 2018 weather data",
+          "Malveira da Serra: real map data",
+          "Fire station: added for the game"
+        ]
+      }
+    },
+    {
+      "id": "S05",
+      "source": "documentario:S05 + produto:S05b",
+      "scriptLines": [
+        5
+      ],
+      "durationSec": 4.867,
+      "kind": "graphic",
+      "run": "n/a",
+      "gameTime": "n/a",
+      "camera": "Remotion ProofMini (src/scenes/Proof.tsx + src/data/proof.json) a 4K vetorial. Dissolucao de 12 fotogramas centrada no corte, 0.25 s depois de \"official map\": o mapa ICNF comeca alinhado ao quadrado 32x32 da ultima imagem do S04 (cantos exportados pelo motor) e assenta AO CENTRO (0.25-0.8 s), 640 px (quadrado de 20 px), num PREENCHIMENTO vermelho (o mesmo vermelho do S23b), sem contorno; o titulo \"What really burned\" entra em 0.5-0.8 s. Push vetorial 1.00 -> 1.03. v12 (S1): sairam o 2.o mapa (\"Our fire, real wind\"), a bussola e a linha creme (dois mapas em 4.2 s, antes de se perceber o jogo; a linha creme nao tinha explicacao). Sem numeros (v11, E4).",
+      "purpose": "A prova em poucos segundos, sem numeros: o fogo do jogo e verificado contra o mapa oficial do que ardeu. Uma so imagem: o mapa oficial, que volta no S23b (o mesmo vermelho) com a linha do nosso fogo por cima. regra de leitura (v11, E4): W = 3, precisa 3.00 s, tem 3.04 s a 2.1 palavras/s (o tempo vem da pausa antes da frase 6). v17 (E5, respiro): ecra que nao e o jogo: a pausa antes da frase 7 0.99 s no minimo (E4), 1.99 s no ideal (E5), 1.99 s a 2.1 palavras/s.",
+      "label": "What really burned",
+      "caption": {
+        "pos": "bottom",
+        "note": "v11: um so cartao de 2 linhas, \"Our fire is checked against / the official map of what really burned.\" (comeca no S04)"
+      },
+      "edit": {
+        "transitionIn": {
+          "type": "dissolve",
+          "frames": 12,
+          "centeredOnCut": true
+        },
+        "screenText": [
+          "What really burned"
+        ]
+      }
+    },
+    {
+      "id": "S06",
+      "source": "documentario:S06 / produto:S06",
+      "scriptLines": [
+        6
+      ],
+      "durationSec": 0,
+      "kind": "ui-still",
+      "run": "sensible",
+      "gameTime": "Cartao do fim do plano sensato, em R+1.5 s (barras ja cheias).",
+      "camera": "Still do jogo a DSF 8 (public/stills/hd/S06.png), recortado a direita das barras e por baixo do titulo do cartao (o recorte comeca em y 232): ficam os tres nomes (Your plan; Doing nothing + \"Fire station lost\"; Expert plan) e as barras; saem o titulo do cartao, os numeros e as estrelas (so aparecem no triptico S18). Escala 0.48 (0.499 com o push). Push 1.00 -> 1.04; as linhas 2 e 3 revelam-se em 0.35 e 0.75 s. v12 (M3): por cima da coluna das barras, fora do recorte, o rotulo do VIDEO \"Houses saved\" (creme, 56 px, peso 600, centrado em x 1181, a acabar em y 222), que entra com as barras (0-0.3 s): no jogo (src/render/ui/hud.js, compareSection) cada barra e \"casas salvas / total\"; sao as palavras das caixas do triptico.",
+      "purpose": "\"After the fire, you compare three plans.\": o verbo diz o que se faz; os tres nomes leem-se no cartao e o rotulo diz o que as barras medem (v12, M3). regra de leitura (v11, E4): W = 11, precisa 5.17 s, tem 5.21 s a 2.1 palavras/s (pausa antes da 7). v15 (E6): SAIU DO VIDEO com a frase 6 (decisao do estudante, 02/12, opcao B de review-v14/E5-opcoes.md): o S05 corta direto para o S07; o triptico (S18) mostra os tres planos. O id S06 nao se reaproveita; o componente S06ThreePlans (src/scenes/Cards.tsx) fica no codigo sem uso.",
+      "label": "Game screen (canto) + o rotulo do video \"Houses saved\" por cima das barras",
+      "caption": {
+        "pos": "bottom"
+      },
+      "capture": {
+        "kind": "element",
+        "at": {
+          "anchor": "R",
+          "from": 1.5
+        },
+        "dsf": 4,
+        "selectors": [
+          ".result-card .result-compare > .story-heading",
+          ".result-card .result-compare > .compare-row"
+        ],
+        "union": true,
+        "run": "ui-sensible"
+      },
+      "edit": {
+        "screenText": [
+          "Houses saved",
+          "Your plan",
+          "Doing nothing",
+          "Fire station lost",
+          "Expert plan"
+        ]
+      },
+      "removed": "v15 (E6)"
+    },
+    {
+      "id": "S07",
+      "source": "documentario:S07",
+      "scriptLines": [
+        7
+      ],
+      "durationSec": 6.333,
+      "kind": "cinema",
+      "run": "day-build",
+      "gameTime": "Carga nova, Clear brush escolhido com a tecla 1 (run day-tool). De L+3.0 a L+7.83, a 1x: o brilho verde pulsa (periodo 1.6 s) nas faixas que a lei manda limpar; os cadeados do Parque ficam mais visiveis. Sem marcadores. O pulso segue o relogio da pagina (ver a nota do run day-tool): o pico cai em t=3.73 (\"glowing\"). v7 (R3b): medido no clip novo SO nos quadrados da banda (mascara dos quadrados que brilham, sem as bordas): pico contra vale 9.0% (ajuste a um seno de 1.6 s; bruto 9.3%), pico em t=3.74 -> \"glowing\" fica (regra: >= 8%). No clip do v6, com a mesma mascara: 9.6% (os +-1.8% de antes eram de um recorte que misturava casas, estradas e Parque).",
+      "camera": "v7 (R3): DRONE obliquo a meia altura (12-13 u acima do chao, ~14 u do alvo), a SUL da banda, por cima das casas da Malveira, a olhar para norte; travelling lento de oeste para leste (3.5 u em 4.83 s, 0.79 u/s; pan maximo 1.5 graus/s) com um arco leve (o alvo anda 2.6 u). Em t=3.73 a banda da lei atravessa o quadro (69-79% da largura): em cima o Parque com cadeados e a linha creme da orla, em baixo e a direita as casas. Diferente do S08 (alto, largo, de sudeste, os seis \"?\"): aqui a banda e o assunto e a camara anda ao longo dela, para leste, para onde o S08 comeca. Nenhum centro de quadrado da banda fica por baixo da etiqueta (em cima a esquerda, so Parque) nem da legenda (em baixo), em nenhum fotograma do plano (overlays.json S07Band; check-captions). Keyframes (mundo do jogo, fov vertical em graus): {t:0, position:[-4,15.13,7.5], target:[-4.5,5.49,-5.7], fov:37} -> {t:4.833, position:[-0.5,15.76,7], target:[-1.9,4.34,-6], fov:36}. Interpolacao hermite-time; timeEase ramp(in 0 s, out 0.6 s); deriva drone (semente S07). Sonda das riscas: a mais perto a 10.8 u da lente (0 fotogramas a < 3.5 u). Antes (v6): drone a 4.5-5.8 u do chao, os quadrados enchiam o quadro como um xadrez e a orla ficava por tras da etiqueta.",
+      "purpose": "\"Portugal's law says where to clear brush: the glowing strips.\": a lei diz ONDE limpar (nao proibe o resto: o cadeado do Parque e uma escolha do jogo e nao se diz). v7: a faixa le-se como UMA faixa entre o Parque e as casas; o pico do pulso verde cai em \"glowing\" (t=3.73). v8 (N1): a etiqueta tem 2 linhas: a lei a volta das aldeias (100 m) contra o que o jogo deixa limpar (ate ~130 m; devpost, linhas 156 e 311-312). Os 50 m das casas e os 10 m das estradas ficam no devpost (eram 3 linhas densas, 6-7 px de letra a 320 px, ao mesmo tempo que uma legenda de 2 linhas). \"the law: ... · the game: ...\" media 1082 px (mais larga do que a caixa do v7, 1098 px, com as margens): fica a forma curta (929 px). v12 (S3, E4 \"menos numeros\"): a etiqueta perdeu os metros (\"law: 100 m around villages · game: up to ~130 m\": a voz nao os diz; ficam no Devpost, linhas 156 e 311-312); a ressalva de honestidade continua (as faixas sao a lei simplificada pelo jogo). v13 (S2): os jurados sao canadianos; o proprio jogo faz a ponte (data/levels/sintra.json, o cartao \"The law\"; data/quiz.json): a linha \"FireSmart Canada: similar advice\" (\"advice\", nunca \"law\" nem \"the same\"; sem numeros, sem voz e sem tempo novo). Pedida como 3.a linha; com 3 linhas a caixa (40-742 x 36-203) ficava a 6 px da faixa (67 de 205 fotogramas < 16 px, k 132-200): \"Game footage\" juntou-se a 1.a linha (como no S01/S17a). Caixa 40-1020 x 36-154; folga minima a faixa 48 px em todos os fotogramas (k 0-204). v15 (E6): o S07 vem agora logo a seguir ao S05 (o mapa oficial). v15 (N2): a 2.a linha da etiqueta (\"FireSmart Canada: similar advice\") entra 1.5 s depois do corte, em 0.3 s (E5: uma coisa de cada vez; no corte entram so a 1.a linha e a legenda). A caixa tem as 2 linhas desde o corte (nao salta) e a folga a faixa que brilha (48 px) fica igual. v15 (E6): o S07 vem agora logo a seguir ao S05 (o mapa oficial). v17 (E5, respiro): plano do jogo com coisas novas: a pausa antes da frase 8 0.30 s no minimo (E4), 1.55 s no ideal (E5), 1.53 s a 2.1 palavras/s (a imagem fica 1.50 s depois do fim da frase, antes do corte); a toma gravada da no maximo 2.00 s de pausa.",
+      "label": "Game footage · the law, simplified for the game / FireSmart Canada: similar advice",
+      "caption": {
+        "pos": "bottom"
+      },
+      "capture": {
+        "clock": {
+          "anchor": "L",
+          "from": 3,
+          "speed": 1
+        },
+        "camera": {
+          "timeEase": {
+            "type": "ramp",
+            "in": 0,
+            "out": 0.6
+          },
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                -4,
+                15.13,
+                7.5
+              ],
+              "target": [
+                -4.5,
+                5.49,
+                -5.7
+              ],
+              "fov": 37
+            },
+            {
+              "t": 4.833,
+              "position": [
+                -0.5,
+                15.76,
+                7
+              ],
+              "target": [
+                -1.9,
+                4.34,
+                -6
+              ],
+              "fov": 36
+            }
+          ],
+          "drift": {
+            "profile": "drone",
+            "seed": "S07"
+          }
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [],
+          "markers": {
+            "mystery": false,
+            "lost": false,
+            "station": false
+          }
+        },
+        "watch": [
+          "T16_10",
+          "T19_10",
+          "T17_13",
+          "Q20_10"
+        ],
+        "takes": [
+          {
+            "run": "day-tool",
+            "name": "main"
+          }
+        ],
+        "handles": {
+          "pre": 1,
+          "post": 2
+        }
+      },
+      "edit": {
+        "screenText": [
+          "Game footage · the law, simplified for the game",
+          "FireSmart Canada: similar advice"
+        ]
+      }
+    },
+    {
+      "id": "S08",
+      "source": "produto:S08",
+      "scriptLines": [
+        8
+      ],
+      "durationSec": 5.8,
+      "kind": "cinema",
+      "run": "day-build",
+      "gameTime": "O mesmo run do S07 (ferramenta ainda escolhida), de L+7.85 a L+12.15, a 1x. Os \"?\" (.map-marker.mystery, do proprio jogo) aparecem aqui pela primeira vez.",
+      "camera": "REVELACAO: abre perto do \"?\" (20,10), por cima do quartel, e recua a subir abrindo a lente (dolly + fov 40->50) ate os seis \"?\" estarem no quadro. rampa lenta (in 2.0 s, out 1.4 s; mais lenta a arrancar do que o seno): ate \"mark\" (t=1.07) a camara so fez ~12% do caminho e o \"?\" fica nitido e quase parado ao centro; o 6.o \"?\" entra em \"could land\" (t=3.24). Medido (guiao/s08.mjs): escala max 0.84 oitavas/s (limite 1.2; o inOutCubic dava 1.39), pan max 5.3 graus/s. Keyframes (mundo do jogo, fov vertical em graus): {t:0, position:[7.2,6.4,-2], target:[4.5,3.9,-5.6], fov:40} -> {t:4.1, position:[5,13.5,6.5], target:[-1.5,5.5,-8], fov:50}. Interpolacao hermite-time; timeEase ramp(in 2 s, out 1.4 s); parado 0.2 s no ultimo keyframe; deriva drone (semente S08).",
+      "purpose": "De um \"?\" para todos: os sitios onde o cigarro pode cair, nas estradas da serra. v17 (E5, respiro): plano do jogo com coisas novas: a pausa antes da frase 9 0.30 s no minimo (E4), 1.55 s no ideal (E5), 1.51 s a 2.1 palavras/s (a imagem fica 1.48 s depois do fim da frase, antes do corte); a toma gravada da no maximo 1.98 s de pausa. v19 (S1): no plano largo os aneis dos \"?\" quase desapareciam a 390 px (Q_RING: um anel de ~22 px com um traco de ~1.4 px; o \"?\" do jogo e um disco amarelo de ~5 px, igual aos cadeados do Parque). O S08 passa a ter o seu anel (S08_RING em src/scenes/Play.tsx): raio 64 px, traco laranja 11 px, contorno escuro 3.25 px de cada lado a 0.72 de opacidade, e depois de assentar fica a 0.92 (era 0.6); o tracejado continua proporcional ao traco. A 390 px: anel de ~26 px, traco ~2.2 px. Sem pulsos novos, sem preenchimento; o clip, a camara, os tempos e o texto nao mudam. O anel de baixo (o \"?\" perto do quartel) acaba em y ~857, acima da legenda 8 (y ~865); nenhum anel toca na etiqueta \"Game footage\" (folga minima 55 px; scripts/check-captions.mjs).",
+      "label": "Game footage",
+      "caption": {
+        "pos": "bottom"
+      },
+      "capture": {
+        "clock": {
+          "anchor": "L",
+          "from": 7.85,
+          "speed": 1
+        },
+        "camera": {
+          "timeEase": {
+            "type": "ramp",
+            "in": 2,
+            "out": 1.4
+          },
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                7.2,
+                6.4,
+                -2
+              ],
+              "target": [
+                4.5,
+                3.9,
+                -5.6
+              ],
+              "fov": 40
+            },
+            {
+              "t": 4.1,
+              "position": [
+                5,
+                13.5,
+                6.5
+              ],
+              "target": [
+                -1.5,
+                5.5,
+                -8
+              ],
+              "fov": 50
+            }
+          ],
+          "hold": {
+            "endSec": 0.2
+          },
+          "drift": {
+            "profile": "drone",
+            "seed": "S08"
+          }
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [],
+          "markers": {
+            "mystery": true,
+            "lost": false,
+            "station": false
+          }
+        },
+        "exportMarkers": true,
+        "watch": [
+          "Q20_10",
+          "Q20_7",
+          "Q20_5",
+          "Q17_3",
+          "Q22_1",
+          "Q5_9"
+        ],
+        "takes": [
+          {
+            "run": "day-tool",
+            "name": "main"
+          }
+        ],
+        "handles": {
+          "pre": 1,
+          "post": 2
+        }
+      }
+    },
+    {
+      "id": "S09",
+      "source": "produto:S09",
+      "scriptLines": [
+        9
+      ],
+      "durationSec": 9.633,
+      "kind": "cinema",
+      "run": "day-build",
+      "gameTime": "v4: 0.5 s mais cedo (L+11.65), para nenhuma risca de vento passar a menos de 3.2 u da lente (sonda: no v3, em L+12.15, uma passava a 2.9 u durante 6 fotogramas). O mesmo run, de L+11.65 a L+19.55, a 1x, Clear brush escolhido. 6 cliques REAIS no canvas (todos em quadrados de mato \"B\", com a ferramenta Clear brush: a voz diz \"You clear brush\" e o ecra mostra isso), no pixel do centro do quadrado projetado com a camara desse fotograma: (20,9) t=0.56, (20,10) t=1.23, (18,11) t=2.79, (17,11) t=3.46, (14,9) t=5.59, (13,9) t=6.26. Entre cliques o rato fica no ceu.",
+      "camera": "v3: o mesmo travelling, mais alto (+1.9 u), mais atras e com lente mais aberta (44 -> 42), para a faixa limpa se ler entre os \"?\" e as casas; assenta no ultimo segundo. TRAVELLING lateral para oeste ao longo da orla norte, 2.6-3.7 u acima dos telhados, a olhar para nor-noroeste: cada quadrado clicado passa pelo terco central no instante do clique, com os \"?\" (20,10)/(20,7) encosta acima. A bussola do vento (#wind) e o porta-moedas (#budget) do PROPRIO jogo ficam visiveis (a bussola roda com esta camara). Keyframes (mundo do jogo, fov vertical em graus): {t:0, position:[7,6.9,-1.2], target:[4.2,3.7,-6.2], fov:36} -> {t:3.8, position:[3.6,7,-1.6], target:[1.6,3.6,-5.2], fov:36} -> {t:7.6, position:[0.4,7.2,-1.8], target:[-2,4.6,-7.6], fov:34}. Interpolacao hermite-time; timeEase ramp(in 0.4 s, out 0.6 s); parado 0.3 s no ultimo keyframe; deriva drone (semente S09). v15 (E5): o S09 entra nos planos do jogo: fica 1.52 s depois da frase 9 (v14: 0.28 s), no handle de depois que ja estava gravado (a camara esta parada desde o ultimo keyframe; o contorno creme da parcela limpa segue os pontos do mundo ate k 296 e fica ate a dissolucao para o S10). O plano usa 289 de 297 fotogramas (kCut 0); a dissolucao de saida (5) e a cauda do som (8) cabem. Sem seta nem rotulo novo, sem regravar.",
+      "purpose": "A decisao do jogador e a sua razao. \"You clear brush\" nos 2 primeiros cliques; \"question marks\" em t=2.37-3.24, com (20,7) e (20,10) ainda no quadro (saem ~2.9 e ~3.5 s; confirmar na 1.a passagem) e o 3.o clique (2.79); \"because the wind comes from the north\" (t=4.55) com os cliques 5 e 6 e a bussola. Reserva gravada na mesma sessao: \"You clear brush here, because the wind comes from the north.\" v12 (S3): a etiqueta perdeu o \"6\" e o \"44\" (a voz nao os diz): \"a few of the plan's clicks\". v12 (S6): o som do jogo do S09 toca em duas pistas (S09-amb, o vento, com o ducking de sempre; S09-sfx, os cliques reais, sem ducking por baixo da voz) e nenhum pluck da musica cai de -0.15 a +0.20 s de um clique. v17 (E5, respiro): plano do jogo com coisas novas: a pausa antes da frase 10 0.30 s no minimo (E4), 1.55 s no ideal (E5), 1.54 s a 2.1 palavras/s (a imagem fica 1.51 s depois do fim da frase, antes do corte); a toma gravada da no maximo 1.77 s de pausa. v20 (N2, novo-colorista): os aneis dos \"?\" (de \"question\" a \"houses\") passam a ter o traco e o contorno do S08 (S09_RING em src/scenes/Play.tsx: traco laranja 11 px, contorno escuro 3.25 px de cada lado a 0.72; era Q_RING, traco 7 e contorno 1.75 a 0.6), com o raio de sempre (54 px): um so estilo de anel \"?\" no filme, e a 390 px o traco fica ~2.2 px (era ~1.4). A guarda inside() usa a borda de fora (62.75 px): os mesmos dois aneis (\"20,7\" e \"20,10\"); o \"20,7\" desvanece 0.08 s mais cedo (48.55 s) ao chegar a margem da direita. O clip, os tempos e o texto nao mudam.",
+      "label": "Game footage / a few of the plan's clicks",
+      "caption": {
+        "pos": "bottom",
+        "note": "dois cartoes, troca em \"because\" (t=4.55); nenhum pixel de clique dentro da caixa da legenda"
+      },
+      "edit": {
+        "overlays": [
+          "anel de clique fino (0.4 s) no pixel real de cada clique, exportado pelo motor"
+        ],
+        "screenText": [
+          "Game footage",
+          "a few of the plan's clicks"
+        ]
+      },
+      "capture": {
+        "clock": {
+          "anchor": "L",
+          "from": 11.65,
+          "speed": 1
+        },
+        "camera": {
+          "timeEase": {
+            "type": "ramp",
+            "in": 0.4,
+            "out": 1
+          },
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                7.2,
+                8.8,
+                -0.4
+              ],
+              "target": [
+                4,
+                3.6,
+                -6.2
+              ],
+              "fov": 44
+            },
+            {
+              "t": 3.8,
+              "position": [
+                3.8,
+                8.9,
+                -0.8
+              ],
+              "target": [
+                1.4,
+                3.6,
+                -5.4
+              ],
+              "fov": 44
+            },
+            {
+              "t": 7.6,
+              "position": [
+                0.6,
+                9.1,
+                -1
+              ],
+              "target": [
+                -1.8,
+                4.4,
+                -7.4
+              ],
+              "fov": 42
+            }
+          ],
+          "drift": {
+            "profile": "drone",
+            "seed": "S09"
+          },
+          "hold": {
+            "endSec": 0.3
+          }
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [
+            "#topbar #wind",
+            "#topbar #budget"
+          ],
+          "markers": {
+            "mystery": true,
+            "lost": false,
+            "station": false
+          }
+        },
+        "exportMarkers": true,
+        "actions": [
+          {
+            "t": 0.56,
+            "do": "clickTile",
+            "tile": [
+              20,
+              9
+            ],
+            "expect": {
+              "tile": "cleared",
+              "budget": "desce game.buildState.changes[\"x,y\"].cost"
+            }
+          },
+          {
+            "t": 1.23,
+            "do": "clickTile",
+            "tile": [
+              20,
+              10
+            ],
+            "expect": {
+              "tile": "cleared",
+              "budget": "desce game.buildState.changes[\"x,y\"].cost"
+            }
+          },
+          {
+            "t": 2.79,
+            "do": "clickTile",
+            "tile": [
+              18,
+              11
+            ],
+            "expect": {
+              "tile": "cleared",
+              "budget": "desce game.buildState.changes[\"x,y\"].cost"
+            }
+          },
+          {
+            "t": 3.46,
+            "do": "clickTile",
+            "tile": [
+              17,
+              11
+            ],
+            "expect": {
+              "tile": "cleared",
+              "budget": "desce game.buildState.changes[\"x,y\"].cost"
+            }
+          },
+          {
+            "t": 5.59,
+            "do": "clickTile",
+            "tile": [
+              14,
+              9
+            ],
+            "expect": {
+              "tile": "cleared",
+              "budget": "desce game.buildState.changes[\"x,y\"].cost"
+            }
+          },
+          {
+            "t": 6.26,
+            "do": "clickTile",
+            "tile": [
+              13,
+              9
+            ],
+            "expect": {
+              "tile": "cleared",
+              "budget": "desce game.buildState.changes[\"x,y\"].cost"
+            }
+          }
+        ],
+        "watch": [
+          "Q20_10",
+          "Q20_7",
+          "C20_9",
+          "C18_11",
+          "C14_9",
+          "C13_9"
+        ],
+        "takes": [
+          {
+            "run": "day-tool",
+            "name": "main"
+          }
+        ],
+        "handles": {
+          "pre": 1,
+          "post": 2
+        }
+      }
+    },
+    {
+      "id": "S10",
+      "source": "drama:U10",
+      "scriptLines": [
+        10
+      ],
+      "durationSec": 2.667,
+      "kind": "ui-motion",
+      "run": "sensible",
+      "gameTime": "Plano sensato carregado por brace-retry (44 acoes, gasto EUR 18,590), de L+6.0 a L+8.7 (o toast do retry ja saiu). Clique de rato REAL em \"Start disaster\" em t=2.6 do clip (= T0; k = 78, overlays.json S10Click); o plano acaba no clique.",
+      "camera": "v3: o clique real em Start disaster em t=2.6 (o plano acaba 2 fotogramas depois, antes do letterbox da cena do jogo). A camara do proprio jogo (startView: azimute 12, elevacao 14, distancia 0.76; fov 40), sem override, com o HUD inteiro visivel (nivel, bussola, moedas, cartas, botao). Viewport 1920x1080, DSF 2, capture=hq. No Remotion: so um anel de clique CREME (v5; o estilo dos aneis do S09) que se fecha sobre o botao e chega no instante do clique (Overlays.tsx PressRing: aparece 0.6 s antes, opaco a -0.45 s). Sem zoom.",
+      "purpose": "\"Plan ready. Now, the night.\": o unico plano com a interface inteira. v10 (N4, a descricao certa): o plano acaba NO clique real em \"Start disaster\" (o ultimo fotograma do S10 e o k do clique: lastK em src/SameNight.tsx), por isso o anel esta preso ao clip e, com ele, ao corte do S11 (inicio da frase 11 - 0.03 s - EXTRA11, src/timeline.ts). O anel aparece em \"night\" (~0.6 s antes do fim do plano) e fecha sobre \"START DISASTER\" ~0.24 s DEPOIS do fim de \"night\", no ultimo fotograma antes do corte para o S11 (2.1 palavras/s: aparece 56.10 s, fecha 56.70 s, a voz acaba 56.46 s, corte 56.73 s). Medido: fecha 0.24 / 0.24 / 0.23 / 0.17 s depois do fim da voz a 2.3 / 2.1 / 2.0 / 1.9 --squeeze, sempre 1 fotograma antes do corte. Nao cai na pausa depois de \"ready\" (o que esta nota dizia ate ao v9).",
+      "label": "Game screen",
+      "caption": {
+        "pos": "top",
+        "note": "legenda em cima, acima da barra do HUD; etiqueta em baixo a esquerda; o anel do clique tem o estilo dos aneis do S09"
+      },
+      "capture": {
+        "clock": {
+          "anchor": "L",
+          "from": 4.6,
+          "speed": 1
+        },
+        "camera": {
+          "mode": "game"
+        },
+        "overlay": {
+          "hud": "game",
+          "markers": {
+            "mystery": true,
+            "lost": false,
+            "station": true
+          }
+        },
+        "actions": [
+          {
+            "t": 2.6,
+            "do": "mouseClick",
+            "selector": ".start-button",
+            "defines": "T0"
+          }
+        ],
+        "takes": [
+          {
+            "run": "sensible",
+            "name": "main"
+          }
+        ],
+        "handles": {
+          "pre": 2,
+          "post": 0.5
+        }
+      }
+    },
+    {
+      "id": "S11",
+      "source": "documentario:S12 (cortado antes da 1.a chama)",
+      "scriptLines": [
+        11
+      ],
+      "durationSec": 5.267,
+      "kind": "cinema",
+      "run": "sensible",
+      "gameTime": "A cena do cigarro do proprio jogo, de T0+1.5 a T0+6.4 (ultimo fotograma T0+6.367, antes da 1.a chama do fireFx em T0+6.41), a 1x (o mesmo run do S10). A camara lenta de 0.35 durante o voo e do jogo. Lancamento ~T0+2.4, aterragem em [1.5, 6.26, -12.72] ~T0+4.97 (t=3.47).",
+      "camera": "UM SO TAKE: grua a descer de um angulo alto na berma ate ao mato, a seguir o arco da beata, e push otico (fov 40->28) ate a brasa. O carro anda para oeste na linha 2 (z ~ -13.7, y ~ 7.25). A camara fica 0.9-1.1 u acima do mato. Na 1.a passagem, medir o fotograma real do lancamento e encostar k1 a ele. Os keyframes acabam em t=4.8 e a camara fica parada 0.1 s. Keyframes (mundo do jogo, fov vertical em graus): {t:0, position:[3.4,8.3,-9.2], target:[2.6,7.3,-13.5], fov:40} -> {t:1, position:[2.5,7.25,-10.2], target:[1.8,7.15,-13.4], fov:36} -> {t:2.3, position:[2.2,7.05,-10.6], target:[1.65,6.85,-13.1], fov:34} -> {t:3.6, position:[2,6.95,-10.95], target:[1.55,6.45,-12.8], fov:32} -> {t:4.8, position:[1.85,6.9,-11.35], target:[1.5,6.4,-12.72], fov:28}. Interpolacao hermite-time; timeEase linear; acaba em repouso; deriva tripod (semente S11).",
+      "purpose": "A causa encenada: carro, beata, mato seco. Pausa de 0.25 s depois de \"car\"; \"lands\" (t=3.06) acaba no toque da beata (t=3.47). \"Dramatization\" desde o fotograma 0. v10 (N1): a pausa antes da frase 11 passou de 0.3 para 0.8 s. O S10 nao cresce: o corte do S11 recua o que a pausa ganha (ate 0.5 s) e o plano abre 0.5 s mais cedo no clip (k = -15, dentro do handle de antes de 1 s: o carro na estrada), so com o som do jogo (o carro; o wav do plano recua com a imagem); a voz da 11 entra ~0.52 s depois do corte e a legenda 11 com ela. \"lands\" fica no MESMO k do v9 (a mesma distancia ao toque da beata, 0 fotogramas de diferenca a 2.3, 2.1, 2.0 e 1.9). \"Dramatization\" desde o 1.o fotograma do plano. Elastica (nivel 0, ate 0.5 s). v11 (R1): no handle de antes a camara ja NAO fica parada: arranca do repouso numa rampa de 0.5 s (capture.camera.preRamp = 0.5; scripts/cinema/lib/pose.mjs: p(t) = p0 + v0 (t + t^2 / 2T) para -T <= t < 0) e chega a k = 0 com a velocidade do caminho. Regravado SO o S11 (?capture=hq, um browser 3D): os fotogramas k >= 0 iguais aos do v10 (SSIM >= 0.998), as ancoras iguais, o som do jogo igual ao bit.",
+      "label": "Dramatization · the real cause was never confirmed",
+      "caption": {
+        "pos": "bottom",
+        "note": "as barras, a legenda e o \"Click or press Space to skip\" da cena do jogo ficam escondidos"
+      },
+      "capture": {
+        "clock": {
+          "anchor": "T0",
+          "from": 1.5,
+          "speed": 1
+        },
+        "handles": {
+          "pre": 1,
+          "post": 1.5
+        },
+        "camera": {
+          "timeEase": "linear",
+          "endAtRest": true,
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                3.4,
+                8.3,
+                -9.2
+              ],
+              "target": [
+                2.6,
+                7.3,
+                -13.5
+              ],
+              "fov": 40
+            },
+            {
+              "t": 1,
+              "position": [
+                2.5,
+                7.25,
+                -10.2
+              ],
+              "target": [
+                1.8,
+                7.15,
+                -13.4
+              ],
+              "fov": 36
+            },
+            {
+              "t": 2.3,
+              "position": [
+                2.2,
+                7.05,
+                -10.6
+              ],
+              "target": [
+                1.65,
+                6.85,
+                -13.1
+              ],
+              "fov": 34
+            },
+            {
+              "t": 3.6,
+              "position": [
+                2,
+                6.95,
+                -10.95
+              ],
+              "target": [
+                1.55,
+                6.45,
+                -12.8
+              ],
+              "fov": 32
+            },
+            {
+              "t": 4.8,
+              "position": [
+                1.85,
+                6.9,
+                -11.35
+              ],
+              "target": [
+                1.5,
+                6.4,
+                -12.72
+              ],
+              "fov": 28
+            }
+          ],
+          "drift": {
+            "profile": "tripod",
+            "seed": "S11"
+          },
+          "preRamp": 0.5
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [],
+          "markers": {
+            "mystery": false,
+            "lost": false,
+            "station": false
+          }
+        },
+        "fireFocus": "LAND17",
+        "watch": [
+          "LAND17",
+          "CAR_ROAD"
+        ],
+        "takes": [
+          {
+            "run": "sensible",
+            "name": "main"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S12",
+      "source": "documentario:S13",
+      "scriptLines": [
+        12
+      ],
+      "durationSec": 5.833,
+      "kind": "cinema",
+      "run": "sensible",
+      "gameTime": "Noite do plano sensato, de Tf+0.75 a Tf+5.05, a 1x, com o vento horario real (norte, ~33 km/h). O fogo desce a ravina desde (17,3); (19,5) e (20,6) acendem ~Tf+2.0 (o plano nao corta antes) e (19,10) ~Tf+3. O fumo inclina para sul, para a Malveira. O relogio comeca 0.45 s mais tarde do que na proposta para \"real wind\" cair no mesmo instante de jogo (~Tf+1.4), com o fumo ja inclinado.",
+      "camera": "v4: REGRA DA LENTE (so neste plano): os segmentos das riscas de vento do jogo a menos de 2.0 u da camara nao se desenham e entre 2.0 e 3.0 u desvanecem (a camara de cinema voa dentro da camada das riscas; em qualquer momento ha riscas a passar a ~0.2-1 u da lente, que viram manchas brancas de centenas de pixeis: sonda scripts/cinema/streak-probe.mjs e streak-score.mjs). As outras riscas ficam como no jogo e mostram a direcao do vento. O sidecar conta por fotograma quantas riscas a regra escondeu (frames[].lens). HELICOPTERO na crista leste com teleobjetiva (45 mm), truck lento para sul, 3-3.6 u acima da crista, ~16 u do fogo: perfil lateral em que o fogo anda da direita para a esquerda (para sul), em direcao a vila. Fica este plano e nao o plano baixo junto a manga: a linha de vista de [7.2,4.4,3.4] tem a ravina tapada pelas casas (22,15)/(22,16) e pelo quartel (20,16) (roteirista2/los.mjs). Keyframes (mundo do jogo, fov vertical em graus): {t:0, position:[14,13.5,-10], target:[1,4.8,-7.5], fov:30} -> {t:4.3, position:[14,13.2,-8], target:[0.8,4.5,-6.5], fov:29}. Interpolacao hermite-time; timeEase linear; deriva heli (semente S12).",
+      "purpose": "\"The real wind drives the fire toward the houses\": ve-se a direcao. \"real wind\" em t=0.63 (fumo ja inclinado para a esquerda = sul). O corte para o S13 cai num momento com fumo bem visivel nos dois planos. v17 (E5, respiro): plano do jogo com coisas novas: a pausa antes da frase 13 0.30 s no minimo (E4), 1.55 s no ideal (E5), 1.54 s a 2.1 palavras/s (a imagem fica 1.51 s depois do fim da frase, antes do corte); a toma gravada da no maximo 1.98 s de pausa.",
+      "label": "Game footage",
+      "caption": {
+        "pos": "bottom"
+      },
+      "capture": {
+        "clock": {
+          "anchor": "Tf",
+          "from": 0.75,
+          "speed": 1
+        },
+        "camera": {
+          "timeEase": "linear",
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                14,
+                13.5,
+                -10
+              ],
+              "target": [
+                1,
+                4.8,
+                -7.5
+              ],
+              "fov": 30
+            },
+            {
+              "t": 4.3,
+              "position": [
+                14,
+                13.2,
+                -8
+              ],
+              "target": [
+                0.8,
+                4.5,
+                -6.5
+              ],
+              "fov": 29
+            }
+          ],
+          "drift": {
+            "profile": "heli",
+            "seed": "S12"
+          }
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [],
+          "markers": {
+            "mystery": false,
+            "lost": false,
+            "station": false
+          },
+          "lensStreaks": {
+            "near": 2,
+            "far": 3
+          }
+        },
+        "fireFocus": "T19_7",
+        "watch": [
+          "Q17_3",
+          "T19_5",
+          "T16_10",
+          "T17_13"
+        ],
+        "takes": [
+          {
+            "run": "sensible",
+            "name": "main"
+          }
+        ],
+        "handles": {
+          "pre": 1,
+          "post": 2
+        }
+      }
+    },
+    {
+      "id": "S13",
+      "source": "produto:S13",
+      "scriptLines": [
+        13
+      ],
+      "durationSec": 5.8,
+      "kind": "cinema",
+      "run": "sensible",
+      "gameTime": "A mesma noite, de Tf+5.05 a Tf+9.35, a 1x (continua o S12): o fogo para na faixa limpa (linhas 9-11) e segue para oeste pela serra. A casa (19,10), dentro da faixa, arde ao centro do quadro (56-61% da largura) e o quadrado limpo (14,9) tambem arde (Tf+5.9): por isso a voz diz \"most of the village\", que e o que o cartao diz (181/194).",
+      "camera": "v4: REGRA DA LENTE (como no S04 e no S12): a camara baixa junto ao quartel tem riscas de vento a ~2.2 u da lente em ~50 fotogramas (manchas brancas de ~170 px; sonda streak-*.mjs); os segmentos a menos de 2.0 u nao se desenham e entre 2.0 e 3.0 u desvanecem. DECISAO + RESULTADO NO MESMO QUADRO: de sueste, por tras do quartel, a olhar para nor-noroeste; quartel e manga em baixo, a faixa limpa ao meio, o fogo na encosta por cima, a crista no topo. Push lento com a lente a fechar 36->32; keys escaladas, a pose final e a mesma (o match cut do S14 nao muda). Keyframes (mundo do jogo, fov vertical em graus): {t:0, position:[7.6,6,5.2], target:[2.6,4.05,-5.5], fov:36} -> {t:4.3, position:[7,6.1,4.4], target:[2.5,3.65,-4.7], fov:32}. Interpolacao hermite-time; timeEase inOutSine; deriva drone (semente S13).",
+      "purpose": "\"This time, your plan saves most of the village.\": a causa (o plano do jogador) e o efeito no mesmo quadro, sem dizer quanto fogo a faixa parou (isso nenhum numero mede). Contorno em \"your plan\" (t=1.07). v14 (S2): o contorno da faixa limpa fica ate ao corte (no v13 durava 2.35 s fixos e saia ~1.7 s antes do corte: o respiro novo mostrava a imagem escura sem a marca do que se deve ver). v17 (E5, respiro): plano do jogo com coisas novas: a pausa antes da frase 14 0.30 s no minimo (E4), 1.67 s no ideal (E5), 1.63 s a 2.1 palavras/s (a imagem fica 1.48 s depois do fim da frase, antes do corte); a toma gravada da no maximo 2.10 s de pausa.",
+      "label": "Game footage",
+      "caption": {
+        "pos": "top"
+      },
+      "capture": {
+        "clock": {
+          "anchor": "Tf",
+          "from": 5.05,
+          "speed": 1
+        },
+        "camera": {
+          "timeEase": "inOutSine",
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                7.6,
+                6,
+                5.2
+              ],
+              "target": [
+                2.6,
+                4.05,
+                -5.5
+              ],
+              "fov": 36
+            },
+            {
+              "t": 4.3,
+              "position": [
+                7,
+                6.1,
+                4.4
+              ],
+              "target": [
+                2.5,
+                3.65,
+                -4.7
+              ],
+              "fov": 32
+            }
+          ],
+          "drift": {
+            "profile": "drone",
+            "seed": "S13"
+          }
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [],
+          "markers": {
+            "mystery": false,
+            "lost": false,
+            "station": false
+          },
+          "lensStreaks": {
+            "near": 2,
+            "far": 3
+          }
+        },
+        "fireFocus": "T19_7",
+        "watch": [
+          "ST",
+          "ST_TOP",
+          "T19_10",
+          "T19_7",
+          "T16_10"
+        ],
+        "takes": [
+          {
+            "run": "sensible",
+            "name": "main"
+          }
+        ],
+        "exportMarkers": true,
+        "handles": {
+          "pre": 1,
+          "post": 2
+        }
+      },
+      "edit": {
+        "overlays": [
+          "contorno fino tracejado creme nos quadrados limpos das linhas 9-11 (cantos projetados pelo motor), a partir de \"your plan\" (t=1.07); v14 (S2): fica ate ao corte do S14 menos 0.25 s (com a saida de 0.25 s), calculado da linha do tempo (segue os respiros elasticos); nao muda o mundo"
+        ]
+      }
+    },
+    {
+      "id": "S14",
+      "source": "produto:S14",
+      "scriptLines": [
+        14
+      ],
+      "durationSec": 5.667,
+      "kind": "cinema",
+      "run": "look-around (sensible)",
+      "gameTime": "O fim da noite sensata: fase result, Look around clicado em R+1.0, de R+9.0 a R+12.7, a 1x (madrugada de fumo ja parada em 0.35). Sem marcadores (os aneis so entram no S27).",
+      "camera": "v4: REGRA DA LENTE (como no S04 e no S12): a camara baixa junto ao quartel tem riscas de vento a ~2.2 u da lente em ~50 fotogramas (manchas brancas de ~170 px; sonda streak-*.mjs); os segmentos a menos de 2.0 u nao se desenham e entre 2.0 e 3.0 u desvanecem. MATCH CUT NO TEMPO: abre exatamente no quadro final do S13 (mesma pose e mesma deriva: semente S13 com +4.3 s), da noite para a manha, e depois orbita ~12 graus para oeste a volta do quartel intacto, com a encosta queimada atras. Keyframes (mundo do jogo, fov vertical em graus): {t:0, position:[7,6.1,4.4], target:[2.5,3.65,-4.7], fov:32} -> {t:3.7, position:[5.6,5.9,5.3], target:[2.9,3.65,-4.6], fov:32}. Interpolacao hermite-time; timeEase inOutSine; deriva drone (semente S13, +4.3 s).",
+      "purpose": "\"Two stars. The fire station is safe.\": 0.35 s de imagem antes da voz (o salto da noite para a manha); o inset das estrelas entra com \"Two\" (t=0.35); o still mostra 2 de 3 estrelas, por isso a voz nao diz \"out of three\". \"safe\" faz par com o \"was lost\" da frase 27 (v5). O quartel e um substituto (o devpost diz onde fica): nunca se lhe chama \"real\". v17 (E5, respiro): momento-chave: a pausa antes da frase 15 0.51 s no minimo (E4), 2.57 s no ideal (E5), 2.23 s a 2.1 palavras/s (a imagem fica 2.18 s depois do fim da frase, antes do corte); a toma gravada da no maximo 2.23 s de pausa.",
+      "label": "Game footage",
+      "caption": {
+        "pos": "top"
+      },
+      "edit": {
+        "overlays": [
+          "inset a direita de t=0.35 ao fim: still DSF 4 de .result-stars (2 de 3) + .result-stats (181/194 Houses saved, Safe Fire station) do run ui-sensible, SEM o titulo \"The fire is out\" (correcao d)"
+        ]
+      },
+      "capture": {
+        "clock": {
+          "anchor": "R",
+          "from": 9,
+          "speed": 1
+        },
+        "camera": {
+          "timeEase": "inOutSine",
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                7,
+                6.1,
+                4.4
+              ],
+              "target": [
+                2.5,
+                3.65,
+                -4.7
+              ],
+              "fov": 32
+            },
+            {
+              "t": 3.7,
+              "position": [
+                5.6,
+                5.9,
+                5.3
+              ],
+              "target": [
+                2.9,
+                3.65,
+                -4.6
+              ],
+              "fov": 32
+            }
+          ],
+          "drift": {
+            "profile": "drone",
+            "seed": "S13",
+            "offset": 4.3
+          }
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [],
+          "markers": {
+            "mystery": false,
+            "lost": false,
+            "station": false
+          },
+          "lensStreaks": {
+            "near": 2,
+            "far": 3
+          }
+        },
+        "watch": [
+          "ST",
+          "ST_TOP",
+          "SOCK",
+          "T19_10"
+        ],
+        "stills": [
+          {
+            "id": "S14-inset",
+            "run": "ui-sensible",
+            "at": {
+              "anchor": "R",
+              "from": 1.5
+            },
+            "dsf": 4,
+            "selectors": [
+              ".result-card .result-stars",
+              ".result-card .result-stats"
+            ],
+            "union": true,
+            "kind": "element"
+          }
+        ],
+        "takes": [
+          {
+            "run": "sensible",
+            "name": "main"
+          }
+        ],
+        "handles": {
+          "pre": 1,
+          "post": 2
+        }
+      }
+    },
+    {
+      "id": "S15",
+      "source": "documentario:S16",
+      "scriptLines": [
+        15
+      ],
+      "durationSec": 6.433,
+      "kind": "ui-still",
+      "run": "sensible",
+      "gameTime": "O mesmo cartao do plano sensato, R+1.5 s.",
+      "camera": "Still do jogo a DSF 8, janela de 400 px (public/stills/hd/S15-phone.png). v11 (E4): recorte das 2 primeiras linhas e mascara (o branco do cartao) sobre o resto da 2.a linha (\": firebreaks and cleared scrub...\"): fica so \"On this same night the expert plan saved 13 / more houses\", as palavras do jogo pela ordem. Sublinhado laranja que cresce com a voz (de \"expert plan\" a \"houses\"). Push 1.00 -> 1.06.",
+      "purpose": "A diferenca em numero (13 = 194 - 181), dita pelo proprio jogo; \"saved\" no passado, como o cartao. regra de leitura (v11, E4): W = 11, precisa 5.17 s, tem 5.21 s a 2.1 palavras/s; o 13 fica >= 2.5 s depois de \"thirteen\" (pausa antes da 16). v14 (N3): o fundo (o ultimo fotograma do S14, desfocado e escuro) cresce numa reta de 1.00 a 1.03 durante o S15 e o S16 continua a mesma reta (no v13 recomecava em ~1.017: um pequeno salto de escala no corte). Continua parado e desfocado (Ronda v4). v17 (E5, respiro): ecra que nao e o jogo: a pausa antes da frase 16 1.40 s no minimo (E4), 2.63 s no ideal (E5), 2.63 s a 2.1 palavras/s.",
+      "label": "Game screen",
+      "caption": {
+        "pos": "bottom"
+      },
+      "capture": {
+        "kind": "element",
+        "at": {
+          "anchor": "R",
+          "from": 1.5
+        },
+        "dsf": 4,
+        "selectors": [
+          ".result-card .compare-lessons li"
+        ],
+        "textContains": "expert plan saved",
+        "run": "ui-sensible"
+      },
+      "edit": {
+        "screenText": [
+          "On this same night the expert plan saved 13 more houses"
+        ]
+      }
+    },
+    {
+      "id": "S16",
+      "source": "produto:S16",
+      "scriptLines": [
+        16
+      ],
+      "durationSec": 4.033,
+      "kind": "ui-still",
+      "run": "sensible",
+      "gameTime": "O mesmo cartao, R+1.5 s.",
+      "camera": "Still do jogo a DSF 8, janela de 400 px (public/stills/hd/S16-phone.png). v11 (E4): so o botao \"Try again (same night)\" (recorte x 240-1900, y 572-1040: os botoes de cima acabam em y 570 e o \"Play again\" comeca em x 1920), escala 0.5. Anel de realce e \"press\" (escala 0.97, 120 ms) em \"try\".",
+      "purpose": "O botao que faz o filme: repetir a mesma noite. regra de leitura (v11, E4): W = 4, precisa 3.00 s, tem 3.04 s a 2.1 palavras/s (o piso de 3 s; pausa antes da 17). v14 (N3): o fundo continua a reta do S15 (comeca onde o S15 acabou, 1.03, e cresce devagar), sem salto no corte. v17 (E5, respiro): ecra que nao e o jogo: a pausa antes da frase 17 0.64 s no minimo (E4), 1.64 s no ideal (E5), 1.64 s a 2.1 palavras/s.",
+      "label": "Game screen",
+      "caption": {
+        "pos": "bottom"
+      },
+      "capture": {
+        "kind": "element",
+        "at": {
+          "anchor": "R",
+          "from": 1.5
+        },
+        "dsf": 4,
+        "selectors": [
+          ".result-card .result-buttons"
+        ],
+        "run": "ui-sensible"
+      },
+      "edit": {
+        "screenText": [
+          "Try again (same night)"
+        ]
+      }
+    },
+    {
+      "id": "S17a",
+      "source": "documentario:S18",
+      "scriptLines": [
+        17
+      ],
+      "durationSec": 5.633,
+      "kind": "cinema",
+      "run": "day-build (toma A = plano sensato, toma B = plano do perito, por brace-retry)",
+      "gameTime": "Duas capturas com o MESMO relogio e o mesmo Math.random semeado: A = plano sensato, B = plano do perito (ambos por brace-retry), de L+2.0 a L+8.2 (+handles), a 1x, de dia, fase de construcao, \"?\" visiveis, toast escondido.",
+      "camera": "v4: mais alto (15.6 -> 14.3 u, era 13.5 -> 11.7) e com o \"?\" (17,3) mais abaixo no quadro (~x 740, y 500): o anel tracejado de 1 quadrado fica todo entre y ~270 e ~730, abaixo da legenda de cima (que acaba em y ~200), e o \"?\" (20,5) do \"every question mark\" fica em baixo a direita (~1320-1435, 855-880). TOP SHOT A DESCER com yaw lento (motion control: keyframes e semente de deriva iguais em A e B); up = norte rodado pelo yaw (0 -> 10 graus). Montagem: A ate \"The expert\", cortina de cima para baixo (norte -> sul, como o vento), depois B. Corte seco para o S17b em \"this one too\". Keyframes (mundo do jogo, fov vertical em graus): {t:0, position:[2.6,15.6,-12.3], target:[2.6,5.88,-12.3], fov:34, up:[0,0,-1]} -> {t:6.2, position:[2.6,14.3,-12.3], target:[2.6,5.88,-12.3], fov:34, up:[0.17365,0,-0.98481]}. Interpolacao hermite-time; timeEase inOutSine; deriva tripod (semente S17a).",
+      "purpose": "\"Same wind, same cigarette. The expert cleared around every question mark,\": o perito trabalhou a volta dos SEIS \"?\" (3 a 5 acoes a 1 quadrado de cada um, nos dados de sintra.json), nao so deste. Assim a frase nao sugere que o perito sabia onde a beata ia cair. \"same cigarette\" em t=1.07; \"every question mark\" em t=4.11. v16 (N3): a etiqueta leva o ponto da cor do triptico antes do nome do plano (amarelo \"Your plan\", verde \"Expert plan (computer-tuned)\"): quando o S18 usar as mesmas cores, quem ve ja as conhece. As mesmas palavras, o mesmo sitio, a mesma troca na cortina.",
+      "label": "Game footage · ● Your plan (o ponto amarelo do triptico, COLORS.yourPlan) -> na cortina: Game footage · ● Expert plan (computer-tuned) (o ponto verde, COLORS.expert)",
+      "caption": {
+        "pos": "bottom",
+        "note": "1.o cartao da frase 17 (\"Same wind, same cigarette. The expert cleared around every question mark,\"); o 2.o (\"this one too.\") entra no corte para o S17b"
+      },
+      "edit": {
+        "layout": "cortina N->S entre as duas tomas; a etiqueta muda de \"Your plan\" para \"Expert plan\" com a cortina",
+        "overlays": [
+          "anel tracejado laranja de raio >= 1.2 quadrados, centrado entre (17,3) e (18,3) (mundo [2.0, 6.0, -12.5]), para cobrir o \"?\" e o sitio para onde a beata rola no plano do perito; entra em \"same cigarette\" (t=1.07), fica parado e igual nas duas tomas enquanto a cortina troca o plano",
+          "aneis finos (0.5 s) nos outros \"?\" visiveis, (20,5) e (22,1), em \"every question mark\" (t=4.11), na posicao exportada pelo motor"
+        ]
+      },
+      "capture": {
+        "takes": [
+          {
+            "run": "ab-sensible",
+            "name": "A"
+          },
+          {
+            "run": "ab-expert",
+            "name": "B"
+          }
+        ],
+        "clock": {
+          "anchor": "L",
+          "from": 2,
+          "speed": 1
+        },
+        "camera": {
+          "timeEase": "inOutSine",
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                2.6,
+                15.6,
+                -12.3
+              ],
+              "target": [
+                2.6,
+                5.88,
+                -12.3
+              ],
+              "fov": 34,
+              "up": [
+                0,
+                0,
+                -1
+              ]
+            },
+            {
+              "t": 6.2,
+              "position": [
+                2.6,
+                14.3,
+                -12.3
+              ],
+              "target": [
+                2.6,
+                5.88,
+                -12.3
+              ],
+              "fov": 34,
+              "up": [
+                0.17365,
+                0,
+                -0.98481
+              ]
+            }
+          ],
+          "drift": {
+            "profile": "tripod",
+            "seed": "S17a"
+          }
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [],
+          "markers": {
+            "mystery": true,
+            "lost": false,
+            "station": false
+          }
+        },
+        "watch": [
+          "Q17_3",
+          "T18_3",
+          "Q20_5",
+          "Q22_1"
+        ],
+        "exportMarkers": true,
+        "handles": {
+          "pre": 1,
+          "post": 2
+        }
+      }
+    },
+    {
+      "id": "S17b",
+      "source": "produto:S17b",
+      "scriptLines": [
+        17
+      ],
+      "durationSec": 2.567,
+      "kind": "cinema",
+      "run": "expert",
+      "gameTime": "Plano do perito, cena do cigarro do jogo. v16 (E5): captura de T0+3.3 a T0+6.367 (93 fotogramas; handles pre 1 s, post 2 s), o plano entra no k15 = T0+3.8 (START_K 15, src/timeline.ts) e o ultimo fotograma do plano e o k92 = T0+6.367, antes da 1.a chama em T0+6.41 (flame 0 nas particulas); era de T0+4.4 a T0+6.4. A 1x: com o perito, (17,3) e corta-fogo e a beata rola para (18,3), o unico quadrado de erva entre os corta-fogos (17,3), (19,3), (17-19,4) e a estrada (17-19,2); aterra ~T0+4.97 (k ~49-50: no plano, t ~1.15 s; a 2.1 palavras/s ~0.1 s depois do fim da frase 17) e fica a fumegar ~1.4 s ate ao corte, sem chama.",
+      "camera": "v16 (E5): o MESMO caminho (keyframes, outCubic 2.8 s, deriva tripod S17b) com o relogio 1.1 s mais cedo; o plano entra 15 fotogramas (0.5 s) dentro do movimento, por isso abre em movimento como antes, mas a camara ja esta abaixo de 20% da velocidade maxima desde o fim da frase 17 ate ao corte (curva por fotograma em review-v16). v3: picado mais alto e mais largo de sueste (lente 31 -> 28.5, outCubic ate depois do corte: sem paragem seca); a brasa ao centro e o anel de 1 quadrado todo dentro do quadro. PICADO (~50 graus) de sueste, lente a fechar devagar 32->28: a brasa ao centro, o quadrado de erva cercado de terra clara dos corta-fogos. Keyframes (mundo do jogo, fov vertical em graus): {t:0, position:[4.3,9.6,-10.2], target:[2.3,6.2,-12.8], fov:32} -> {t:2, position:[3.9,9,-10.6], target:[2.3,6.2,-12.8], fov:28}. Interpolacao hermite-time; timeEase inOutSine; deriva tripod (semente S17b). v16 (E5, toma): regravado com clock.from 3.3 (era 4.4): 77 fotogramas no plano, do k15 (T0+3.8) ao k91 (o ultimo antes da chama: k92 = T0+6.367). A pausa antes da frase 18 tem um teto pela toma (BREATH_TAKE 18).",
+      "purpose": "\"this one too.\": o mesmo cigarro aterra encurralado no fim da frase (v16: ~0.1 s depois de \"too\") e fica ~1.5 s a fumegar dentro do anel limpo antes do triptico (E5: tempo para analisar). Causa e efeito do plano no mesmo quadro; nenhum fotograma mostra a chama. v17 (E5, respiro): plano do jogo com coisas novas: a pausa antes da frase 18 1.20 s no minimo (E4), 1.97 s no ideal (E5), 1.94 s a 2.1 palavras/s (a imagem fica 1.49 s depois do fim da frase, antes do corte); a toma gravada da no maximo 1.97 s de pausa.",
+      "label": "Dramatization · the real cause was never confirmed",
+      "caption": {
+        "pos": "bottom",
+        "note": "2.o cartao da frase 17 (\"this one too.\"), entra no corte"
+      },
+      "capture": {
+        "clock": {
+          "anchor": "T0",
+          "from": 3.3,
+          "speed": 1
+        },
+        "camera": {
+          "timeEase": "outCubic",
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                5.5,
+                12.8,
+                -8.4
+              ],
+              "target": [
+                2.1,
+                6.1,
+                -12.6
+              ],
+              "fov": 31
+            },
+            {
+              "t": 2.8,
+              "position": [
+                5.2,
+                12.3,
+                -8.7
+              ],
+              "target": [
+                2.1,
+                6.1,
+                -12.6
+              ],
+              "fov": 28.5
+            }
+          ],
+          "drift": {
+            "profile": "tripod",
+            "seed": "S17b"
+          }
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [],
+          "markers": {
+            "mystery": false,
+            "lost": false,
+            "station": false
+          }
+        },
+        "fireFocus": "LAND18",
+        "watch": [
+          "LAND18",
+          "Q17_3"
+        ],
+        "takes": [
+          {
+            "run": "expert-cig",
+            "name": "main"
+          }
+        ],
+        "exportMarkers": true,
+        "handles": {
+          "pre": 1,
+          "post": 2
+        }
+      },
+      "edit": {
+        "overlays": [
+          "o mesmo anel do S17a (raio >= 1.2 quadrados, centrado entre (17,3) e (18,3), posicao projetada pelo motor) desde t=0: a beata aterra DENTRO do anel, fora do centro do \"?\", e isso ve-se"
+        ]
+      }
+    },
+    {
+      "id": "S18",
+      "source": "documentario:S19",
+      "scriptLines": [
+        18
+      ],
+      "durationSec": 9.233,
+      "kind": "cinema",
+      "run": "nothing + sensible + expert (3 tomas)",
+      "gameTime": "Tres capturas, cada uma alinhada pelo SEU Tf, de Tf+0.5 a Tf+12.83, a 2.5x (1/12 s de jogo por fotograma, em 2 sub-ticks de 1/24 s). O perito acaba ~Tf+4 e amanhece (0.35): e o comportamento do jogo; sem \"Fire out\" e sem fotogramas congelados (correcao d).",
+      "camera": "PUSH DE HELICOPTERO de sul, igual nas tres capturas (mesmos keyframes, mesma semente de deriva), em 16:9 completo; o Remotion recorta o terco central (1280x2160) de cada uma e monta Doing nothing | Your plan | Expert plan. O take do perito continua no S19. O caminho tem 8 s; o triptico usa 4.93 s e o S19 os 2 s seguintes da toma do perito. Keyframes (mundo do jogo, fov vertical em graus): {t:0, position:[1.4,10.4,18], target:[1.2,4.2,-4], fov:44} -> {t:8, position:[1.4,9.25,14.6], target:[1.2,4,-4.6], fov:44}. Interpolacao hermite-time; timeEase linear; deriva heli (semente S18).",
+      "purpose": "\"Same night, three plans\" como regra visual: a mesma camara e o mesmo instante, tres resultados. v11 (N1): o corte e 0.45 s antes da voz (era 0.15): o acento da revelacao (piano e sino) fica sozinho no corte. As tres caixas entram uma a uma em CUE.scores18 (o fim da frase 18 + 0.1 s), a 0.25 s umas das outras, com uma nota cada. v11 (E4): as caixas dizem o numero e \"houses saved\" (sai \"by morning\"); a 1.a diz tambem \"fire station lost\"; sai \"tuned by computer on other replays\" do cabecalho do perito. regra de leitura (v11, E4): W = 18, precisa 7.50 s, tem 7.54 s a 2.1 palavras/s: o S18 cresce para ~7.5 s (a pausa antes da 19 cresce para ~5.2 s, com as tres notas e o motivo baixo da musica). v11: as TRES tomas foram regravadas com handles maiores (extendSec 2 e post 4 s: k ate 327), porque as tomas \"doing nothing\" e \"your plan\" acabavam em k 207 e o S19 ainda as mostra a sair durante 1.2 s (o S18 vai ate k ~226); os fotogramas que ja existiam ficaram iguais (SSIM >= 0.997) e as ancoras tambem. A partir de k 240 (t = 8 s, o ultimo keyframe) a camara trava (COAST_TAU 0.7 s). v15 (S2): a etiqueta \"Game footage · 2.5× speed\" passa para baixo, ao centro (no sitio da legenda), quando a legenda 18 ja saiu e as tres caixas ja entraram (0.50 s depois de a ultima acabar de entrar): le-se como dos tres paineis, e nao como o subtitulo de \"Doing nothing\". Fica ate ao corte do S19 (o S19 nao muda: a etiqueta volta ao canto de cima). v17 (E5, respiro): momento-chave: a pausa antes da frase 19 5.22 s no minimo (E4), 6.92 s no ideal (E5), 6.92 s a 2.1 palavras/s (a imagem fica 6.89 s depois do fim da frase, antes do corte). v19 (N1): o vale da musica antes do motivo baixo (102.0-103.6 s a 2.1 palavras/s) e cheio, so na musica (scripts/score.mjs, N1): a janela EXEMPT do nivelador comeca depois das tres notas das caixas, o pad F2 C3 G3 A3 sobe 4 dB no vale (rampas de 0.3 s) e um pad de uma voz C4 F4 A4 enche-o ate a 1.a nota do motivo. O fogo do triptico fica >= 4.1 dB abaixo da musica em cada janela de 0.4 s de 101.8 a 104.6 s (projetor >= 3.5 LU; v18: ate 5.7 dB e 7.7 LU ACIMA); o som do jogo nao muda.",
+      "label": "Game footage · 2.5× speed",
+      "caption": {
+        "pos": "bottom",
+        "note": "em baixo, por baixo dos numeros; a etiqueta \"2.5× speed\" le-se a 390 px"
+      },
+      "edit": {
+        "layout": "tres colunas (terco central de cada toma 16:9); cabecalhos \"Doing nothing | Your plan | Expert plan\" com as cores do S06, S17a, S20 e S22; em CUE.scores18, uma de cada vez, as caixas \"100/194 houses saved · fire station lost\", \"181/194 houses saved\", \"194/194 houses saved\"",
+        "screenText": [
+          "Doing nothing",
+          "Your plan",
+          "Expert plan",
+          "100/194",
+          "houses saved",
+          "fire station lost",
+          "181/194",
+          "houses saved",
+          "194/194",
+          "houses saved"
+        ]
+      },
+      "capture": {
+        "takes": [
+          {
+            "run": "tri-nothing",
+            "name": "Doing nothing",
+            "extendSec": 2
+          },
+          {
+            "run": "tri-sensible",
+            "name": "Your plan",
+            "extendSec": 2
+          },
+          {
+            "run": "tri-expert",
+            "name": "Expert plan",
+            "extendSec": 2
+          }
+        ],
+        "clock": {
+          "anchor": "Tf",
+          "from": 0.5,
+          "speed": 2.5
+        },
+        "camera": {
+          "timeEase": "linear",
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                1.4,
+                10.4,
+                18
+              ],
+              "target": [
+                1.2,
+                4.2,
+                -4
+              ],
+              "fov": 44
+            },
+            {
+              "t": 8,
+              "position": [
+                1.4,
+                9.25,
+                14.6
+              ],
+              "target": [
+                1.2,
+                4,
+                -4.6
+              ],
+              "fov": 44
+            }
+          ],
+          "drift": {
+            "profile": "heli",
+            "seed": "S18"
+          }
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [],
+          "markers": {
+            "mystery": false,
+            "lost": false,
+            "station": false
+          }
+        },
+        "fireFocus": "T19_7",
+        "watch": [
+          "Q17_3",
+          "T16_10",
+          "ST",
+          "LARGO",
+          "T14_14"
+        ],
+        "handles": {
+          "pre": 1,
+          "post": 4
+        }
+      }
+    },
+    {
+      "id": "S19",
+      "source": "documentario:S20",
+      "scriptLines": [
+        19
+      ],
+      "durationSec": 2.3,
+      "kind": "cinema",
+      "run": "expert",
+      "gameTime": "A mesma captura do perito a continuar, de Tf+12.83 a Tf+17.83, a 2.5x: madrugada 0.35, um so quadrado a fumegar na encosta, a vila intacta.",
+      "camera": "Continua o caminho do S18 (t=4.93 a 6.93 do mesmo take). No Remotion, a coluna do perito alarga do terco direito para o ecra inteiro em 0.8 s inOutSine e as outras saem pela esquerda. Passagem para o S20 por dissolucao de 8 fotogramas centrada no corte, porque a frase 19 a atravessa. Revela-se o resto da mesma imagem, sem inventar nada.",
+      "purpose": "\"On this night, the expert plan saved the whole village\": a coluna do perito alarga do terco direito para o ecra inteiro (1.2 s); as outras colunas saem pela esquerda (com as suas tomas a andar: v11, k ate ~262). v11: com o triptico mais longo, a toma do perito ja esta de madrugada (o fogo do perito acaba em ~Tf+4): o som do jogo e calmo (meta dos calmos).",
+      "label": "Game footage · 2.5× speed",
+      "caption": {
+        "pos": "top"
+      },
+      "capture": {
+        "sameTakeAs": "S18",
+        "take": "Expert plan",
+        "takeOffsetSec": 4.933,
+        "run": "tri-expert"
+      }
+    },
+    {
+      "id": "S20",
+      "source": "documentario:S21 / produto:S19",
+      "scriptLines": [
+        19
+      ],
+      "durationSec": 5.367,
+      "kind": "ui-still",
+      "run": "expert",
+      "gameTime": "Cartao do fim do perito (carregado por brace-retry), em R+1.5 s.",
+      "camera": "Still DSF 4 SO de .result-title (\"Village saved!\"), .result-stars (3) e .result-stats (194/194 Houses saved · Safe Fire station). Fica de fora .result-compare (que diria \"Your plan 194/194\") e a licao \"You matched the expert plan\" (correcao a). Push 1.00 -> 1.03. v9 (N1): na dissolucao S19 -> S20 as duas etiquetas (as duas em cima a esquerda) nunca ficam meio transparentes uma por cima da outra: \"Game footage · 2.5× speed\" sai na 1.a metade (4 fotogramas, acaba no corte) e \"Game screen · Expert plan\" entra na 2.a. v18 (N4): o push passa a 1.00 -> 1.04 (era 1.03) com uma rampa de entrada e velocidade constante ate ao corte (PUSH_EASE_IN em src/scenes/Cards.tsx): ja nao abranda nem para antes do corte para o S21.",
+      "purpose": "\"...saved the whole village\": le o cartao (\"Village saved!\", 194/194, quartel salvo) sem o atribuir ao jogador. regra de leitura (v11, E4): W = 8, precisa 4.17 s, tem 4.21 s a 2.1 palavras/s (desde o fim da dissolucao S19 -> S20 ate ao corte do S21; pausa antes da 20 = max(respiracao, regra)). v17 (E5, respiro): momento-chave: a pausa antes da frase 20 1.87 s no minimo (E4), 2.90 s no ideal (E5), 2.90 s a 2.1 palavras/s (a imagem fica 2.90 s depois do fim da frase, antes do corte).",
+      "label": "Game screen · Expert plan",
+      "caption": {
+        "pos": "bottom"
+      },
+      "capture": {
+        "kind": "element",
+        "at": {
+          "anchor": "R",
+          "from": 1.5
+        },
+        "dsf": 4,
+        "selectors": [
+          ".result-card .result-title",
+          ".result-card .result-stars",
+          ".result-card .result-stats"
+        ],
+        "union": true,
+        "mustNotContain": [
+          "Your plan",
+          "You matched"
+        ],
+        "run": "ui-expert"
+      },
+      "edit": {
+        "transitionIn": {
+          "type": "dissolve",
+          "frames": 8,
+          "centeredOnCut": true
+        },
+        "screenText": [
+          "Village saved!",
+          "194/194",
+          "Houses saved",
+          "Safe",
+          "Fire station"
+        ]
+      }
+    },
+    {
+      "id": "S21",
+      "source": "produto:S20",
+      "scriptLines": [
+        20
+      ],
+      "durationSec": 3.633,
+      "kind": "cinema",
+      "run": "day-build",
+      "gameTime": "Carga nova, de L+2.0 a L+9.9, a 1x, de dia, sem plano, sem ferramenta, com os seis \"?\" visiveis.",
+      "camera": "v13 (E5, \"a camara assenta antes de a voz falar do que se ve\" e \"uma coisa de cada vez\"): ORBITA ALTA, MAIS CURTA, QUE ACABA PARADA. A mesma orbita do v11/v12 (pivo [-1, 5.5, -8], raio 24, altura 19.5, fov 44), mas so de azimute 0 a -25 graus (a ultima pose e a do v12) e em 3.2 s (rampa in 0.3 s, out 1.9 s; ~12 graus/s no maximo, como o pico do v12), e depois PARADA (so a deriva heli) ate ao fim e nos handles. A 2.1 palavras/s a camara para ~0.5 s antes de \"So we played\" e ~1.3 s antes do 1.o anel: a pergunta cai sobre a orbita; os aneis, a etiqueta e a 2.a legenda chegam com a camara parada. Keyframes (mundo do jogo): {t:0, position:[-1,19.5,16]} -> {t:1.067, [-4.478,19.5,15.747]} -> {t:2.133, [-7.883,19.5,14.992]} -> {t:3.2, [-11.143,19.5,13.751]}, target [-1,5.5,-8], fov 44. Handles: 1 s antes, 3 s depois (era 2). Deriva heli (semente S21). (v11/v12: azimute 35 -> -25 graus em 7.9 s, inOutSine: no 1.o anel a camara ia no maximo, ~15 graus/s.)",
+      "purpose": "v11 (E2, escolha do estudante): \"Was that the plan, or just luck? So we played the same night 120 times.\" (dita \"...a hundred and twenty times\"). A pergunta cai sobre a orbita; v13 (E5): a orbita foi regravada mais curta (azimute 0 -> -25 graus em 3.2 s) e ACABA PARADA ~0.5 s antes de \"So we played\": os aneis, a etiqueta e a 2.a legenda chegam com a camara parada (no v12 a camara ia no maximo, ~15 graus/s, no 1.o anel). A partir de \"played\" um anel pulsa em cada \"?\" a vez, com uma nota cada (passo 0.72 s a 2.1 palavras/s; o ultimo anel e a cauda da sua nota acabam antes do corte). Os aneis: raio 72, traco 9, contorno escuro de 3 px. v13 (S1): a etiqueta \"Each time, the fire starts at a random ?\" (creme, 48 px, com sombra; o \"?\" desenhado como os \"?\" do jogo: disco dourado #ffc531 com contorno castanho e \"?\" a negrito, 1.2 vezes a letra) em cima a esquerda (x 96-973, y 124-186), entra com o 1.o anel (com a camara ja parada e ~0.8 s depois da 2.a legenda: uma coisa de cada vez; com o 2.o anel ficava abaixo da E5) e fica 4.91 s ate ao corte (E4: 1.5 s + 8/3 = 4.17 s; E5: 5.20 s). Folga minima aos aneis e aos \"?\" 83 px (sidecar). A letra e exata: sao 6 \"?\" e 120 noites, sorteados por semente (src/sim/ignition.js, pickIgnition). v15 (N3): a etiqueta \"Each time, the fire starts at a random ?\" comeca em x 64 (era 96), na mesma vertical do texto das pilulas; a folga aos aneis e aos \"?\" so cresce (check-captions, secao 7). v16 (E7): sairam os aneis nos seis \"?\" e a etiqueta \"Each time, the fire starts at a random ?\": a pergunta \"Was that the plan, or just luck?\" fica sozinha sobre a orbita, e o corte para o S22 cai em \"So we played\" (CUT_AT.S21/S22). O sorteio do \"?\" passa a VER-SE no S22: a 1.a noite joga grande, com os seis \"?\" marcados. v17 (E7): dissolve de 12 fotogramas para o S22 (DISSOLVE_AFTER.S21) e, por cima dele, o mapa da 1.a noite do perito NASCE em cima da vila do S21: os 32 x 32 quadrados desenhados exatamente onde a camara do S21 os ve (a malha de 33 x 33 vertices com a altura verdadeira do chao, src/data/bridge21.json, scripts/bridge21.mjs; erro <= 3.7 px), e os seis \"?\" saem dos marcadores do jogo; em 0.30 s a malha assenta no mapa grande a esquerda (alinhada pelos cantos, como o S04 -> S05). v18 (E5): \"uma coisa de cada vez\": a dissolucao de 12 fotogramas para o S22 comeca 15 fotogramas antes do corte e acaba 3 antes (DISSOLVE_LEAD.S21 em src/timeline.ts; 117.800-118.200 s), na pausa depois de \"luck?\"; a etiqueta troca dentro dela (\"Game footage\" sai no 1.o terco, \"Game simulation\" entra a seguir, com a malha ja visivel); a legenda troca no corte (118.300 s) com a malha parada; a malha fica parada em cima da vila ate 118.510 s.",
+      "label": "Game footage",
+      "caption": {
+        "pos": "bottom",
+        "note": "v16 (E7): 1 cartao, \"Was that the plan, or just luck?\". O 2.o cartao da frase 20, \"So we played the same night 120 times.\", passa para o S22 (o corte cai em \"So we played\" + 0.05 s): a frase e dita enquanto as 120 noites jogam. (v11-v15: os 2 cartoes no S21.)"
+      },
+      "edit": {
+        "overlays": [
+          "v16 (E7): nenhum (sairam os aneis nos \"?\" e a etiqueta \"Each time, the fire starts at a random ?\"; os \"?\" veem-se na 1.a noite do S22)"
+        ],
+        "screenText": [
+          "Game footage"
+        ]
+      },
+      "capture": {
+        "clock": {
+          "anchor": "L",
+          "from": 2,
+          "speed": 1
+        },
+        "camera": {
+          "timeEase": {
+            "type": "ramp",
+            "in": 0.3,
+            "out": 1.9
+          },
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                -1,
+                19.5,
+                16
+              ],
+              "target": [
+                -1,
+                5.5,
+                -8
+              ],
+              "fov": 44
+            },
+            {
+              "t": 1.067,
+              "position": [
+                -4.478,
+                19.5,
+                15.747
+              ],
+              "target": [
+                -1,
+                5.5,
+                -8
+              ],
+              "fov": 44
+            },
+            {
+              "t": 2.133,
+              "position": [
+                -7.883,
+                19.5,
+                14.992
+              ],
+              "target": [
+                -1,
+                5.5,
+                -8
+              ],
+              "fov": 44
+            },
+            {
+              "t": 3.2,
+              "position": [
+                -11.143,
+                19.5,
+                13.751
+              ],
+              "target": [
+                -1,
+                5.5,
+                -8
+              ],
+              "fov": 44
+            }
+          ],
+          "drift": {
+            "profile": "heli",
+            "seed": "S21"
+          }
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [],
+          "markers": {
+            "mystery": true,
+            "lost": false,
+            "station": false
+          }
+        },
+        "exportMarkers": true,
+        "watch": [
+          "Q5_9",
+          "Q17_3",
+          "Q20_5",
+          "Q20_7",
+          "Q20_10",
+          "Q22_1"
+        ],
+        "takes": [
+          {
+            "run": "day-orbit",
+            "name": "main"
+          }
+        ],
+        "handles": {
+          "pre": 1,
+          "post": 3
+        }
+      }
+    },
+    {
+      "id": "S22",
+      "source": "v16 (E7): ecra novo, Remotion Nights (src/scenes/Nights.tsx) com os dados de src/data/nights120.json (scripts/nights120.mjs, o simulador do jogo, sementes 1-120 de tests/balance.test.js)",
+      "scriptLines": [
+        20,
+        21
+      ],
+      "durationSec": 15.6,
+      "kind": "graphic",
+      "run": "n/a",
+      "gameTime": "n/a",
+      "camera": "Remotion Nights (src/scenes/Nights.tsx; posicoes em src/scenes/nightsLayout.ts, NIGHTS_V17). v17 (E7): (1) a ponte: o mapa da 1.a noite do perito nasce em cima do S21 (ver S21) e assenta em grande a esquerda; (2) a 1.a noite em GRANDE e centrada: \"Expert plan\" a esquerda, \"Doing nothing\" a direita, 520 x 520 px cada (105 px a 390 de largura), os dois em grande 1.80 s; os seis \"?\" com aneis dourados (contorno castanho, 40.63 px); o \"?\" escolhido (17,3) pulsa nos dois mapas quando o fogo nasce (um anel laranja que cresce 2x em 0.4 s); (3) a 2.a noite em MEDIO (300 px) durante 0.54 s com o seu pulso em (5,9) (a 3.a em medio, (20,7), nao cabe: A = 3.79 s, precisava de 4.55 s; o pedido dizia \"se so couber uma, fica a 2\"); (4) com o pulso da 2.a noite entra o rotulo \"Each time, the fire starts at a random ?\" (50 px; o \"?\" desenhado como no jogo: disco dourado #ffc531, contorno castanho, \"?\" a negrito, 56 px) por baixo do contador, e sai antes de o contador se mexer; (5) os mapas medios voam para a 2.a casa da grelha e as outras 118 noites enchem cada vez mais depressa (de 121.46 s), a 120.a em \"twenty\" (122.10 s). Depois, como no v16: dois blocos de 120 mapas pequenos (30 x 4), as molduras das 82 noites do perito, as barras que nascem das noites, o 68 (126.80 s) e o 10 (131.36 s). S1: o rotulo sai (125.27 s), o contador sobe e encolhe (72 -> 54 px, creme apagado, 125.52-125.82 s) e fica por cima das barras; so depois entra o titulo \"Whole village saved, out of every 100 nights played\" (125.87 s). Seis notas: uma no pulso de cada noite mostrada e quatro com intervalos a encolher ate \"twenty\" (N1). v17 (ver review-v18/CORRECOES.md). A 2.a NOITE (N1): o fogo fica pequeno no \"?\" (so os passos 0-2, <= 13 quadrados) nos primeiros 0.20 s e so depois alastra; o pulso e os 0.54 s nao mudam. O ROTULO (N2): 56 px (era 50), o disco \"?\" 62 px; a caixa acaba em y 260. v17 (ver review-v18/CORRECOES.md). A 2.a NOITE (N1): o fogo fica pequeno no \"?\" (so os passos 0-2, <= 13 quadrados) nos primeiros 0.20 s e so depois alastra; o pulso e os 0.54 s nao mudam. O ROTULO (N2): 56 px (era 50), o disco \"?\" 62 px; a caixa acaba em y 260. v18 (E5, N1, N2): A PONTE PASSO A PASSO: (1) a malha nasce em cima da vila (a dissolucao acaba 2 fotogramas antes do corte) e fica PARADA >= 0.3 s desde que esta 80% opaca; (2) a legenda troca no corte; (3) so 0.210 s depois do corte a malha DESDOBRA, em 0.454 s, com uma Bezier ease-in-out (.3,0,.45,1) (MORPH_BEZIER em src/scenes/nightsLayout.ts; nenhum fotograma muda a escala mais de ~22%); (4) depois entra o \"Doing nothing\" com os dois nomes e o contador (0.664-0.799 s depois do corte); (5) so depois o pulso da 1.a noite (0.819 s). A 1.a NOITE: os dois mapas em grande 1.51 s; o fogo acaba 0.31 s antes de os mapas encolherem (o mapa fica parado: no v17 mudava ate 0.1 s antes), por isso joga 1.38x mais depressa do que no v17 (30.4 -> 41.9 passos do simulador por segundo) (ver review-v18/CORRECOES.md). A 2.a NOITE (N1): o fogo fica pequeno no \"?\" (so os passos 0-2, <= 13 quadrados) nos primeiros 0.20 s e so depois alastra; o pulso e os 0.54 s nao mudam. O ROTULO (N2): 56 px (era 50), o disco \"?\" 62 px; a caixa acaba em y 260.",
+      "purpose": "Sorte ou plano: 68 contra 10, por 100 noites jogadas (docs/devpost.md: \"Whole village saved ... expert plan on 68% of replays, doing nothing on 10%\"). regra de leitura (v11, E4): W = 14, precisa 11.03 s, tem 11.07 s a 2.1 palavras/s; v12 (S2): o 10 fica >= 3.5 s depois de \"ten\" (era 2.5 s; pausa antes da 22). v16 (E7): as barras 68/10 nascem das 120 noites verdadeiras (o simulador do jogo, sementes 1-120: perito 82 aldeias inteiras, nao fazer nada 12). Numeros novos no ecra: so o contador (1 a 120, as palavras da voz) e os mesmos 68 e 10. Regra de leitura: S22-nights (enquanto jogam) W = 7, precisa 4.46 s, tem 7.22 s; S22 inteiro W = 23, precisa 15.25 s (E4), tem 15.29 s (E5 pede 15.75 s: faltam 0.46 s). O \"10\" fica 2.5 s (E4) depois de \"ten\" (o v12 pedia 3.5 s; volta a regra do estudante para caber nas 2:55). v17 (E7, S1): o estudante via as noites a passar sem perceber de onde vinha o fogo: agora a 1.a noite joga em grande, ve-se o \"?\" escolhido a pulsar e o rotulo diz que e um \"?\" ao acaso de cada vez. Numeros novos no ecra: nenhum (o contador, 68 e 10 como no v16). Regra de leitura: S22-label W = 8 (o rotulo; E4 4.17 s, tem 4.24 s; E5 5.2 s nao cabe), S22-nights W = 7, S22 inteiro W = 23 (o contador e o rotulo contam uma vez). v17 (E5, respiro): ecra que nao e o jogo: a pausa antes da frase 21 0.30 s no minimo (E4), 1.30 s no ideal (E5), 0.30 s a 2.1 palavras/s; e a pausa antes da frase 22 2.25 s no minimo (E4), 2.75 s no ideal (E5), 2.25 s a 2.1 palavras/s (a imagem fica 2.25 s depois do fim da frase, antes do corte). v19 (N2): a etiqueta diz a velocidade (a regra fixa de honestidade: \"a velocidade quando acelerado\"): as noites passam a 26-100x a velocidade do jogo, por isso a 2.a linha passa a \"not fire physics · sped up\" (o mesmo \"·\" do triptico, na mesma linha: a caixa vai de x 40 a 571 e de y 36 a ~156; o \"Played 120 times\" comeca em x ~755 e o titulo das barras em y ~185). A troca dentro da dissolucao do S21 nao muda. Regra de leitura da etiqueta: W = 7 (era 5), E4 3.83 s, E5 4.8 s, tem o S22 inteiro (15.6 s). v20 (N1): com a malha parada da ponte (118.167-118.533 s) o canto de baixo a direita da caixa da etiqueta entrava na crista verde do morro da malha (um entalhe escuro de ~107 x 17 px). O fundo da caixa passa a transparente nos 2 ultimos fotogramas da entrada da etiqueta (118.067 -> 118.133 s, ainda dentro da dissolucao) e assim fica o resto do S22 (o fundo do S22 ja e quase o da caixa). O texto, as 2 linhas, o sitio e a troca (117.933-118.133 s) nao mudam.",
+      "label": "Game simulation / not fire physics · sped up",
+      "caption": {
+        "pos": "bottom",
+        "note": "v16 (E7): quatro cartoes: \"So we played the same night 120 times.\" (frase 20, por cima das 120 noites a jogar), \"The expert plan saved the whole village\", \"68 times out of 100.\" (no mesmo fotograma do 68 do grafico) e \"Doing nothing: only 10.\". As legendas comecam em y 934 e o ecra acaba em y 892 (o bloco de baixo): 42 px de folga. "
+      },
+      "edit": {
+        "screenText": [
+          "Game simulation",
+          "not fire physics · sped up",
+          "Played 1 time",
+          "Played N times (2 a 120)",
+          "Expert plan",
+          "Doing nothing",
+          "Each time, the fire starts at a random ?",
+          "Whole village saved, out of every 100 nights played",
+          "Expert plan",
+          "68",
+          "Doing nothing",
+          "10"
+        ],
+        "overlays": [
+          "v17 (E7): os seis \"?\" (aneis dourados) nos mapas grandes e medios; o pulso laranja no \"?\" de cada noite mostrada"
+        ]
+      }
+    },
+    {
+      "id": "S23a",
+      "source": "roteirista2 (doc: partir os graficos com o terreno)",
+      "scriptLines": [
+        22
+      ],
+      "durationSec": 1.467,
+      "kind": "cinema",
+      "run": "day-wind",
+      "gameTime": "O mesmo run do S04 (day-wind), de L+16.0 a L+18.67, a 1x, de dia, sem fogo, sem plano, sem marcadores. Nao e uma noite do jogo: os 1,000 ensaios da prova nao sao uma noite do jogo, por isso nao se mostra fogo nenhum.",
+      "camera": "MOTION CONTROL com o S04: a mesma vista de cima do fim do S04 (norte em cima, o mapa 32x32 a encher a altura), a descer ~3% a velocidade constante (entra ja em movimento depois do grafico S22). Sem deriva, para o alinhamento com o mapa ser exato. Dissolucao alinhada para o mapa ICNF sozinho (cantos projetados exportados, como no S05), centrada no corte, sobre \"the real one\" (t=2.47); se o erro de alinhamento passar de 8 px, corte seco. Keyframes (mundo do jogo, fov vertical em graus): {t:0, position:[0,46.6,0.05], target:[0,2.6,0], fov:40, up:[0,0,-1]} -> {t:2.67, position:[0,45.2,0.05], target:[0,2.6,0], fov:40, up:[0,0,-1]}. Interpolacao hermite-time; timeEase linear; sem deriva.",
+      "purpose": "\"Is our fire like the real one?\": a pergunta parte da mesma serra vista de cima e a dissolucao responde com o mapa do fogo verdadeiro em \"the real one\". v12 (M1): o corte para o S23b e 0.6 s mais cedo (\"the real one\" - 0.45 s; era + 0.15 s): o morph acaba antes e o mapa real fica sozinho >= 1.5 s na frase 22.",
+      "label": "Game footage",
+      "caption": {
+        "pos": "bottom",
+        "note": "v11 (E4): a frase 22 e um so cartao, \"Is our fire like the real one?\", que atravessa a dissolucao"
+      },
+      "edit": {
+        "transitionOut": {
+          "type": "dissolve",
+          "frames": 12,
+          "centeredOnCut": true,
+          "aligned": "cantos do mapa 32x32 (exportMapCorners)"
+        }
+      },
+      "capture": {
+        "clock": {
+          "anchor": "L",
+          "from": 16,
+          "speed": 1
+        },
+        "camera": {
+          "timeEase": "linear",
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                0,
+                46.6,
+                0.05
+              ],
+              "target": [
+                0,
+                2.6,
+                0
+              ],
+              "fov": 40,
+              "up": [
+                0,
+                0,
+                -1
+              ]
+            },
+            {
+              "t": 2.667,
+              "position": [
+                0,
+                45.2,
+                0.05
+              ],
+              "target": [
+                0,
+                2.6,
+                0
+              ],
+              "fov": 40,
+              "up": [
+                0,
+                0,
+                -1
+              ]
+            }
+          ]
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [],
+          "markers": {
+            "mystery": false,
+            "lost": false,
+            "station": false
+          }
+        },
+        "exportMapCorners": true,
+        "watch": [
+          "Q17_3",
+          "ST",
+          "T10_0"
+        ],
+        "takes": [
+          {
+            "run": "day-wind",
+            "name": "main"
+          }
+        ],
+        "handles": {
+          "pre": 1,
+          "post": 2
+        }
+      }
+    },
+    {
+      "id": "S23b",
+      "source": "v1 Proof (todas as propostas), partido em tres enquadramentos (montador)",
+      "scriptLines": [
+        22,
+        23,
+        24
+      ],
+      "durationSec": 14.2,
+      "kind": "graphic",
+      "run": "n/a",
+      "gameTime": "n/a",
+      "camera": "Remotion Proof (src/scenes/Proof.tsx + src/data/proof.json), a 4K vetorial. v12 (M1): UM mapa de 800 px (quadrado de 25 px; era 640), em x 520-1320, y 48-848 (a legenda das frases, em baixo, comeca em y 865), com a legenda das cores a direita. O corte e 0.6 s mais cedo (\"the real one\" - 0.45 s): de 0 a 0.75 s o mapa ICNF sai alinhado da vista de cima do S23a; e UM PREENCHIMENTO vermelho (o mesmo vermelho do S05), sempre por baixo, que nunca muda de cor e nunca e tapado (sem linha creme). (a) Frase 22: o mapa real fica SOZINHO 1.55 s, com a 1.a linha da legenda (um quadrado cheio do vermelho exato, \"What really burned\" e \"(within the game area)\", que troca \"(inside our map)\") e a bussola N. (b) \"It burns\" (inicio da 23): a LINHA laranja do nosso fogo (o contorno de GRIDS.realWind: os quadrados que arderam em pelo menos metade das corridas, sem jogador; 7 px, cor exata COLORS.fireOrange, com um contorno escuro opaco de 2.5 px de cada lado, sem preenchimento) desenha-se em 0.6 s a partir do ponto do inicio; entram a 2.a linha da legenda (um quadrado vazio com a mesma linha, \"Our fire\"), o ponto branco e \"where our fire starts\" (era \"our start\"). (c) \"same direction\": a seta branca desenha-se do nosso inicio para sul pela faixa oeste (0.5 s); \"pushed\": \"wind from the north ↓\" entra em cima a direita com um pulso. (d) \"not\" (inicio da 24): pulsam 2 vezes (0.4 s cada; espessura x1 -> x1.6 -> x1) SO os trocos da linha laranja dos quadrados nossos que nao arderam de verdade; nenhuma cor muda (saiu o codigo both/red/shape). Push 1.00 -> 1.02 depois dos pulsos. O mapa completo fica 1.53 s SEM legenda antes do corte para o S25 (S2). v13 (N1): o mapa desce para a zona segura: 768 px (quadrado de 24 px), de y 80 a 848 (era 800 px de y 48); o bordo direito fica em x 1320 (a legenda das cores nao muda de x). \"where our fire starts\" 46 -> 52 px (comeca em x 52); \"wind from the north\" 50 -> 52 px (acaba em x 1872; o pulso de \"pushed\" passa a x 1.06 e chega a x 1902, como no v12). O morph do S23a segue a constante ONE sozinho. v14 (S3): o rotulo do ponto branco passa a \"near the real start\" (era \"where our fire starts\"): o teste da prova comeca no quadrado do mapa mais perto do inicio registado (dev/validate.js, findStartTile; docs/devpost.md linhas 74 e 292-296: o inicio real fica ~360 m a norte do mapa) e esse ponto nao e nenhum dos \"?\" do jogo. 4 palavras (o mesmo W: a regra de leitura e os tempos nao mudam), uma linha a 52 px a partir de x ~70.",
+      "purpose": "\"Is our fire like the real one? It burns in the same direction, pushed by the real wind. But not in the exact same shape.\": a afirmacao continua a ser \"a direcao, nao a forma exata\". Uma marca para cada fogo do principio ao fim (o real = preenchimento vermelho; o nosso = linha laranja), construida em dois passos presos as palavras. regra de leitura (v11, E4): W = 18, precisa 12.51 s, tem 12.55 s a 2.1 palavras/s (hold: o fim da frase 24 + 0.5 s, quando a legenda sai, + 1.5 s; pausa antes da 25); e o real sozinho >= 1.5 s antes de \"It burns\" (READ_SCREENS \"S23b-real\", pausa antes da 23). v15 (N4): \"(within the game area)\" em cream e a 42 px (era creamMuted a 40 px): a ressalva de honestidade le-se a 390 px. A 44 px a linha chegava a 21 px da borda; a 42 px acaba em x ~1878. v17 (E9): o mapa corta direto para o S27 (\"Remember the opening?\"), 0.03 s antes da frase 26 (um corte simples no fim do respiro, como os outros cortes do fecho). O respiro do mapa e um momento-chave (a pausa antes da 26, BREATH_TIER \"26\"): minimo 2.07 s, ideal 2.57 s, 2.57 s a 2.1 palavras/s (a imagem fica 2.54 s depois de \"shape\", sem legenda nos ultimos NaN s). A musica: o fa com nona de \"not\" segura o respiro e passa o corte (sai 0.9 s depois, rel 1.4 s), como o sol suspenso do S25 fazia. v17 (E5, respiro): momento-chave: a pausa antes da frase 23 0.41 s no minimo (E4), 0.91 s no ideal (E5), 0.91 s a 2.1 palavras/s; e a pausa antes da frase 26 2.07 s no minimo (E4), 2.57 s no ideal (E5), 2.57 s a 2.1 palavras/s (a imagem fica 2.54 s depois do fim da frase, antes do corte).",
+      "label": "What really burned (within the game area) · Our fire · near the real start · N ↑ · wind from the north ↓",
+      "caption": {
+        "pos": "bottom",
+        "note": "v11 (E4): um cartao por frase: \"Is our fire like the real one?\" (comeca no S23a), \"It burns in the same direction, / pushed by the real wind.\" e \"But not in the exact same shape.\"; a caixa (em baixo, a 2 linhas comeca em y 865) fica por baixo do mapa (acaba em y 848). v12 (M1): depois da legenda 24 o mapa fica >= 1.5 s sozinho."
+      },
+      "edit": {
+        "transitionIn": {
+          "type": "dissolve",
+          "frames": 12,
+          "centeredOnCut": true
+        },
+        "screenText": [
+          "What really burned",
+          "(within the game area)",
+          "N",
+          "Our fire",
+          "near the real start",
+          "wind from the north ↓"
+        ],
+        "layout": "mapa de 768 px a esquerda do centro (x 552-1320, y 80-848); \"near the real start\" a esquerda do ponto branco; a bussola a esquerda; \"wind from the north ↓\" e a legenda (2 linhas) a direita"
+      }
+    },
+    {
+      "id": "S25",
+      "source": "produto:S26",
+      "scriptLines": [],
+      "durationSec": 0,
+      "kind": "terminal",
+      "run": "n/a",
+      "gameTime": "n/a",
+      "camera": "Remotion Terminal (src/data/terminal-test.txt, saida real). v11 (E4): so a janela do npm test, com as linhas \"ℹ tests 251\", \"ℹ pass 251\" e \"ℹ fail 0\" tal e qual, SEM destaque (sem o laranja e sem o negrito), e a pilula \"Real output\" por cima da janela. Sairam a janela do npm run validate (0.65 / 0.47 / 0.68, 77%, 428.7 ha) e a linha \"como foi feito\" (32×32, 251 testes): ficam no Devpost. ANTES DO CONGELAMENTO (13/12): o terminal e o docs/devpost.md dizem os dois 251; voltar a verificar (npm test) e, se o numero mudar, gerar outra vez terminal-test.txt. v16 (E8): o estudante: \"aquela parte do everyone can test com os numeros la, isso tambem nao explicou o que e aquilo\". Agora, uma coisa de cada vez: (1) no corte, o titulo \"Tests: game rules the computer checks by itself\" (68 px, y 170; \"Tests:\" a laranja); (2) +0.9 s a janela do terminal (1560 px, y 380-822) com UMA linha verdadeira do npm test, \"✔ a strong wind makes the same fire stronger\" (src/data/terminal-test-full.txt, a saida inteira de 03/12, linha 133; escondemos so o tempo entre parenteses \"(0.1118ms)\"), e a pilula \"Real output · npm test\" por cima, a direita; (3) +2.6 s o resumo verdadeiro: \"⋮\", \"ℹ pass 251\", \"ℹ fail 0\". O ✔, o ℹ e o ⋮ em Segoe UI Symbol. Saiu a linha \"ℹ tests 251\" (repetia o 251).",
+      "purpose": "\"Anyone can rerun our tests.\": prova de que os testes sao reais, pouco tempo. regra de leitura (v11, E4): W = 8, precisa 4.17 s, tem 4.21 s a 2.1 palavras/s: o terminal fica EXATAMENTE o minimo da regra (a pausa antes da 26 = max(1.2 s, regra)). v14 (N2): a janela do terminal ~1.4 vezes maior (1064 px de largura, x 428-1492, y 290-~729; o texto a 73 px, ~15 px a 390 px de largura): longe da legenda (y >= 865) e do rotulo \"Real output\" (por cima, a direita). O texto e o tempo nao mudam. v15 (N1): o \"ℹ\" (U+2139) do node:test, que nao existe na Consolas, desenha-se em 'Segoe UI Symbol' (do sistema), a 0.9 do tamanho e na mesma cor. O caracter e o texto nao mudam. v16 (E8): explica o que e um teste (uma regra do jogo que o computador confere sozinho) com um exemplo real que um jurado percebe sem saber programar (mais vento -> o mesmo fogo fica maior) e o resultado (251 passam, 0 falham). Regra de leitura: W = 20 (o \"npm test\" da pilula nao conta, e etiqueta), precisa 8.17 s (E4), tem 8.21 s (E5 pede 10.00 s: faltam 1.79 s). v17 (E9): SAIU DO VIDEO com a frase 25 (\"Anyone can rerun our tests.\"), decisao do estudante (03/12, \"Sim, tirar\"; um painel as cegas de 6 agentes votou 6/6 tirar). O mapa do S23b corta direto para o S27. Nada no video compensa (nem etiqueta, nem texto no cartao final, nem outro terminal): a prova dos testes fica na descricao do YouTube e no Devpost. O id S25 nao se reaproveita; os ficheiros src/data/terminal-*.txt ficam no repositorio sem uso no SameNight.",
+      "label": "Real output · npm test",
+      "caption": {
+        "pos": "bottom",
+        "note": "v17 (E9): sem legenda (a frase 25 saiu)."
+      },
+      "edit": {
+        "screenText": [],
+        "overlays": [
+          "v17 (E9): o plano saiu"
+        ]
+      }
+    },
+    {
+      "id": "S27",
+      "source": "documentario:S30",
+      "scriptLines": [
+        26,
+        27
+      ],
+      "durationSec": 11.933,
+      "kind": "cinema",
+      "run": "look-around (nothing)",
+      "gameTime": "A noite sem plano depois do fogo (o mesmo run do S01/S02): Look around clicado em R+1.0; de R+6.0 a R+15.2, a 1x (R ~ Tf+30.6; madrugada 0.35 atingida ~R+4.9). Chao queimado a carvao, os ultimos quadrados a fumegar; aneis vermelhos .map-marker.lost visiveis.",
+      "camera": "v3: o voo do S01 nos primeiros 2.4 s e depois continua no mesmo sentido ate uma pose mais alta e larga ([6.4,9.8,15.8] -> [0.2,3.9,-2.3], fov 18, t=8.9): as casas queimadas com os aneis dominam e o quartel fica a direita, mais pequeno. Aneis vermelhos do jogo a 40 px (CSS so na pagina filmada). ESPELHO DO S01 EM MOTION CONTROL: os primeiros 2.4 s sao o voo do S01 (os keyframes de 0 a 2.4 estao na reta do S01, com o fov do S01; o formato Hermite nao permite colar uma reta e uma curva sem um erro pequeno: medido < 0.035 u nos primeiros 2.0 s e < 0.08 u ate 2.5 s, abaixo da deriva do helicoptero, e com a mesma semente de deriva S01); depois o helicoptero desce para o nucleo queimado e assenta em t=8.9 (guiao/s27.mjs: pan max 2.42 graus/s, variacao max 0.06). Os aneis do nucleo ficam na metade de baixo (57-78% da altura) de t=3.6 a 6.6; o quartel fica a 78-83% da largura e 70-60% da altura de t=6.8 ao fim. A deriva apaga-se nos ultimos 0.8 s, para o S28 abrir na mesma pose. Keyframes (mundo do jogo, fov vertical em graus): {t:0, position:[11,10,20.5], target:[1.5,5.4,-5], fov:21} -> {t:0.6, position:[10.6143,9.9314,20.3286], target:[1.3886,5.34,-5.0257], fov:20.917} -> {t:1.2, position:[10.2286,9.8629,20.1571], target:[1.2771,5.28,-5.0514], fov:20.688} -> {t:1.8, position:[9.8429,9.7943,19.9857], target:[1.1657,5.22,-5.0771], fov:20.343} -> {t:2.4, position:[9.4571,9.7257,19.8143], target:[1.0543,5.16,-5.1029], fov:19.912} -> {t:8.9, position:[4.2,8,13.5], target:[1.5,3.3,-0.5], fov:16}. Interpolacao hermite-time; timeEase linear; acaba em repouso; deriva heli (semente S01, apaga-se nos ultimos 0.8 s).",
+      "purpose": "v3: frase 27 = \"Each red ring is a house lost. Even the fire station was lost.\" (a palavra do cartao do jogo). v5: o quartel carboniza no proprio jogo (correcao do jogo de 27/11); o cartao \"Lost\" e o anel tracejado ficam, porque o quartel preto le-se mal no meio das casas pretas. Em \"Even\": o anel tracejado laranja a volta do quartel e o cartao do jogo \"Lost\" por cima e a esquerda dele. \"Remember the opening? Nobody prepared the village.\" entra no fotograma 0 (t=0.1), sem pausa (a pausa ficou na tabela parada do S25); \"prepared\" ecoa o \"yours to prepare\" da frase 4. \"Each red ring is a house lost\" (t=3.59) com os aneis na metade de baixo; \"Even the fire station was lost\" (t=6.79; \"station\" em t=8.09) com o quartel bem enquadrado. \"Even\" liga ao \"The fire station is safe\" da frase 14. Sem inset do 100/194 (ja esteve no triptico). v8 (R1): depois de \"lost\" (o fim da frase 27, t=9.84 a 2.1 palavras/s) o plano fica ~1.0 s parado ate ao corte para o S28 (era 0.3 s): a perda respira so com o vento do jogo e a cama de vento (a musica do fecho acaba 0.2 s depois de \"lost\", como antes). A legenda 27 sai 0.5 s depois da voz (a regra normal): os ultimos ~0.5 s ficam so com o quartel \"Lost\", o anel e a etiqueta. A camara esta parada desde t=8.9 (endAtRest; de 9.2 a 11.6 a posicao muda < 0.0005 u, fov 18): o raccord com o S28 fica, e o handle do fim (2.5 s) chega (usa 1.63 s a 2.1, 2.13 s a 2.0 e 2.47 s a 1.8, com a cauda do som). Os 0.7 s novos sao elasticos: numa voz lenta saem primeiro (ELASTIC_STEPS, a pausa da 28 de 1.9 para 1.2 s) e o corte volta a +0.3 s. v12 (S3): \"station: a stand-in\" (ambiguo para um nativo) -> \"invented station\". \"fire station added for the game\" (974 px) e \"invented fire station\" (758 px) eram mais largos do que os 717 px de antes e tocavam nos aneis vermelhos do canto em mais fotogramas (82 contra 40, medido no sidecar); \"invented station\" tem 678 px. v14 (E5, S1): o respiro depois de \"lost\" passa a 2.02 s (o piso de 2.0 s dos momentos-chave; v13 1.77 s). A toma (9.2 s + 2.5 s de handle) nao chega sozinha: o plano comeca 6 fotograma(s) mais cedo no clip (kCut -6; no maximo 8, BREATH_TAKE em src/narration.ts), dentro do handle de antes (a camara esta parada e so a deriva do helicoptero se nota; os aneis seguem os pontos do mundo). O som do jogo do S27 acaba no corte: a descida (8 fotogramas) faz-se nos ultimos ~0.27 s do plano e ja nao para num so sample (S1, src/cinemaShots.ts soundFadeOf). v17 (E9): entra direto do mapa do S23b (o S25 saiu). O anel e os rotulos entram depois do corte, como antes; o som do jogo entra com o mesmo soundFadeOf. v17 (E5, respiro): momento-chave: a pausa antes da frase 28 1.90 s no minimo (E4), 3.42 s no ideal (E5), 2.98 s a 2.1 palavras/s (a imagem fica 2.08 s depois do fim da frase, antes do corte); a toma gravada da no maximo 2.98 s de pausa.",
+      "label": "Game footage · a what-if (no plan) / not the 2018 fire · invented station",
+      "caption": {
+        "pos": "top",
+        "note": "legendas em cima (os aneis estao em baixo); etiqueta completa \"Game footage · a what-if (no plan)\" / \"not the 2018 fire · invented station\" em baixo a esquerda (v7: a abertura diz o mesmo, em cima) (o quartel esta a direita), legivel a 390 px: sem ela, o fecho podia ouvir-se como historia real"
+      },
+      "capture": {
+        "clock": {
+          "anchor": "R",
+          "from": 6,
+          "speed": 1
+        },
+        "camera": {
+          "timeEase": "linear",
+          "endAtRest": true,
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                11,
+                10,
+                20.5
+              ],
+              "target": [
+                1.5,
+                5.4,
+                -5
+              ],
+              "fov": 21
+            },
+            {
+              "t": 0.6,
+              "position": [
+                10.6143,
+                9.9314,
+                20.3286
+              ],
+              "target": [
+                1.3886,
+                5.34,
+                -5.0257
+              ],
+              "fov": 20.917
+            },
+            {
+              "t": 1.2,
+              "position": [
+                10.2286,
+                9.8629,
+                20.1571
+              ],
+              "target": [
+                1.2771,
+                5.28,
+                -5.0514
+              ],
+              "fov": 20.688
+            },
+            {
+              "t": 1.8,
+              "position": [
+                9.8429,
+                9.7943,
+                19.9857
+              ],
+              "target": [
+                1.1657,
+                5.22,
+                -5.0771
+              ],
+              "fov": 20.343
+            },
+            {
+              "t": 2.4,
+              "position": [
+                9.4571,
+                9.7257,
+                19.8143
+              ],
+              "target": [
+                1.0543,
+                5.16,
+                -5.1029
+              ],
+              "fov": 19.912
+            },
+            {
+              "t": 8.9,
+              "position": [
+                6.4,
+                9.8,
+                15.8
+              ],
+              "target": [
+                0.2,
+                3.9,
+                -2.3
+              ],
+              "fov": 18
+            }
+          ],
+          "drift": {
+            "profile": "heli",
+            "seed": "S01",
+            "fadeOutLast": 0.8
+          }
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [],
+          "markers": {
+            "mystery": false,
+            "lost": true,
+            "station": false
+          },
+          "css": [
+            ".map-marker.lost { width: 40px !important; height: 40px !important; border-width: 6px !important; box-shadow: 0 0 0 2.5px rgba(20,12,6,0.75), 0 0 10px 3px rgba(255,236,200,0.35) !important; }"
+          ]
+        },
+        "exportMarkers": true,
+        "watch": [
+          "ST",
+          "T14_14",
+          "CHAPEL",
+          "LARGO"
+        ],
+        "takes": [
+          {
+            "run": "nothing",
+            "name": "main"
+          }
+        ],
+        "handles": {
+          "pre": 1,
+          "post": 2.5
+        }
+      },
+      "edit": {
+        "screenText": [
+          "Game footage · a what-if (no plan)",
+          "not the 2018 fire · invented station",
+          "Lost",
+          "Fire station"
+        ]
+      }
+    },
+    {
+      "id": "S28",
+      "source": "documentario:S31",
+      "scriptLines": [
+        28,
+        29
+      ],
+      "durationSec": 13.467,
+      "kind": "cinema",
+      "run": "day-build",
+      "gameTime": "Carga nova, de L+15.5 a L+24.9 (+5.0 s de handle, v5), a 1x, de dia, aldeia intacta, sem marcadores (v4).",
+      "camera": "v4: SEM os \"?\" do jogo (com eles, a legenda 28 de cima e a 29 no cartao final passavam por cima de um \"?\" durante ~1.5 s: as legendas nunca tapam um \"?\"). Abre EXATAMENTE na pose final do S27 (a mesma lente de 18 graus): RACCORD QUEIMADO -> INTACTO, de dia e com a aldeia intacta; quase parado ~0.9 s sem voz (a revelacao; v8, R1: o corte chega 1.0 s depois de \"lost\" e a frase 28 0.9 s depois do corte, pausa da frase 28 = 1.9 s), depois o drone recua, sobe e abre a lente ate ao vale inteiro com uma rampa (in 2.2 s, out 1.5 s), e ainda anda no cartao final. A legenda 28 vai em CIMA (em baixo tapava a base do quartel) e a 29 fica dentro do cartao final. Gravado 9.4 s + 5.0 s de handle (v5: a voz pode esticar o fim, a leitura lenta do fecho e a pausa elastica do cartao final). v4 (27/11): a frase 28 ficou mais curta (o video nao fala de IA), por isso o movimento foi comprimido de 13 para 9.4 s (e 0.7 s de pausa antes da 29): o cartao final entra com o drone ja a abrir o vale (na versao de 13 s entrava com o quartel ainda no meio do quadro, logo por baixo dos creditos). Momento: L+15.5 (sonda das riscas de vento, scripts/cinema/streak-probe.mjs e streak-score.mjs: nos primeiros 2 s nenhuma risca passa por cima do quartel; no v3, em L+2, havia uma durante 36 fotogramas). Keyframes (mundo do jogo, fov vertical em graus): {t:0, position:[6.4,9.8,15.8], target:[0.2,3.9,-2.3], fov:18} -> {t:9.4, position:[4.5,12.5,17], target:[-2,7.8,-8], fov:46}. Interpolacao hermite-time; timeEase rampa (in 2.2 s, out 1.5 s); deriva drone (semente S28). v5 (27/11): SEM a keyframe k1 (t=0.6, quase igual a k0, fov 18.1): dava um puxao de 0.3 s e uma pequena inversao da lente logo quando entra a frase 28. Agora so k0 -> k2: a posicao anda numa reta com a rampa (sobe de 0 a cruzeiro em 2.2 s) e a fov so abre (monotona). O 1.o fotograma e o momento L+15.5 ficam iguais.",
+      "purpose": "\"I'm 16, from Portugal. I designed Same Night.\" e \"Play the same night, free, in your browser.\": a aldeia intacta, de dia, e o cartao final. v11 (E3, decisao do estudante: \"muito texto desnecessario\"): o cartao so tem o titulo \"Same Night\", UMA linha de chamada (a legenda 29 + \"  Link in the description\" na mesma linha, laranja, 44 px / 700; v12, N4: sem o ponto medio depois do ponto final), os creditos dos dados numa linha a 31 px (creamMuted) e \"Game footage\" em baixo a esquerda. Sairam o subtitulo, a linha laranja \"On a computer · English for now, Portuguese next\", a mensagem do publico e a ranhura da playtestLine (vao para a descricao do YouTube, video/README.md). O veu encolhe (o patamar ate 4 px abaixo dos creditos, a passagem de 200 px) e o quartel fica mais a vista. regra de leitura (v11, E4): W = 14, precisa 6.17 s, tem 6.21 s a 2.1 palavras/s (desde que a linha de chamada aparece ate ao inicio do escurecimento: END.hold calculado). v17 (E5, respiro): ecra que nao e o jogo: o cartao final sozinho 2.30 s no minimo (E4), 3.73 s no ideal (E5), 3.46 s a 2.1 palavras/s.",
+      "label": "Game footage",
+      "caption": {
+        "pos": "bottom",
+        "note": "frase 28 (opcional, sem nome, so com a aprovacao do estudante) e frase 29, um cartao de 2 linhas cada"
+      },
+      "capture": {
+        "clock": {
+          "anchor": "L",
+          "from": 15.5,
+          "speed": 1
+        },
+        "camera": {
+          "timeEase": {
+            "type": "ramp",
+            "in": 2.2,
+            "out": 1.5
+          },
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                6.4,
+                9.8,
+                15.8
+              ],
+              "target": [
+                0.2,
+                3.9,
+                -2.3
+              ],
+              "fov": 18
+            },
+            {
+              "t": 9.4,
+              "position": [
+                4.5,
+                12.5,
+                17
+              ],
+              "target": [
+                -2,
+                7.8,
+                -8
+              ],
+              "fov": 46
+            }
+          ],
+          "drift": {
+            "profile": "drone",
+            "seed": "S28"
+          }
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [],
+          "markers": {
+            "mystery": false,
+            "lost": false,
+            "station": false
+          }
+        },
+        "watch": [
+          "T15_12",
+          "T17_13",
+          "ST",
+          "CHAPEL",
+          "PENINHA"
+        ],
+        "takes": [
+          {
+            "run": "day-end",
+            "name": "main"
+          }
+        ],
+        "handles": {
+          "pre": 0.5,
+          "post": 5
+        }
+      },
+      "edit": {
+        "finalCard": {
+          "title": "Same Night",
+          "call": "Play the same night, free, in your browser.  Link in the description",
+          "credits": "Data: © OpenStreetMap contributors · Copernicus DEM · ERA5 via Open-Meteo (CC BY 4.0) · burn maps: ICNF, EFFIS",
+          "label": "Game footage",
+          "note": "v11 (E3): nada mais no cartao final. Com o playLink (so com a aprovacao do estudante), o link vai para uma 2.a linha curta por baixo da chamada."
+        },
+        "screenText": [
+          "Same Night",
+          "Link in the description",
+          "Data: © OpenStreetMap contributors · Copernicus DEM · ERA5 via Open-Meteo (CC BY 4.0) · burn maps: ICNF, EFFIS",
+          "Game footage"
+        ]
+      }
+    }
+  ],
+  "alternates": [
+    {
+      "id": "S26",
+      "source": "documentario:S29 (alternativa: drama:S27)",
+      "scriptLines": [],
+      "durationSec": 3.8,
+      "kind": "cinema",
+      "run": "day-build",
+      "gameTime": "Carga nova, de L+2.0 a L+5.8, a 1x, de dia, sem plano, sem marcadores. Os pirilampos azuis dos carros do quartel piscam e as bandeiras ondulam (tudo do proprio jogo).",
+      "camera": "SLIDER MACRO baixo ao longo da estrada da linha 17, em frente ao quartel (a porta da para sul): 0.5-0.8 u acima da estrada, pitch +20 -> +3 graus; carros, portoes e mastros em paralaxe. No proprio mapa (a camara da gallery.html nao e acessivel). Keyframes (mundo do jogo, fov vertical em graus): {t:0, position:[2.6,2.75,1.6], target:[4,3.45,0.3], fov:34} -> {t:3.8, position:[4.3,3.45,1.95], target:[4.3,3.55,0.1], fov:32}. Interpolacao hermite-time; timeEase linear; deriva tripod (semente S26).",
+      "purpose": "\"Every 3D piece is built in code\": o pormenor das pecas feitas em codigo, no seu sitio real.",
+      "label": "Game footage",
+      "caption": {
+        "pos": "bottom"
+      },
+      "capture": {
+        "clock": {
+          "anchor": "L",
+          "from": 2,
+          "speed": 1
+        },
+        "camera": {
+          "timeEase": "linear",
+          "keyframes": [
+            {
+              "t": 0,
+              "position": [
+                2.6,
+                2.75,
+                1.6
+              ],
+              "target": [
+                4,
+                3.45,
+                0.3
+              ],
+              "fov": 34
+            },
+            {
+              "t": 3.8,
+              "position": [
+                4.3,
+                3.45,
+                1.95
+              ],
+              "target": [
+                4.3,
+                3.55,
+                0.1
+              ],
+              "fov": 32
+            }
+          ],
+          "drift": {
+            "profile": "tripod",
+            "seed": "S26"
+          }
+        },
+        "overlay": {
+          "hud": "hidden",
+          "show": [],
+          "markers": {
+            "mystery": false,
+            "lost": false,
+            "station": false
+          }
+        },
+        "watch": [
+          "ST",
+          "ST_TOP",
+          "SOCK"
+        ],
+        "takes": [
+          {
+            "run": "day-station",
+            "name": "main"
+          }
+        ]
+      },
+      "note": "FORA DO FILME (v3): o tempo foi para as notas dos jurados. A ideia \"Every 3D piece is built in code\" esteve no cartao final (S28) ate ao v8; desde o v9 esta na descricao do YouTube (video/README.md). O spec de captura fica aqui intacto, se um dia sobrar tempo (4.0 s, so imagem)."
+    },
+    {
+      "id": "S24",
+      "source": "v1 HowBuilt",
+      "scriptLines": [],
+      "durationSec": 3.8,
+      "kind": "graphic",
+      "run": "n/a",
+      "gameTime": "n/a",
+      "camera": "Remotion HowBuilt (src/scenes/Cards.tsx): tres setas, uma de cada vez: OpenStreetMap + Copernicus -> 3D village on 65 m tiles; ERA5 hourly wind (Open-Meteo) -> fire rules, tested in Node; same seed = same night -> three plans.",
+      "purpose": "\"Real data in. Game rules tested in code.\"",
+      "label": "Data: OpenStreetMap · Copernicus DEM · ERA5 via Open-Meteo",
+      "caption": {
+        "pos": "bottom"
+      },
+      "note": "FORA DO FILME desde a proposta: o \"Real data in\" esta nas pilulas do S04."
+    }
+  ],
+  "acceptance": [
+    "A1 Duracao: master final de 150 a 165 s (lista: 164.6 s a 2.3 palavras/s; sem a frase 28: ~157.6 s), nunca acima de 180 s; nenhum plano abaixo de 2.0 s.",
+    "A2 Legendas: as 27 linhas do video/SCRIPT.md (1-5, 7-24 e 26-29: a 6 saiu no v15, E6, e a 25 no v17, E9) aparecem por ordem, cada uma uma vez, com o texto exato (v11: partidas em cartoes so a 9, 17, 20 e 21; v17: 33 cartoes); cada cartao dura >= palavras/2.5 + 0.5 s; >= 54 px a 1080p; os numeros dos graficos (68, 10) so entram com a voz (excecao aceite: \"Doing nothing: only 10.\", N6); nenhuma legenda tapa um numero, um anel, um \"?\", o quartel, um pixel de clique ou uma etiqueta de honestidade. v11 (E4): todos os ecras que nao sao o jogo cumprem a regra de leitura (check-captions, \"leitura dos ecras\").",
+    "A3 Relogio: o sidecar de cada plano mostra round(dur x 30) fotogramas + handles, avanco de jogo por fotograma = speed/30 (erro < 1e-6 s), nenhum sub-tick > 1/24 s, e a pose registada igual a formula do captureSpec (erro < 1e-4 u).",
+    "A4 Suavidade: ffmpeg mpdecimate nao descarta nenhum fotograma nos planos com camara em movimento (zero fotogramas presos ou repetidos); variacao de velocidade angular entre fotogramas <= 1.5 graus/s (o verificador da hoje <= 1.1, no S11); pan <= 6 graus/s nos planos de helicoptero (S01, S12, S18, S27) e <= 35 graus/s nas gruas e orbitas (S04 = 31.7, a subida para a vista de cima), com o alvo quase parado no ecra; nenhuma variacao de escala acima de 1.2 oitavas/s.",
+    "A5 Nitidez vs v1 (medido hoje com ffmpeg 9 no out/same-night-v1.mp4, 1080p): reduzindo o master v2 a 1080p (scale flags=area), os planos de cinema de dia tem blurdetect medio <= 3.7 (v1 titulo 13-21 s: 4.68) e PSNR(1080 vs 540->1080) <= 28.9 dB (v1: 30.9); os de noite blurdetect <= 3.6 (v1 abertura 1-10 s: 4.49; fogo 63-69 s: 5.25) e PSNR <= 34.5 dB (v1: 36.5 e 37.7). No master 4K, PSNR(4K vs 4K->1080->4K) mediano <= 40 dB nos planos capturados a DSF 2 (detalhe real acima de 1080p; um 1080p ampliado da > 44 dB).",
+    "A6 Formato: ffprobe do master = 3840x2160, 30 fps, h264 yuv420p (nao yuvj420p), colorspace/primaries/transfer bt709, range tv (Remotion a 1920x1080 com --scale=2, PNG, --color-space=bt709). Intermedios por plano em x264 yuv444p bt709; antes de apagar os PNG, o Remotion descodifica 1 fotograma de cada intermedio.",
+    "A7 Stills: nenhum still de UI e desenhado acima de 1.0x da resolucao capturada no master 4K (largura capturada a DSF 4 >= largura no ecra x push maximo).",
+    "A8 Particulas a 4K: com o limite medido no arranque (ALIASED_POINT_SIZE_RANGE, ~1024 no d3d11), por fotograma: flame 0% acima de 1.0x; glow <= 10% (ponderado por alpha) acima de 1.5x; smoke <= 10% acima de 1.25x. Se falhar: (1) subir/afastar a camara no ensaio; (2) outro backend ANGLE so se o limite for maior e um still de dia e um de noite derem PSNR >= 40 dB contra o d3d11; (3) capturar esse plano a DSF 1.5 (2880x1620, o pixel ratio maximo do proprio jogo) e ampliar 1.333x em lanczos, registado no sidecar. Pelo verificador, S01, S02, S12 e S13 (limite de 3.4 a 5.4 u por baforada) vao provavelmente precisar do passo 2 ou 3; o S18 (9.4 u) passa.",
+    "A9 Etiquetas: todos os planos do jogo tem a pilula com o texto exato do shotlist, >= 44 px a 1080p, contraste >= 7:1; um fotograma de cada plano reduzido a 390 px de largura deixa ler a pilula (folha de contacto verificada a olho e guardada); \"Dramatization · the real cause was never confirmed\" no S11 e no S17b; \"2.5× speed\" no S18 e no S19; \"a what-if (no plan)\" e \"not the 2018 fire\" completas no S01, S02 e S27, desde o fotograma 0 (v7, R1); \"Game simulation / game fire rules\" no S22 (v7, R2).",
+    "A10 Numeros: todos os numeros no ecra estao no docs/devpost.md ou no cartao/terminal do jogo: 2018, 347, 13, 120, 68, 10, 100, 181/194, 100/194, 194/194, o numero de testes do terminal, 2.5x (v12, S3: sairam das etiquetas do canto o \"6\", o \"44\", os \"100 m\" e \"~130 m\"); guiao/check.mjs confere os do guiao e do texto no ecra do shotlist. v11 (E4): sairam do video 0.65, 0.47, 0.68, 0.78 e 1,000 (ficam no Devpost); o inventario dos numeros que ficam esta no pacote de revisao.",
+    "A11 Correcoes: (a) o recorte do S20 nao contem \"Your plan\" nem \"You matched\" (o motor confere o innerText); (b) v17 (E9): o S25 saiu; (c) = A9; (d) grep \"Fire out\" vazio no render (tirar o Chip de ThreePlans.tsx) e nenhum fotograma congelado no triptico; (e) = A2.",
+    "A12 Mundo intacto: git diff so toca em src/render/main.js (o parametro ?capture=hq, que so sobe o limite do pixel ratio para 2) e em video/; npm test passa 251/251; nada em src/sim, data ou tests. Sem grading: a diferenca media por canal entre um PNG capturado e o fotograma descodificado do intermedio < 1/255, e nenhuma camada de cinema no Remotion tem CSS filter.",
+    "A13 Estado do jogo (lido pelo motor e guardado no sidecar): cada clique do S09 muda o quadrado esperado para \"cleared\" e o #budget-value desce o custo registado em game.buildState.changes; sem plano = 100/194 e Fire station lost; sensato = 181/194, Fire station saved, 2 estrelas; perito = 194/194, 3 estrelas, ignicao em (18,3); as tres tomas do S18 alinhadas pelo seu Tf (erro 0 fotogramas); o S14 comeca com a pose exata do ultimo fotograma do S13; o S28 comeca com a pose do ultimo fotograma do S27 (a deriva do S27 apaga-se no fim); o S27 segue o S01 nos primeiros 2.0 s (erro < 0.05 u).",
+    "A14 Jogavel a vista: o S10 mostra o HUD inteiro 2.7 s com o clique real em \"Start disaster\"; no S09 a bussola (#wind) e o porta-moedas (#budget) do proprio jogo estao visiveis e mudam com a camara e os cliques.",
+    "A15 Ensaio antes do 4K: um still por keyframe a 960x540 e um passe a 6 fps de cada plano; os pontos \"watch\" caem a +-8% do previsto e a camara tem >= 0.3 u de folga a casas, arvores e mato (atencao ao S03 no frame 0, ao S11 no fim e ao S26). So depois o render 4K, pela ordem: planos que provam o jogo (S09, S13/S14, S17a, S18, S10/S11) e depois os de atmosfera.",
+    "A16 Execucao: nunca dois browsers 3D ao mesmo tempo (lock file no motor); PNG por pipe para o ffmpeg e pastas de fotogramas apagadas depois de codificar; temporarios em scratchpad/cinema-wf/<nome>/; sem commit; parar o servidor no fim se foi o motor a arranca-lo.",
+    "A17 Privacidade: sem nome nem rosto do estudante; o link do cartao final (tem o utilizador do GitHub) so entra com aprovacao explicita do estudante.",
+    "A18 Voz antes do 4K: o estudante le as 27 frases seguidas (v17, E9), ao seu ritmo e com cronometro (SCRIPT.md, \"Antes de gravar\"). Meta: ~2:25 de voz. Se passar de 2:30, aplica-se ja a ordem de corte (cutOrder) antes de capturar em 4K; a 2.1 palavras/s o filme fica com ~178 s com a frase 28 e ~171 s sem ela (guiao/timing.mjs 2.1).",
+    "A19 Congelamento (13/12), fora do video: (1) o terminal do S25 e o docs/devpost.md dizem os dois 251 testes (27/11): voltar a verificar a 13/12; (2) a linha 26 do devpost ja esta corrigida (\"saves only 100 of 194\"). (3) v7 (N6): antes de 13/12, o coordenador faz commit do dev/validate.js (o titulo \"MAIN: start near the real ignition point (nearest tile in the map)\", que o S25 mostra como \"Real output\") junto com o video/src/data/terminal-validate.txt, e corre \"npm run validate\" uma vez: o titulo MAIN e as 2 primeiras linhas tem de sair iguais, palavra a palavra, ao terminal-validate.txt. O commit nao e do corretor."
+  ],
+  "cutOrder": "v11: a linha do tempo e guiada pelas frases (src/narration.ts) e, desde o v11 (E4), pela REGRA DE LEITURA do estudante (READ_SCREENS): as pausas antes das frases 7 (v15: a 6 saiu), 15, 16, 17, 19, 20, 22, 25, 26 e o cartao final crescem ate cada ecra que nao e o jogo ficar o tempo de o ler (1.5 s + 1 s por cada 3 palavras ou numeros, >= 3 s; um numero grande >= 2.5 s depois de dito); numa voz lenta encolhem sozinhas e nenhum nivel elastico nem o --squeeze as poe abaixo da regra. Totais sem voz (v12): 2:49.1 a 2.1 palavras/s, 2:54.5 a 2.0, 2:57.5 a 1.95, 2:58.0 a 1.9 (sem --squeeze), 2:39.8 a 2.3; cabe sem --squeeze a partir de ~1.87 palavras/s (limite 3:00). Niveis elasticos: (0) as tres respiracoes das viragens (antes das frases 3, 11 e 20, ate 0.5 s); (2) a pausa antes da 28 (1.9 -> 1.2 -> 0.9 s), a 29 (0.7 -> 0.5), a 18 (ate card17), as de 0.4-0.5 s (2, 24, 25 ate 0.3), a 19 (ate 1.2 s, mas nunca abaixo da regra); (3) as pausas de 0.3 s dentro das cenas ate 0.22 s. v15 (E6): a frase 6 e o S06 sairam; a pausa de leitura do mapa oficial (S05) e a pausa antes da 7. Nao se tira mais nenhuma frase (decisao do estudante); a 28 continua opcional (regra fixa).",
+  "sources": {
+    "winner": "produto (24.5 pontos, 2 primeiros lugares)",
+    "alsoUsed": "documentario (24.5 pontos): S01, S02, S03, S07, S12->S11, S13->S12, S18->S17a, S19->S18, S20->S19, S21->S20, S24->S22, S29->S26, S30->S27, S31->S28; drama: U10->S10",
+    "verification": "scratchpad/cinema-wf/shotlist-final/verify.mjs (projecao, folga ao chao, pan, variacao de pan, limite de particulas)",
+    "script": "guiao v3 (video/SCRIPT.md, 29 frases) com as notas de 3 jurados (nao tecnico, engenheiro, auditor de honestidade e pronuncia): scratchpad/cinema-wf/guiao/NOTES.md; tempos: guiao/timing.mjs; verificacoes: guiao/check.mjs e roteirista2/verify-copy.mjs"
+  },
+  "script": {
+    "1": {
+      "text": "In October 2018, a real wildfire came down these hills, near Lisbon.",
+      "cards": [
+        "In October 2018, a real wildfire / came down these hills, near Lisbon."
+      ]
+    },
+    "2": {
+      "text": "347 people had to leave. No one died.",
+      "cards": [
+        "347 people had to leave. No one died."
+      ]
+    },
+    "3": {
+      "text": "What you just saw is a game, for young people in villages near forests.",
+      "cards": [
+        "What you just saw is a game, / for young people in villages near forests."
+      ]
+    },
+    "4": {
+      "text": "That night's real wind. And this real village, yours to prepare.",
+      "cards": [
+        "That night's real wind. / And this real village, yours to prepare."
+      ]
+    },
+    "5": {
+      "text": "Our fire is checked against the official map of what really burned.",
+      "cards": [
+        "Our fire is checked against / the official map of what really burned."
+      ]
+    },
+    "6": {
+      "removed": "v15 (E6, decisao do estudante, 02/12): tirada; nao se grava nem tem legenda",
+      "text": "After the fire, you compare three plans.",
+      "cards": []
+    },
+    "7": {
+      "text": "Portugal's law says where to clear brush: the glowing strips.",
+      "cards": [
+        "Portugal's law says where to clear brush: / the glowing strips."
+      ]
+    },
+    "8": {
+      "text": "Each question mark is where a cigarette could land.",
+      "cards": [
+        "Each question mark is where / a cigarette could land."
+      ]
+    },
+    "9": {
+      "text": "You clear brush between the question marks and the houses, because the wind comes from the north.",
+      "cards": [
+        "You clear brush / between the question marks and the houses,",
+        "because the wind comes from the north."
+      ]
+    },
+    "10": {
+      "text": "Plan ready. Now, the night.",
+      "cards": [
+        "Plan ready. Now, the night."
+      ]
+    },
+    "11": {
+      "text": "A cigarette from a passing car lands in dry brush.",
+      "cards": [
+        "A cigarette from a passing car / lands in dry brush."
+      ]
+    },
+    "12": {
+      "text": "The real wind drives the fire toward the houses.",
+      "cards": [
+        "The real wind drives the fire / toward the houses."
+      ]
+    },
+    "13": {
+      "text": "This time, your plan saves most of the village.",
+      "cards": [
+        "This time, your plan saves / most of the village."
+      ]
+    },
+    "14": {
+      "text": "Two stars. The fire station is safe.",
+      "cards": [
+        "Two stars. The fire station is safe."
+      ]
+    },
+    "15": {
+      "text": "But the expert plan saved 13 more houses.",
+      "cards": [
+        "But the expert plan saved 13 more houses."
+      ]
+    },
+    "16": {
+      "text": "So, try again. Same night.",
+      "cards": [
+        "So, try again. Same night."
+      ]
+    },
+    "17": {
+      "text": "Same wind, same cigarette. The expert cleared around every question mark, this one too.",
+      "cards": [
+        "Same wind, same cigarette.",
+        "The expert cleared around / every question mark,",
+        "this one too."
+      ]
+    },
+    "18": {
+      "text": "Same night, three plans.",
+      "cards": [
+        "Same night, three plans."
+      ]
+    },
+    "19": {
+      "text": "On this night, the expert plan saved the whole village.",
+      "cards": [
+        "On this night, / the expert plan saved the whole village."
+      ]
+    },
+    "20": {
+      "text": "Was that the plan, or just luck? So we played the same night 120 times.",
+      "cards": [
+        "Was that the plan, or just luck?",
+        "So we played the same night 120 times."
+      ]
+    },
+    "21": {
+      "text": "The expert plan saved the whole village 68 times out of 100. Doing nothing: only 10.",
+      "cards": [
+        "The expert plan saved the whole village",
+        "68 times out of 100.",
+        "Doing nothing: only 10."
+      ]
+    },
+    "22": {
+      "text": "Is our fire like the real one?",
+      "cards": [
+        "Is our fire like the real one?"
+      ]
+    },
+    "23": {
+      "text": "It burns in the same direction, pushed by the real wind.",
+      "cards": [
+        "It burns in the same direction, / pushed by the real wind."
+      ]
+    },
+    "24": {
+      "text": "But not in the exact same shape.",
+      "cards": [
+        "But not in the exact same shape."
+      ]
+    },
+    "25": {
+      "removed": "v17 (E9, decisao do estudante, 03/12): tirada; nao se grava nem tem legenda",
+      "text": "Anyone can rerun our tests.",
+      "cards": []
+    },
+    "26": {
+      "text": "Remember the opening? Nobody prepared the village.",
+      "cards": [
+        "Remember the opening? / Nobody prepared the village."
+      ]
+    },
+    "27": {
+      "text": "Each red ring is a house lost. Even the fire station was lost.",
+      "cards": [
+        "Each red ring is a house lost. / Even the fire station was lost."
+      ]
+    },
+    "28": {
+      "text": "I'm 16, from Portugal. I designed Same Night.",
+      "cards": [
+        "I'm 16, from Portugal. / I designed Same Night."
+      ]
+    },
+    "29": {
+      "text": "Play the same night, free, in your browser.",
+      "cards": [
+        "Play the same night, free, in your browser."
+      ]
+    }
+  }
+}

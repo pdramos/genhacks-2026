@@ -3,7 +3,7 @@
 // As coordenadas sao as da gravacao (1920x1080): poe-se DENTRO da <Camera>, e segue o zoom.
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS } from "../theme";
+import { COLORS } from "../../theme";
 
 export const Highlight: React.FC<{
   x: number;

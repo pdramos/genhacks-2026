@@ -7,7 +7,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { COLORS, FONT } from "../theme";
+import { COLORS, FONT } from "../../theme";
 import type { Line } from "../narration";
 
 const FADE = 6; // fotogramas para aparecer e desaparecer

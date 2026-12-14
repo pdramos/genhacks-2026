@@ -22,7 +22,7 @@ import { Clip } from "../components/Clip";
 import { Highlight } from "../components/Highlight";
 import { Plate } from "../components/Plate";
 import { NARRATION } from "../narration";
-import { COLORS, FONT } from "../theme";
+import { COLORS, FONT } from "../../theme";
 
 // Zoom de 1.14 preso a margem de baixo: esconde a fila de cima do HUD do jogo
 // (onde a fase de construcao diz "FORECAST") e mantem as ferramentas e o botao Start.
@@ -482,7 +482,7 @@ const EndCard: React.FC = () => {
         Source: github.com/pdramos/genhacks-2026
       </div>
       <div style={{ marginTop: 10, fontSize: 40, fontWeight: 500, opacity: later(1.2) }}>
-        Made by a 16-year-old in Portugal, learning to code with AI (Claude Code).
+        Made by a 16-year-old in Portugal.
       </div>
       <div
         style={{

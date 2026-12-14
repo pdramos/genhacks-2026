@@ -3,7 +3,7 @@
 // atSec = o segundo da cena em que o clique acontece.
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS } from "../theme";
+import { COLORS } from "../../theme";
 
 export const ClickRing: React.FC<{ x: number; y: number; atSec: number; color?: string }> = ({
   x,

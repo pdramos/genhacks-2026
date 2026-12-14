@@ -3,7 +3,7 @@
 // src = { x, y, w, h } em coordenadas da gravacao (1920x1080); scale = quantas vezes ampliar.
 // O centro da placa fica em (cx, cy) no ecra do video. children = a gravacao (um <Clip>).
 import React from "react";
-import { COLORS } from "../theme";
+import { COLORS } from "../../theme";
 
 export type Rect = { x: number; y: number; w: number; h: number };
 
