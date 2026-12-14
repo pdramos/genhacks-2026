@@ -2,3 +2,9 @@ node_modules/
 out/
 public/clips/
 public/voice/
+public/cinema/
+public/stills/
+# O som gerado pelos scripts (scripts/game-sound.mjs e scripts/score.mjs): ~200 MB de WAV que se fazem outra vez.
+public/sound/
+# Um ficheiro perdido com o nome reservado "nul" do Windows (um comando que queria deitar o som fora).
+/nul
