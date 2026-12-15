@@ -13,7 +13,7 @@ import * as THREE from 'three';
 import { game, onTileClick, onPhaseChange, onFrame, tileName, setTileChooser, tileUnderPointer } from './main.js';
 import { ACTIONS, createBuildState, applyAction, undoAction, remainingBudget, checkAction, isWorkable, baseCost } from '../sim/actions.js';
 import { stripMap, stripEdges, slopeNote, usableTiles } from './fuelStrips.js';
-import { setLevelName, setBudget, showToast, createToolCard, formatEuros, showBriefingCard } from './ui/hud.js';
+import { setLevelName, setBudget, showToast, createToolCard, formatEuros, showBriefingCard, showHowToCard } from './ui/hud.js';
 import { rakeIcon, bulldozerIcon, saplingIcon, undoIcon } from './ui/icons.js';
 
 // O estado da construção usa a MESMA vila que o fogo vai ler.
@@ -75,14 +75,16 @@ for (const { x, y, actionName } of game.retryPlan ?? []) {
   if (result.ok) game.view.setTileType(x, y, result.newType);
 }
 
-// Antes de construir: o cartão do briefing conta a história verdadeira deste incêndio.
-// Enquanto está aberto, a interface de construção fica escondida.
-// No "Try again" o jogador já leu a história: vamos direto à construção.
+// Antes de construir: o cartão do briefing conta a história verdadeira deste incêndio, e a
+// seguir o cartão "How to play" explica os controlos. Enquanto estão abertos, a interface de
+// construção fica escondida. No "Try again" o jogador já leu os dois: vamos direto à construção.
 if (game.retryPlan) {
   showToast('Same night, same plan — change it and try again');
 } else {
   document.body.classList.add('briefing');
-  showBriefingCard(game.level, () => document.body.classList.remove('briefing'));
+  showBriefingCard(game.level, () => {
+    showHowToCard(game.level.budget, () => document.body.classList.remove('briefing'));
+  });
 }
 
 // Cria uma carta; ao clicar, escolhe essa ferramenta (clicar outra vez tira a escolha).
@@ -118,7 +120,8 @@ function selectTool(toolName) {
 
 // Teclado: 1-4 escolhem uma ferramenta, Esc larga a ferramenta.
 addEventListener('keydown', (event) => {
-  if (game.phase !== 'build') return;
+  // Com o briefing ou o "How to play" abertos ainda não se constrói (as cartas estão escondidas).
+  if (game.phase !== 'build' || document.body.classList.contains('briefing')) return;
   if (event.key === 'Escape') return selectTool(null);
   const toolName = Object.keys(buttons)[Number(event.key) - 1];
   if (toolName) clickTool(toolName);

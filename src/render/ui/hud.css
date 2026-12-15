@@ -403,11 +403,42 @@ body.briefing #hud, body.briefing #info { visibility: hidden; }
 .briefing-place { font-size: 13px; color: var(--ink-soft); }
 .briefing-text { margin: 10px 0; font-size: 15px; line-height: 1.4; max-height: 42vh; overflow-y: auto; }
 .briefing-card .result-buttons { justify-content: flex-end; }
+/* Telemóvel ao alto: o briefing (e o "How to play", que também é .briefing-card) desliza por
+   dentro e o botão fica colado em baixo, como nos ecrãs baixos. Sem isto, num telemóvel
+   de 667 px de altura o botão "Prepare the village" ficava fora do ecrã. */
+@media (max-width: 640px) and (min-height: 521px) {
+  .briefing-card { max-height: calc(100dvh - 16px); overflow-y: auto; padding-bottom: 0; }
+  .briefing-card .result-title { margin: 0 auto 8px; }
+  .briefing-card .result-buttons {
+    position: sticky; bottom: 0; margin: 10px -20px 0; padding: 8px 20px 10px;
+    background: var(--cream); border-top: 3px solid var(--ink);
+  }
+}
 /* "Your goal": as regras das estrelas e o aviso da ignição escondida */
 .briefing-goal { margin: 0 0 10px; padding: 8px 12px; border: 3px solid var(--ink); border-radius: 16px; background: #fff; }
 .goal-list { list-style: none; margin: 4px 0; padding: 0; font-size: 14.5px; line-height: 1.5; }
 .goal-stars { display: inline-block; min-width: 3.2em; color: #e0a100; font-weight: 700; }
 .goal-hint { margin: 4px 0 0; font-size: 14px; font-weight: 600; color: var(--orange); }
+
+/* Cartão "How to play" (logo depois do briefing): 4 passos, cada um com um desenho à esquerda.
+   Também é um .briefing-card (texto à esquerda, botão à direita); aqui só muda o que é dele. */
+.howto-card { width: min(480px, calc(100% - 32px)); }
+.howto-card .result-title { background: var(--green); }
+.howto-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.howto-step {
+  display: flex; gap: 12px; align-items: center; padding: 8px 12px;
+  border: 3px solid var(--ink); border-radius: 16px; background: #fff;
+}
+.howto-icon { flex: none; width: 40px; height: 40px; color: var(--ink); }
+.howto-icon svg { width: 100%; height: 100%; display: block; }
+.howto-text { font-size: 14px; line-height: 1.45; }
+.howto-name { display: block; font-size: 15.5px; }  /* o nome do passo, numa linha só dele */
+/* As teclas parecem teclas: uma caixinha com contorno e sombra por baixo */
+.howto-card kbd {
+  display: inline-block; min-width: 1.5em; box-sizing: border-box; padding: 0 4px;
+  border: 2px solid var(--ink); border-radius: 6px; background: var(--cream); box-shadow: 0 2px 0 var(--ink);
+  font: inherit; font-size: 12px; font-weight: 700; line-height: 1.4; text-align: center;
+}
 
 /* Onde se perderam casas, no cartão do fim */
 .result-lost { margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--red); }
@@ -606,6 +637,11 @@ body.cinematic .map-markers { display: none; } /* durante a cena do cigarro */
   /* As caixas de texto já não precisam de deslizar sozinhas: desliza a carta toda */
   .briefing-text, .result-story { max-height: none; overflow: visible; }
   .briefing-text { font-size: 14px; margin: 6px 0; }
+  .howto-list { gap: 6px; }
+  .howto-step { padding: 5px 10px; gap: 10px; }
+  .howto-icon { width: 30px; height: 30px; }
+  .howto-text { font-size: 13px; line-height: 1.35; }
+  .howto-name { font-size: 14px; }
   .result-stars { margin: 0 0 6px; }
   .star { width: 34px; height: 34px; }
   .result-icon { width: 36px; height: 36px; }

@@ -58,6 +58,14 @@ export const undoIcon = svg(`
   <path d="M10 21 H29 C36 21 41 26 41 32 C41 38 36 42 29 42 H20 M19 9 L7 21 L19 33" fill="none"
         stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>`);
 
+// Um rato de computador, para o cartão "How to play" (o passo "Look around").
+// O botão esquerdo está a dourado: é o que se arrasta para rodar a vista.
+export const mouseIcon = svg(`
+  <rect x="12" y="4" width="24" height="40" rx="12" fill="#fff" stroke="currentColor" stroke-width="3"/>
+  <path d="M24 4 V20 M12 20 H36" stroke="currentColor" stroke-width="2.6"/>
+  <path d="M13.5 18.5 V16 A10.5 10.5 0 0 1 22.5 5.6 V18.5 Z" fill="#ffc531"/>
+  <rect x="22" y="9" width="4" height="7" rx="2" fill="currentColor"/>`);
+
 // Chama, para o botão "Start disaster".
 export const flameIcon = svg(`
   <path d="M24 3 C26 13 38 18 38 30 C38 38.5 31.7 45 24 45 C16.3 45 10 38.5 10 30 C10 22 16 18 17 11

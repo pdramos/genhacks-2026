@@ -1,9 +1,10 @@
 // A "interface de jogo" (HUD): barra de cima, cartas das ferramentas, mensagens
-// "toast", botão grande de começar o desastre, bússola do vento e cartão do resultado.
+// "toast", botão grande de começar o desastre, bússola do vento, os cartões do início
+// (o briefing e o "How to play") e o cartão do resultado.
 // Este ficheiro só mexe no HTML (DOM). Não sabe nada das regras do jogo:
 // os outros módulos (buildPanel.js, disasterPlayer.js) chamam estas funções.
 // O aspeto (cores, tamanhos, animações) está em hud.css.
-import { coinIcon, flameIcon, windArrowIcon, houseIcon, schoolIcon } from './icons.js';
+import { coinIcon, flameIcon, windArrowIcon, houseIcon, schoolIcon, mouseIcon, rakeIcon } from './icons.js';
 import { countStars, TWO_STAR_SHARE } from '../../sim/stars.js';
 import { lawButton } from './lawCard.js';
 
@@ -314,6 +315,52 @@ export function showBriefingCard(level, onStart) {
   });
   document.body.append(card);
   card.querySelector('[data-do="start"]').focus();
+  return card;
+}
+
+// ---------- Cartão "How to play" (logo a seguir ao briefing) ----------
+// Explica como se joga em 4 passos curtos: mexer a câmara, escolher uma ferramenta,
+// usá-la num quadrado e começar o fogo. Não é um tutorial: só se lê e carrega-se no botão.
+// Num ecrã de toque (telemóvel, tablet) o texto fala de dedos em vez de rato e teclado.
+// Também tem a classe "briefing-card": fica com o mesmo aspeto do briefing, e o state() de
+// video/scripts/cinema/lib/pageInit.mjs continua a não o confundir com o cartão do resultado.
+// (Os scripts que filmaram o vídeo são de antes deste cartão: para voltar a filmar, é preciso
+// juntar um clique em [data-do="play"] logo a seguir ao clique em [data-do="start"].)
+// budget = o dinheiro do nível (ex.: 20000). onDone é chamado quando se carrega em "Let's go!".
+export function showHowToCard(budget, onDone) {
+  const touch = matchMedia('(pointer: coarse)').matches; // a mesma pergunta do main.js
+  const click = touch ? 'Tap' : 'Click';
+  const look = touch
+    ? 'Drag with one finger to turn the view. Use two fingers to slide and pinch to zoom.'
+    : '<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrow keys to move, <kbd>Q</kbd> <kbd>E</kbd> to turn. ' +
+      'Mouse: drag to rotate, right-drag to slide, scroll to zoom.';
+  const keys = touch ? '' : ' (or press <kbd>1</kbd> to <kbd>4</kbd>)';
+  const card = document.createElement('div');
+  card.className = 'result-card briefing-card howto-card';
+  card.setAttribute('role', 'dialog');
+  card.setAttribute('aria-labelledby', 'howto-title');
+  // Todo o texto é nosso (nada vem do jogador), por isso pode ir direto para o innerHTML.
+  card.innerHTML = `
+    <div class="result-title" id="howto-title">How to play</div>
+    <ol class="howto-list">
+      <li class="howto-step"><span class="howto-icon">${mouseIcon}</span>
+        <span class="howto-text"><b class="howto-name">Look around</b>${look}</span></li>
+      <li class="howto-step"><span class="howto-icon">${rakeIcon}</span>
+        <span class="howto-text"><b class="howto-name">Pick a tool</b>${click} a card at the bottom${keys}. The tiles where it works will glow.</span></li>
+      <li class="howto-step"><span class="howto-icon">${coinIcon}</span>
+        <span class="howto-text"><b class="howto-name">Use it</b>${click} a glowing tile. Each job is paid from your ${formatEuros(budget)}. Undo gives the money back.</span></li>
+      <li class="howto-step"><span class="howto-icon">${flameIcon}</span>
+        <span class="howto-text"><b class="howto-name">Start the fire</b>When you are ready, press <b>Start disaster</b>. The real wind of that night pushes the fire.</span></li>
+    </ol>
+    <div class="result-buttons">
+      <button type="button" class="result-button" data-do="play">Let's go!</button>
+    </div>`;
+  card.querySelector('[data-do="play"]').addEventListener('click', () => {
+    card.remove();
+    onDone?.();
+  });
+  document.body.append(card);
+  card.querySelector('[data-do="play"]').focus();
   return card;
 }
 
