@@ -14,3 +14,7 @@ media/
 video/node_modules/
 video/out/
 video/public/clips/
+
+# Notas internas do hackathon: ficam so neste PC e na copia privada (decisao do estudante)
+docs/hackathon/
+.claude/agents/
