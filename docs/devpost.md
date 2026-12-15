@@ -3,12 +3,14 @@
 > Draft for the GenHacks 2026 submission (track: **Healthcare & Environmental**). Rewritten on
 > 25/11/2026 from four drafts and five simulated judges, then corrected by three sceptical reviews
 > (facts, cold reading, checklist). Copy each part into the matching Devpost field. Everything in
-> this header is for us, not for the page. The only thing still to fill in is the video link.
+> this header is for us, not for the page. On Devpost the three tables are pasted as lists (the
+> list version below), because Devpost may not show tables.
 >
 > **Name: Same Night, chosen by the student on 25/11/2026.** 4 of the 5 simulated judges put it
 > first, because it is the idea that makes this project different ("Same night, three plans",
 > "Try again (same night)"). It is now the same in this file, the README title, the game's tab
-> (`index.html`) and `docs/validation.md`. Check the Devpost name limit when creating the project.
+> (`index.html`) and `docs/validation.md`. Devpost limits: name 60 characters (ours: 42), tagline
+> 200 (ours: 198; the spare one: 195).
 
 **Project name:** Same Night: one real wildfire, three plans
 
@@ -21,13 +23,17 @@ understand "0.65"; then change the headline on the page, the README and the vide
 prepare a real Portuguese village for the 2018 wildfire that forced 347 people out. Same night, three
 plans: an expert plan saves the whole village 68% of the time; doing nothing, 10%.
 
-**Links ("Try it out"):**
+**Links** ("Try it out": two since 15/12, Play and Code; the video has its own field):
 - Play: https://pdramos.github.io/genhacks-2026/?seed=1960 (no account; made for a computer browser). Night 1960 was
   chosen on 26/11 by AI agents who played 8 candidate nights: doing nothing saves only 100 of 194 house tiles and loses the
   fire station, a sensible plan gets 181/194 (2 stars), the expert plan 194/194, and the cigarette
   scene is not hidden by trees. Reserve: night 531. Re-check both after any change to `src/sim/`.
 - Code: https://github.com/pdramos/genhacks-2026
-- Video: [TODO: YouTube link ("unlisted"), due 15/12]
+- Video: https://youtu.be/u8kYSARQALw (unlisted, embedding on, 2:36, 1080p; captions burned in,
+  no .srt track)
+- Gallery: https://pdramos.github.io/genhacks-2026/gallery.html?style=sintra is not a "Try it out"
+  link (cut on 15/12: Devpost names both github.io buttons "pdramos.github.io", so a judge could not
+  tell which one is the game); it stays linked inside the About ("Scale" and "Try it").
 - Already inside the About: the ICNF burned-area map service
   (https://si.icnf.pt/wfs/areas_ardidas?service=WFS&request=GetCapabilities; the bare address without
   `?service=...` returns an error in a browser) and the law in the Diário da República
@@ -46,7 +52,8 @@ changed" warning. The captions quote no numbers from the screen.
 4. `docs/images/look-around.jpg`: Look around: walk the burned village after the fire. Every red ring
    is a house you lost.
 
-**Numbers to re-check on 13/12** (code frozen). Each number on the page, and where it comes from:
+**Numbers re-checked on 14/12** (code frozen: `npm test`, the balance test and `npm run validate`
+rerun; same results file). Each number on the page, and where it comes from:
 - 430 ha (429 ha), start at 22:50, "Fonte da Peninha": ICNF record of fire RO2182659, in
   `docs/validation.md` ("What we compared").
 - 347 people evacuated (300 of them from a campsite), 21 lightly hurt, 70 animals from riding stables:
@@ -68,7 +75,7 @@ changed" warning. The captions quote no numbers from the screen.
   `src/sim/balance.js`. Strips of up to 2 tiles from houses, 1 tile from roads: `HOUSE_STRIP`,
   `ROAD_STRIP` in the same file.
 - 0.65 / 0.47 / 0.68, 81% / 45% and 52% / 57%, 242 tiles, 16 road tiles, 0.07 from the "?" spots,
-  0.78 between ICNF and EFFIS: `npm run validate` (12 s on 25/11), saved in
+  0.78 between ICNF and EFFIS: `npm run validate` (16.6 s on 14/12), saved in
   `data/validation/sintra-2018-results.json`; explained in `docs/validation.md`. Then
   `git diff --exit-code data/validation/` must show no change.
 - Start tile (2, 0), the nearest map tile that can burn; the recorded start is 360 m north of the
@@ -80,12 +87,15 @@ changed" warning. The captions quote no numbers from the screen.
 - Night 1960 (the Play link): doing nothing 100/194 and the fire station lost, a sensible plan
   181/194, the expert 194/194. Check it on the published site after any change to `src/sim/`.
 - Expert plan tuned on other random versions of the same night (seeds 3001-3400 and 5001-5300, not
-  1-120): comment in `tests/balance.test.js`, line 148.
+  1-120): comment in `tests/balance.test.js`, line 149.
 - 251 tests, a few seconds: `npm test`.
-- About 14,600 lines: `find src -name '*.js' | xargs cat | wc -l` (14,607 on 25/11). About 10,800
-  without blank lines and comment lines (10,801 on 25/11, same command after
+- About 15,400 lines: `find src -name '*.js' | xargs cat | wc -l` (15,415 on 14/12). About 11,400
+  without blank lines and comment lines (11,399 on 14/12, same command after
   `grep -v '^\s*$' | grep -v '^\s*//' | grep -v '^\s*\*' | grep -v '^\s*/\*'`).
-- About 140 commits: `git rev-list --count HEAD` (142 on 25/11).
+- More than 150 commits: `git rev-list --count HEAD` (152 on 14/12, before that day's commits,
+  which added the final video and its scripts; the number only grows).
+- All made during GenHacks, first commit 21 November 2026: `git log --reverse --format=%ad
+  --date=short | head -1` (2026-11-21); the GenHacks submission period opened on 1 November 2026.
 - 15 of 21 actions before the fix: recorded in `tests/fixtures/judge-night.json` (`about`) and in the
   comment above "the judge night" test in `tests/counterfactual.test.js` (old code, cannot be rerun).
   0 of 21 after the fix, and the plan beats doing nothing: asserted by that test. **125 against 108
@@ -94,25 +104,43 @@ changed" warning. The captions quote no numbers from the screen.
 - Learning: on 12/12, with N ≥ 5, raw numbers with N and limits ("same 5 questions, no control
   group, classmates, measured right after playing"); with N < 5, keep "Not measured yet".
 
-**Before pasting (only the student can do these):** confirm "I live in Portugal", the line "What
+**Before submitting (only the student can do these):** confirm "I live in Portugal", the line "What
 I am proudest of" and the short "Use of AI" (they are in the first person, but AI drafted them; the
 rules only ask to list the AI tools in the description, and the wording must stay true: no "helped
 with the code");
-check on Devpost (5/12) the tagline limit (200?) and the name limit; join the lines of each paragraph
-and of each list item before pasting (this file breaks lines at about 100 characters, and the Devpost
-editor may show those breaks); in the Devpost preview, check that the tables show; read the whole page
-aloud once.
+join the lines of each paragraph and of each list item before pasting (this file breaks lines at
+about 100 characters, and the Devpost editor may show those breaks); on Devpost, paste the list
+version of the tables; read the whole page aloud once.
 
-**If the Devpost preview does not show tables,** paste this list instead of the table in "Does it
-work?" (and turn the two tables in "Measured behaviour" into lists the same way):
-- **Does our fire behave like the real one?** 1,000 runs from the map tile nearest the recorded start,
-  compared tile by tile with ICNF's official burned-area map. Overlap (0 = none, 1 = identical):
-  **0.65** with the real wind of that night, **0.47** with no wind.
-- **Does a plan beat luck?** 120 replays of the night, every plan facing the same fires. Whole village
-  saved: expert plan on **68%** of replays, doing nothing on **10%**. The game never deals a night
-  that doing nothing would win, so on the nights you can get, doing nothing averages **0.09** stars.
-- **Do players learn?** A 5-question anonymous quiz before and after (`?playtest=1`). **Not measured
-  yet.**
+**Devpost may not show tables, so on Devpost paste this list instead of the table in "Does it
+work?"** (this is the text pasted on 15/12):
+- **Does our fire behave like the real one?** 1,000 runs starting from the map tile nearest the
+  recorded start (which lies about 360 m north of the map), with no player actions, compared tile by
+  tile with the official burned-area map from ICNF, Portugal's forest agency. Overlap
+  (0 = none, 1 = identical): **0.65** with the real wind of that night, **0.47** with no wind.
+- **Does a plan beat luck?** 120 replays of the night in the game (the fire starts at one of the six
+  "?", same real wind); every plan faces the same fires. Whole village saved (every house and the
+  fire station): expert plan on **68%** of replays, doing nothing on **10%**. The game never deals
+  those winning nights for doing nothing: on the ones it deals, doing nothing averages **0.09**
+  stars.
+- **Do players learn?** A 5-question anonymous quiz before and after playing (`?playtest=1`; no
+  names or emails, and the private results table stores no IP addresses). **Not measured yet.**
+
+And the two tables in "Measured behaviour" as lists:
+- **Real wind of that night:** it burns **81%** of the really burned tiles; 45% of the tiles it
+  burns did not really burn; overlap **0.65**.
+- **Same fire, no wind:** it burns 52% of the really burned tiles; 57% of the tiles it burns did not
+  really burn; overlap 0.47.
+
+**Does thinking pay?** 120 replays per strategy (`tests/balance.test.js`); 3 stars = every house and
+the fire station saved:
+
+- **Do nothing:** 0.65 stars on average (of 3); 3 stars on 10% of replays; €0 spent.
+- **Spend all €20,000, starting from the top-left corner:** 0.77 stars; 3 stars on 13%; €20,000
+  spent.
+- **A sensible plan:** 1.68 stars; 3 stars on 16%; €18,590 spent.
+- **Expert plan** (tuned by computer on other seeds of this night): **2.47** stars; 3 stars on
+  **68%**; €20,000 spent.
 
 ---
 
@@ -123,10 +151,11 @@ work?" (and turn the two tables in "Measured behaviour" into lists the same way)
 
 ## At a glance
 
-- **The problem.** On 6 October 2018, a wildfire burned about 430 hectares of scrub and forest near
-  Lisbon, Portugal. It forced 347 people out of nearby villages and a campsite, and 21 were lightly
-  hurt, most of them firefighters. Portugal's law says exactly where to clear fuel around villages,
-  houses and roads next to forests, to keep fire away from people, but a rule on paper is hard to picture until the fire comes.
+- **The problem.** On 6 October 2018, a wildfire burned about 430 hectares of scrub, forest and
+  farmland near Lisbon, Portugal. It forced 347 people out of nearby villages and a campsite, and 21
+  were lightly hurt, most of them firefighters. Portugal's law says exactly where to clear fuel
+  around villages, houses and roads next to forests, to keep fire away from people, but a rule on
+  paper is hard to picture until the fire comes.
 - **Why believe it.** We rebuilt that night in 3D and ran our fire 1,000 times from the map tile
   nearest the recorded start, with no player, and compared it tile by tile with the official map of
   what burned. Overlap (0 = none, 1 = identical): **0.65** with the real wind of that night, **0.47**
@@ -215,16 +244,18 @@ What these numbers do and do not say:
   a plan can work on this night, not that it works on other fires. Part of its edge also comes from a
   game simplification (see Limitations).
 
-**Reproduce:** `npm test` (251 tests, a few seconds) · `npm run validate` (1,000 runs, about 15 s).
+**Reproduce:** `npm test` (251 tests, a few seconds) · `npm run validate` (1,000 runs, under 20 s).
 Each test is a game rule the computer checks by itself, for example "a strong wind makes the same fire
 stronger".
 Every number on this page comes from a command in the repository, from a cited source, or (one case,
 marked) from a recorded run of old code.
 
-**Scale:** about 14,600 lines of JavaScript in `src/` (about 10,800 without comments and blank
-lines), 251 automated tests and about 140 commits, all public. Every house, tree, flame and sound is
-generated by code: no downloaded models, textures, images or audio
-([see every 3D piece](https://pdramos.github.io/genhacks-2026/gallery.html?style=sintra)).
+**Scale:** about 15,400 lines of JavaScript in `src/` (about 11,400 without comments and blank
+lines), 251 automated tests and more than 150 commits, all public and all made during GenHacks (the
+first commit is from 21 November 2026). Every house, tree, flame and sound is generated by code: no
+downloaded models, textures, images or audio
+([see every 3D piece](https://pdramos.github.io/genhacks-2026/gallery.html?style=sintra)). The demo
+video is made in code too (`video/` in the repository).
 
 ## What's new here
 
@@ -245,17 +276,25 @@ own words, what each part of Same Night does.
 ## How we built it
 
 - **Plain JavaScript and Three.js 0.186.1** (a free 3D library for web pages), with no build tools:
-  one HTML page with an import map, hosted on GitHub Pages.
+  one HTML page with an import map, hosted on GitHub Pages. The game's sounds are synthesized live
+  with the Web Audio API.
 - **Real data, one level file.** OpenStreetMap roads, buildings and land cover (Overpass API),
   Copernicus DEM GLO-90 elevation (Open-Meteo Elevation API) and the ERA5 wind, gusts, temperature
   and humidity of 6–7 October 2018 at the Peninha ridge (Open-Meteo) become one JSON level of 1,024
   tiles.
 - **Rules apart from graphics.** `src/sim/` holds the rules (village, tools, fire, stars, the
-  same-night comparison, the quiz) with no graphics, so Node can test them. `src/render/` only draws
-  what the rules say.
+  same-night comparison, the quiz) with no graphics, so Node can test them with its built-in
+  `node:test`. `src/render/` only draws what the rules say.
 - **Fair dice.** Every tile has its own fixed "dice" for each 10-minute step, picked from the
   replay's seed. The same seed gives the same night in Node and in the browser, and changing one tile
   only changes the fire where that tile matters. That is what makes "same night, three plans" fair.
+- **The demo video is code too.** A Remotion project (React and TypeScript, in `video/`) builds the
+  film. Playwright runs the real game in a browser while a scripted camera films it, frame by frame,
+  and FFmpeg encodes the shots. The music is synthesized by a script (`video/scripts/score.mjs`), the
+  sound effects come from the game's own sound code, and the narration is my own voice, cleaned with
+  FFmpeg's built-in filters.
+- **Small tools.** A tiny Python server (`dev/serve.py`) for testing on my computer, and a private
+  Supabase table that stores the anonymous playtest answers.
 
 ## Measured behaviour (the numbers in detail)
 
@@ -324,10 +363,11 @@ counts.
 - **Making it hard but possible.** Early versions were either hopeless or trivial. Now a balance test
   plays 8 strategies on 120 replays and fails if doing nothing gets 3 stars on 15% of replays or more,
   or if the expert plan gets 3 stars on fewer than half of them.
-- **No free wins.** On about 3 nights in 10, the wind takes the fire away from the village and doing
-  nothing already earns 2 or 3 stars. A player who got one of those first would learn the wrong
-  lesson: that you do not need to do anything. So a new game never deals such a night: it draws
-  another one. On the nights it can deal, the expert plan still saves everything on 68% of them.
+- **No free wins.** On about 1 night in 4 (29 of the 120 replays), the wind takes the fire away from
+  the village and doing nothing already earns 2 or 3 stars. A player who got one of those first
+  would learn the wrong lesson: that you do not need to do anything. So a new game never deals such
+  a night: it draws another one. On the nights it can deal, the expert plan still saves everything
+  on 68% of them.
 - **Luck hiding skill.** A judge-style playtest found a night where
   following the game's own advice saved *fewer* houses than doing nothing. The fire drew all its
   random numbers from one queue, so changing one tile reshuffled the whole night: 15 of that player's
@@ -361,6 +401,7 @@ the free Fredoka font).
 ## Try it
 
 - **Play** (no account; made for a computer browser): https://pdramos.github.io/genhacks-2026/?seed=1960
+- **Demo video (2:36):** [https://youtu.be/u8kYSARQALw](https://youtu.be/u8kYSARQALw)
 - **Every 3D piece, built in code:** https://pdramos.github.io/genhacks-2026/gallery.html?style=sintra
 - **Code:** https://github.com/pdramos/genhacks-2026 (`npm test`, `npm run validate`)
 
@@ -368,8 +409,9 @@ the free Fredoka font).
 
 ## Built with
 
-javascript · three.js · webgl · html5 · css3 · node.js · openstreetmap · overpass-api · open-meteo ·
-era5 · copernicus-dem · github-pages · supabase · claude-code
+javascript · three.js · webgl · html5 · css3 · web-audio-api · node.js · openstreetmap ·
+overpass-api · open-meteo · era5 · copernicus-dem · github-pages · supabase · remotion · react ·
+typescript · playwright · ffmpeg · python · claude-code
 
 ---
 
@@ -397,6 +439,8 @@ era5 · copernicus-dem · github-pages · supabase · claude-code
 
 **Licences**
 - Three.js 0.186.1 (MIT) · Fredoka font (SIL Open Font License) · our code: MIT
+- Demo video tools: Remotion (free Remotion License for individuals) · React (MIT) · TypeScript
+  (Apache-2.0) · Playwright (Apache-2.0) · FFmpeg (GPL)
 - Map data © OpenStreetMap contributors, ODbL 1.0
 - Weather: Open-Meteo historical weather API (CC BY 4.0), ERA5 from the Copernicus Climate Change
   Service

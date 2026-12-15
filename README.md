@@ -3,11 +3,13 @@
 **▶ Play it in your browser: https://pdramos.github.io/genhacks-2026/?seed=1960** (no account, nothing to
 install; made for a computer browser; the link opens a night chosen for learning) · GenHacks 2026, Healthcare & Environmental track
 
+**▶ Watch the demo video (2:36): https://youtu.be/u8kYSARQALw**
+
 > **A 3D game: prepare a real Portuguese village for the 2018 wildfire that forced 347 people out;
 > that night's real wind drives the fire. Our fire matches the official burn map at
 > 0.65 (1 = identical).**
 
-- **The problem:** on 6 October 2018, a wildfire burned about 430 hectares of scrub and forest near
+- **The problem:** on 6 October 2018, a wildfire burned about 430 hectares of scrub, forest and farmland near
   Lisbon, Portugal. It forced 347 people out of nearby villages and a campsite, and 21 were lightly
   hurt, most of them firefighters. Portugal's law says exactly where to clear fuel around villages,
   houses and roads next to forests, to keep fire away from people, but a rule on paper is hard to picture until the fire comes.
@@ -106,7 +108,7 @@ single hectare.
 ## How close is the fire to the real one?
 
 Full details in [docs/validation.md](docs/validation.md); run it yourself with `npm run validate`
-(about 15 s). With no player actions, from the map tile nearest the recorded start, over 1,000 runs:
+(under 20 s). With no player actions, from the map tile nearest the recorded start, over 1,000 runs:
 
 | Run | Real burned tiles it also burns | Its burned tiles that did not really burn | Sørensen (overlap, 0 to 1) |
 |---|---:|---:|---:|
@@ -186,7 +188,11 @@ npm run validate  # the fire model against the real 2018 burned area
 - `src/render/` — the 3D view (Three.js). It only reads the simulation.
 - `data/levels/` — the levels (map, heights, budget, real wind, story, law and sources).
 - `dev/validate.js` — the check against the real burned area.
-- All graphics and sounds are **generated in code**: no downloaded models, images, textures or audio.
+- `video/` — the demo video, also made in code: a Remotion project (React, TypeScript). Playwright
+  runs the real game while a scripted camera films it, frame by frame; FFmpeg encodes the shots and
+  cleans the narration (the student's own voice); `video/scripts/score.mjs` synthesizes the music.
+  The recordings, sound files and voice takes are not in the repository.
+- All game graphics and sounds are **generated in code**: no downloaded models, images, textures or audio.
 
 ```
 real data (OpenStreetMap, Copernicus DEM, ERA5 wind) → 32×32 level file → rules (src/sim) → 3D view (src/render)
@@ -197,6 +203,12 @@ real data (OpenStreetMap, Copernicus DEM, ERA5 wind) → 32×32 level file → r
 **Code library**
 - [Three.js](https://threejs.org/) 0.186.1 — MIT licence, loaded from the jsDelivr CDN.
 - Font: [Fredoka](https://fonts.google.com/specimen/Fredoka) from Google Fonts — SIL Open Font License.
+
+**Video tools**
+- [Remotion](https://www.remotion.dev/) 4.0.547 — Remotion License (free for individuals), with
+  React (MIT) and TypeScript (Apache-2.0).
+- [Playwright](https://playwright.dev/) (Apache-2.0) films the game; [FFmpeg](https://ffmpeg.org/)
+  (GPL build) encodes the video and cleans the narration.
 
 **Data**
 - **Weather:** [Open-Meteo](https://open-meteo.com/) historical weather API (ERA5 archive, Copernicus
@@ -223,15 +235,16 @@ real data (OpenStreetMap, Copernicus DEM, ERA5 wind) → 32×32 level file → r
 
 The game shows the weather, map and elevation credits on the briefing and results screens.
 
-**Early spike (removed):** in the first days we briefly tried free Kenney 3D models (CC0, public
-domain). They were never committed to this repository and the final game uses none of them: every
-house, tree and flag is now built in code.
+**Early spike (removed):** on the first day we briefly tried free Kenney 3D models (CC0, public
+domain). They were added in one early commit and removed in the very next commit, on the same day
+(commit 45ce69c), so they are only in the early git history. The final game uses none of them:
+every house, tree and flag is now built in code.
 
 ## Licence
 
-The source code is under the [MIT licence](LICENSE). The map data in `data/levels/sintra.json` is
-derived from OpenStreetMap and stays under the **ODbL 1.0**; the weather and elevation data stay under
-CC BY 4.0 (see above).
+The source code is under the [MIT licence](LICENSE). The data keeps its own terms (see
+[NOTICE](NOTICE)): the map data in `data/levels/sintra.json` is derived from OpenStreetMap and stays
+under the **ODbL 1.0**; the weather and elevation data stay under CC BY 4.0 (see above).
 
 ## Use of AI
 
