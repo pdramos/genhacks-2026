@@ -54,7 +54,7 @@ from two frames of the demo video. The captions quote no numbers from the screen
    fire down into the village (no plan here). In-game screenshot.
 5. `docs/images/bars-68-vs-10.jpg`: The same night replayed, the fire starting at a random ? each
    time: how often each plan saves the whole village. From our demo video.
-6. `docs/images/proof-map.jpg`: Red: what really burned (official ICNF map). Orange: our fire over
+6. `docs/images/proof-map.jpg`: Red: what really burned (official ICNF map). Orange: our fire in
    1,000 runs with the real wind. We claim its direction, not its exact shape.
 7. `docs/images/look-around.jpg`: Look around after the fire: each red ring is a lost house tile.
    This what-if had no plan. The fire station was added for the game.
