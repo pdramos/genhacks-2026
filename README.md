@@ -89,7 +89,8 @@ single hectare.
   would think doing nothing wins. So a new game never deals one: it draws another night
   (`pickNightSeed` in `src/sim/counterfactual.js`). On the 91 nights it can deal, doing nothing
   averages 0.09 stars and the expert plan still saves everything on 68% (the second table that
-  `tests/balance.test.js` prints).
+  `tests/balance.test.js` prints). The test's pass/fail goals are set for the default 120 nights: with
+  `BALANCE_SEEDS=2000`, doing nothing averages 0.77 stars, so its "under 0.75" goal fails there.
 - **Fair dice:** every tile has its own fixed "dice" for each 10-minute step, so changing one tile
   only changes the fire where that tile matters. Before this, one change reshuffled the whole night.
   A test (`tests/counterfactual.test.js`, "the judge night") now checks that none of the 21 actions
@@ -247,7 +248,7 @@ every house, tree and flag is now built in code.
 ## Licence
 
 The source code is under the [MIT licence](LICENSE). The data keeps its own terms (see
-[NOTICE](NOTICE)): the map data in `data/levels/sintra.json` is derived from OpenStreetMap and stays
+[NOTICE](NOTICE)): the map data in `data/levels/sintra.json` (and its copies in `video/src/data/`) is derived from OpenStreetMap and stays
 under the **ODbL 1.0**; the weather and elevation data stay under CC BY 4.0 (see above).
 
 ## Use of AI

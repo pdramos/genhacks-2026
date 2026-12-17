@@ -339,7 +339,7 @@ Same Night is a free 3D browser game: prepare that real village, then face that 
 Made for 12- to 17-year-olds in Portuguese villages next to forest. The aim: they take what they learn home, to the adults
 who own the land and have to clear it.
 
-Play it free in your browser (on a computer; in English for now, Portuguese next): <link do jogo: só com a aprovação do estudante>
+Play it free in your browser (on a computer; in English for now, Portuguese next): https://pdramos.github.io/genhacks-2026/?seed=1960
 
 About this video
 - Filmed inside the real game with a scripted camera, rendered frame by frame; the map, fire, game sounds and
@@ -363,7 +363,7 @@ Credits
 251 automated tests, 0 failing: each one is a game rule the computer checks by itself, like "a strong wind makes
 the same fire stronger". Rerun them with npm test.
 How it is built, and how it was checked against the real fire: see the Devpost page.
-How it was made, tools and credits: <link da página Devpost>
+How it was made, tools and credits: https://devpost.com/software/same-night-one-real-wildfire-three-plans
 ```
 
 Legendas: o vídeo já tem as legendas queimadas na imagem; **não carregar** o `out/same-night.en.srt` como faixa (ficavam em

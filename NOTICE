@@ -4,7 +4,8 @@ Copyright (c) 2026 pdramos (https://github.com/pdramos)
 The game's source code is under the MIT licence (see LICENSE).
 The data in this repository keeps its own terms:
 
-- Map data in data/levels/sintra.json is derived from OpenStreetMap
+- Map data in data/levels/sintra.json, and its copies in video/src/data/
+  (for example nights120.json), is derived from OpenStreetMap
   (© OpenStreetMap contributors) and is available under the Open Database
   Licence (ODbL 1.0): https://opendatacommons.org/licenses/odbl/1-0/
 - Weather data: Open-Meteo historical weather API (ERA5 reanalysis,
