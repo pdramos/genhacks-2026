@@ -82,6 +82,8 @@ single hectare.
   tuned by computer on other random versions of this same night (same map, same six "?" spots, same
   wind; seeds 3001-3400 and 5001-5300), not on these 120. So 68% shows that a plan can work on this
   night, not that it works on other fires.
+
+  ![Bar chart: whole village saved, out of every 100 nights played (120 replays of the same night): expert plan 68, doing nothing 10](docs/images/bars-68-vs-10.jpg)
 - **No free wins.** On 24% of these 120 nights (29% of 2,000 with `BALANCE_SEEDS=2000`), doing nothing already earns 2 or 3
   stars, because the wind takes the fire away from the village. A player who got one of those first
   would think doing nothing wins. So a new game never deals one: it draws another night
@@ -119,6 +121,8 @@ The real wind clearly matters (81% of the real burned tiles against 52% without 
 burns too much to the east and in the south-centre (one possible reason, not tested: there are no
 firefighters in it, and about 700 fought that fire). As the top of this page says, we claim the direction of the fire, not its exact
 shape: the game teaches where to work, it is not a fire forecast.
+
+![Map: red tiles show what really burned in 2018 (official ICNF map); the orange outline shows our fire with the real wind, heading south from near the real start](docs/images/proof-map.jpg)
 
 ## Limitations (what we have not proven yet)
 

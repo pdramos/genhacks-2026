@@ -39,18 +39,25 @@ plans: an expert plan saves the whole village 68% of the time; doing nothing, 10
   `?service=...` returns an error in a browser) and the law in the Diário da República
   (https://diariodarepublica.pt/dr/detalhe/decreto-lei/82-2021-172745163).
 
-**Images (in this order, with these captions).** Retake all four on 14/12 from the frozen game:
-today `result.jpg` shows old text ("70 horses", "could fly") and `build.jpg` shows an "Already
-changed" warning. The captions quote no numbers from the screen.
-1. `docs/images/build.jpg`: Prepare: €20,000 and the real village of Malveira da Serra. You may only
-   work on the glowing tiles, the strips the law requires. Each ? is where a cigarette could land.
-2. `docs/images/fire.jpg`: The night: the real wind of 6 October 2018, from the north at 33 km/h with
-   gusts near 70 km/h, drives the fire towards the village. The cigarette that starts it is a
-   dramatization.
-3. `docs/images/result.jpg`: Same night, three plans: yours, doing nothing and an expert plan, on the
-   exact same fire, so you can tell skill from luck. Then: Try again (same night).
-4. `docs/images/look-around.jpg`: Look around: walk the burned village after the fire. Every red ring
-   is a house you lost.
+**Thumbnail:** the "Same Night" title card over a game scene of the village burning at night
+(game screenshot, scripted camera; 3:2).
+
+**Images (in this order, with these captions).** Taken on 14/12 from the game at `?seed=1960` and
+from two frames of the demo video. The captions quote no numbers from the screen.
+1. The title card (same as the thumbnail): Same Night, a 3D browser game about a real 2018 wildfire
+   near Lisbon. In-game, scripted camera; not footage of the real fire.
+2. `docs/images/result.jpg`: Same night, three plans: an example plan from our tests, doing nothing
+   and an expert plan, on the exact same fire, to tell skill from luck.
+3. `docs/images/build.jpg`: Prepare: you may only work on the glowing tiles, the fuel strips
+   Portugal's law requires. Each ? is where a cigarette could land.
+4. `docs/images/fire.jpg`: The night: the real wind of 6 October 2018, from the north, pushes the
+   fire down into the village (no plan here). In-game screenshot.
+5. `docs/images/bars-68-vs-10.jpg`: The same night replayed, the fire starting at a random ? each
+   time: how often each plan saves the whole village. From our demo video.
+6. `docs/images/proof-map.jpg`: Red: what really burned (official ICNF map). Orange: our fire over
+   1,000 runs with the real wind. We claim its direction, not its exact shape.
+7. `docs/images/look-around.jpg`: Look around after the fire: each red ring is a lost house tile.
+   This what-if had no plan. The fire station was added for the game.
 
 **Numbers re-checked on 14/12** (code frozen: `npm test`, the balance test and `npm run validate`
 rerun; same results file). Each number on the page, and where it comes from:
